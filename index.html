@@ -7,7 +7,7 @@
   <meta name="description" content="Ahmed Hefzy (أحمد حفظي) is a motion designer and video editor from Egypt — short-form edits, motion graphics, captions and sound for Reels, TikTok and Shorts.">
   <meta name="author" content="Ahmed Hefzy">
   <meta name="google-site-verification" content="zW7mPUJgJ7-cEqwhJRExUHIPVOEzwDrl0hQZskur3K0">
-  <meta name="theme-color" content="#06070b">
+  <meta name="theme-color" content="#050505">
   <link rel="canonical" href="https://ahmedhefzy.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
@@ -25,7 +25,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500..700;1,6..72,500..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js')</script>
@@ -42,10 +42,22 @@
   </script>
 </head>
 <body>
+  <!-- Logo mark: a play button split by an edit cut -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="lgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9531A"/><stop offset="1" stop-color="#8A2C0C"/></linearGradient>
+      <linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB36B"/><stop offset=".55" stop-color="#FF7A2F"/><stop offset="1" stop-color="#E8501A"/></linearGradient>
+      <symbol id="mark" viewBox="0 0 48 48">
+        <path d="M3.5 6 L13.5 11 L9 39.25 L3.5 42 Z" fill="url(#lgA)" stroke="url(#lgA)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M18.44 11.79 L44.44 24.79 L13.94 40.04 Z" fill="url(#lgB)" stroke="url(#lgB)" stroke-width="2.4" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- Background -->
   <div class="bg" aria-hidden="true">
     <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-    <div class="grid"></div>
+    <div class="embers" id="embers"></div>
     <div class="grain"></div>
   </div>
 
@@ -55,7 +67,7 @@
   <header class="nav" id="nav">
     <div class="nav-inner glass">
       <a class="brand" href="#top" aria-label="Home">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
         <span class="brand-name" data-i18n="brand.name">Ahmed Hefzy</span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Main">
@@ -82,11 +94,10 @@
             <span class="hero-name" data-reveal style="--d:1"><span>Ahmed Hefzy</span><span class="sep" aria-hidden="true"></span><span lang="ar">أحمد حفظي</span></span>
             <span class="hero-title" id="heroTitle" data-i18n-html="hero.title">Motion that <em>stops the scroll.</em></span>
           </h1>
-          <p class="hero-sub" data-reveal style="--d:4" data-i18n="hero.sub">I'm Ahmed Hefzy — a motion designer and video editor. I turn talking-head videos into short-form content with sharp edits, motion graphics and sound that keep people watching.</p>
+          <p class="hero-sub" data-reveal style="--d:4" data-i18n="hero.sub">Motion designer &amp; video editor for short-form video.</p>
           <div class="hero-ctas" data-reveal style="--d:5">
             <a class="btn btn-primary" href="#work"><span data-i18n="hero.cta1">See my work</span><i class="ico" data-icon="arrow"></i></a>
             <a class="btn btn-glass" id="portfolioBtn" href="#work" target="_blank" rel="noopener"><span data-i18n="hero.portfolio">Full portfolio</span><i class="ico" data-icon="external"></i></a>
-            <a class="btn btn-glass" href="#contact" data-i18n="hero.cta2">Start a project</a>
           </div>
         </div>
 
@@ -103,8 +114,8 @@
               <span class="scr-bar"><i></i></span>
             </span>
           </button>
-          <span class="chip glass k1"><i class="dot" style="--c:#9999ff"></i>After Effects</span>
-          <span class="chip glass k2"><i class="dot" style="--c:#9b8cff"></i>Premiere Pro</span>
+          <span class="chip glass k1"><i class="dot" style="--c:#FF8A3D"></i>After Effects</span>
+          <span class="chip glass k2"><i class="dot" style="--c:#E8601C"></i>Premiere Pro</span>
           <span class="chip glass k3"><i class="ico" data-icon="captions"></i><span data-i18n="chip.captions">Captions</span></span>
           <span class="chip glass k4"><i class="ico" data-icon="sound"></i><span data-i18n="chip.sound">Sound</span></span>
         </div>
@@ -169,11 +180,10 @@
         <div class="about-copy">
           <p class="kicker" data-reveal><span class="num">04</span><span data-i18n="about.kicker">About</span></p>
           <h2 class="h2" data-reveal style="--d:1" data-i18n="about.title">Hi, I'm Ahmed.</h2>
-          <p class="lead" data-reveal style="--d:2" data-i18n="about.p1">I'm a motion designer and video editor focused on short vertical videos — Reels, TikTok and Shorts — for creators and brands.</p>
-          <p class="lead" data-reveal style="--d:3" data-i18n="about.p2">I handle the whole finish — edit, motion graphics, captions, transitions and sound mix — so every video is ready to post.</p>
+          <p class="lead" data-reveal style="--d:2" data-i18n="about.p1">I edit and animate short videos for creators and brands.</p>
         </div>
         <aside class="about-card glass spot" data-reveal style="--d:2">
-          <div class="monogram" aria-hidden="true"><span>AH</span></div>
+          <div class="monogram" aria-hidden="true"><svg><use href="#mark"/></svg></div>
           <ul class="facts">
             <li><i class="ico" data-icon="pin"></i><span data-i18n="about.loc">Based in Egypt · Working remotely</span></li>
             <li><i class="ico" data-icon="motion"></i><span data-i18n="about.focus">Short-form · Motion · Editing</span></li>
