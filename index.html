@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ahmed Hefzy — Motion Designer &amp; Video Editor</title>
-  <meta name="description" content="Ahmed Hefzy is a motion designer and video editor crafting liquid-glass motion graphics and short-form edits for Reels, TikTok and Shorts.">
+  <title>Ahmed Hefzy (أحمد حفظي) — Motion Designer &amp; Video Editor</title>
+  <meta name="description" content="Ahmed Hefzy (أحمد حفظي) is a motion designer and video editor from Egypt — short-form edits, liquid-glass motion graphics, captions and sound for Reels, TikTok and Shorts.">
+  <meta name="author" content="Ahmed Hefzy">
+  <meta name="google-site-verification" content="zW7mPUJgJ7-cEqwhJRExUHIPVOEzwDrl0hQZskur3K0">
   <meta name="theme-color" content="#06070b">
   <link rel="canonical" href="https://ahmedhefzy.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,8 +14,10 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ahmedhefzy.com/">
   <meta property="og:site_name" content="Ahmed Hefzy">
-  <meta property="og:title" content="Ahmed Hefzy — Motion Designer & Video Editor">
-  <meta property="og:description" content="Liquid-glass motion graphics and short-form edits that stop the scroll.">
+  <meta property="og:title" content="Ahmed Hefzy (أحمد حفظي) — Motion Designer & Video Editor">
+  <meta property="og:description" content="Short-form edits and liquid-glass motion graphics that stop the scroll.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_EG">
   <meta property="og:image" content="https://ahmedhefzy.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,12 +25,20 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Ahmed Hefzy","url":"https://ahmedhefzy.com/","jobTitle":"Motion Designer & Video Editor"}
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Person","@id":"https://ahmedhefzy.com/#person","name":"Ahmed Hefzy","alternateName":["أحمد حفظي","Ahmed Hefzi","Ahmed Hefzii"],
+     "url":"https://ahmedhefzy.com/","image":"https://ahmedhefzy.com/og-image.png",
+     "jobTitle":"Motion Designer & Video Editor","description":"Motion designer and video editor from Egypt making short-form edits and liquid-glass motion graphics.",
+     "address":{"@type":"PostalAddress","addressCountry":"EG"},
+     "knowsAbout":["Motion graphics","Video editing","Short-form video","Color grading","After Effects","Premiere Pro"],
+     "sameAs":["https://www.facebook.com/ahmed.hefziiii"]},
+    {"@type":"WebSite","@id":"https://ahmedhefzy.com/#website","url":"https://ahmedhefzy.com/","name":"Ahmed Hefzy","alternateName":"أحمد حفظي","inLanguage":["en","ar"],"publisher":{"@id":"https://ahmedhefzy.com/#person"}}
+  ]}
   </script>
 </head>
 <body>
@@ -66,7 +78,10 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="badge glass" data-reveal><span class="pulse"></span><span data-i18n="hero.badge">Available for new projects</span></p>
-          <h1 class="hero-title" id="heroTitle" data-i18n-html="hero.title">Motion that <em>stops the scroll.</em></h1>
+          <h1 class="hero-h1">
+            <span class="hero-name" data-reveal style="--d:1"><span>Ahmed Hefzy</span><span class="sep" aria-hidden="true"></span><span lang="ar">أحمد حفظي</span></span>
+            <span class="hero-title" id="heroTitle" data-i18n-html="hero.title">Motion that <em>stops the scroll.</em></span>
+          </h1>
           <p class="hero-sub" data-reveal style="--d:4" data-i18n="hero.sub">I'm Ahmed Hefzy — a motion designer and video editor. I turn talking-head videos into short-form content with liquid-glass graphics, sharp edits and sound that keeps people watching.</p>
           <div class="hero-ctas" data-reveal style="--d:5">
             <a class="btn btn-primary" href="#work"><span data-i18n="hero.cta1">See my work</span><i class="ico" data-icon="arrow"></i></a>
@@ -78,13 +93,11 @@
           <div class="halo" aria-hidden="true"></div>
           <button class="phone glass" id="reelBtn" type="button">
             <span class="screen">
-              <span class="scr-orb"></span>
-              <span class="scr-orb o2"></span>
-              <span class="scr-card glass"><span class="scr-ico"></span><span class="scr-lines"><i></i><i class="s"></i></span></span>
-              <span class="scr-wave" aria-hidden="true"></span>
-              <span class="scr-caption" id="phoneCaption" aria-hidden="true"></span>
+              <img class="scr-img" id="reelImg" alt="" referrerpolicy="no-referrer" decoding="async">
+              <span class="scr-shade"></span>
+              <span class="scr-pill"><i></i><span id="reelTag">Latest work</span></span>
               <span class="scr-play"><i class="ico" data-icon="play"></i></span>
-              <span class="scr-label" id="reelLabel" data-i18n="hero.reelSoon">Showreel · soon</span>
+              <span class="scr-label" id="reelLabel"></span>
               <span class="scr-bar"><i></i></span>
             </span>
           </button>
@@ -107,13 +120,13 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="kicker" data-reveal data-i18n="work.kicker">Selected work</p>
-            <h2 class="h2" data-reveal style="--d:1" data-i18n="work.title">Recent projects</h2>
+            <p class="kicker" data-reveal><span class="num">01</span><span data-i18n="work.kicker">Selected work</span></p>
+            <h2 class="h2" data-reveal style="--d:1" data-i18n="work.title">Latest work</h2>
           </div>
-          <p class="lead" data-reveal style="--d:2" data-i18n="work.sub">Short-form videos, motion graphics and edits. Tap any project to play it.</p>
+          <p class="lead" data-reveal style="--d:2" data-i18n="work.sub">Grouped by type, newest first. Tap any video to play it.</p>
         </div>
         <div class="filters" id="filters" role="tablist" data-reveal style="--d:2"></div>
-        <div class="works" id="works"></div>
+        <div class="work-groups" id="workGroups"></div>
       </div>
     </section>
 
@@ -122,7 +135,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="kicker" data-reveal data-i18n="services.kicker">Services</p>
+            <p class="kicker" data-reveal><span class="num">02</span><span data-i18n="services.kicker">Services</span></p>
             <h2 class="h2" data-reveal style="--d:1" data-i18n="services.title">What I can do for you</h2>
           </div>
         </div>
@@ -135,7 +148,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="kicker" data-reveal data-i18n="process.kicker">Process</p>
+            <p class="kicker" data-reveal><span class="num">03</span><span data-i18n="process.kicker">Process</span></p>
             <h2 class="h2" data-reveal style="--d:1" data-i18n="process.title">From raw footage to a finished video</h2>
           </div>
         </div>
@@ -149,7 +162,7 @@
     <section class="section" id="about">
       <div class="container about-grid">
         <div class="about-copy">
-          <p class="kicker" data-reveal data-i18n="about.kicker">About</p>
+          <p class="kicker" data-reveal><span class="num">04</span><span data-i18n="about.kicker">About</span></p>
           <h2 class="h2" data-reveal style="--d:1" data-i18n="about.title">Hi, I'm Ahmed.</h2>
           <p class="lead" data-reveal style="--d:2" data-i18n="about.p1">I'm a motion designer and video editor focused on short vertical videos — Reels, TikTok and Shorts. My signature is a clean liquid-glass look: soft blur, light glints and smooth spring motion that make information feel premium.</p>
           <p class="lead" data-reveal style="--d:3" data-i18n="about.p2">Instead of filling the screen with text, I look for visual metaphors that explain the idea at a glance — and I handle the whole finish: edit, captions, transitions and sound mix.</p>
@@ -171,7 +184,7 @@
       <div class="container">
         <div class="contact glass spot" data-reveal>
           <div class="contact-glow" aria-hidden="true"></div>
-          <p class="kicker" data-i18n="contact.kicker">Contact</p>
+          <p class="kicker"><span class="num">05</span><span data-i18n="contact.kicker">Contact</span></p>
           <h2 class="contact-title" data-i18n-html="contact.title">Got a video that needs to <em>move?</em></h2>
           <p class="lead" data-i18n="contact.sub">Tell me about your project and I'll get back to you with ideas.</p>
           <a class="email-big" id="emailBig" href="#contact"></a>

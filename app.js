@@ -40,8 +40,8 @@
   /* ---------------- Text ---------------- */
   const T = {
     en: {
-      "meta.title": "{name} — Motion Designer & Video Editor",
-      "meta.desc": "{name} is a motion designer and video editor crafting liquid-glass motion graphics and short-form edits for Reels, TikTok and Shorts.",
+      "meta.title": "{name} ({other}) — Motion Designer & Video Editor",
+      "meta.desc": "{name} ({other}) is a motion designer and video editor from Egypt — short-form edits, liquid-glass motion graphics, captions and sound for Reels, TikTok and Shorts.",
       "a11y.skip": "Skip to content",
       "lang.switch": "Switch to Arabic",
       "nav.work": "Work", "nav.services": "Services", "nav.process": "Process", "nav.about": "About", "nav.cta": "Let's talk",
@@ -49,12 +49,12 @@
       "hero.title": "Motion that <em>stops the scroll.</em>",
       "hero.sub": "I'm {name} — a motion designer and video editor. I turn talking-head videos into short-form content with liquid-glass graphics, sharp edits and sound that keeps people watching.",
       "hero.cta1": "See my work", "hero.cta2": "Start a project",
-      "hero.reel": "Play showreel", "hero.reelSoon": "Showreel · coming soon",
-      "phone.caption": "Ideas that move.",
+      "hero.reel": "Showreel", "hero.latest": "Latest work", "hero.play": "Play",
       "chip.captions": "Captions", "chip.sound": "Sound",
-      "work.kicker": "Selected work", "work.title": "Recent projects",
-      "work.sub": "Short-form videos, motion graphics and edits. Tap any project to play it.",
+      "work.kicker": "Selected work", "work.title": "Latest work",
+      "work.sub": "Grouped by type, newest first. Tap any video to play it.",
       "work.all": "All", "work.soon": "Coming soon", "work.soonTitle": "New project",
+      "work.more": "Show more", "work.less": "Show less", "work.latest": "Latest",
       "services.kicker": "Services", "services.title": "What I can do for you",
       "process.kicker": "Process", "process.title": "From raw footage to a finished video",
       "about.kicker": "About", "about.title": "Hi, I'm {first}.",
@@ -69,8 +69,8 @@
       marquee: ["Motion Graphics", "Liquid Glass", "Short-form Video", "Color Grading", "Captions", "Sound Design", "Reels · TikTok · Shorts"]
     },
     ar: {
-      "meta.title": "{name} — موشن ديزاينر ومونتير",
-      "meta.desc": "{name} موشن ديزاينر ومونتير بيعمل موشن جرافيك بستايل الزجاج ومونتاج فيديوهات قصيرة لريلز وتيك توك وشورتس.",
+      "meta.title": "{name} ({other}) — موشن ديزاينر ومونتير",
+      "meta.desc": "{name} ({other}) موشن ديزاينر ومونتير من مصر — مونتاج فيديوهات قصيرة وموشن جرافيك بستايل الزجاج وكابشن وصوت لريلز وتيك توك وشورتس.",
       "a11y.skip": "تخطَّ للمحتوى",
       "lang.switch": "Switch to English",
       "nav.work": "الأعمال", "nav.services": "الخدمات", "nav.process": "طريقة الشغل", "nav.about": "عنّي", "nav.cta": "يلا نتكلم",
@@ -78,12 +78,12 @@
       "hero.title": "فيديوهات <em>تخطف العين</em> من أول ثانية.",
       "hero.sub": "أنا {name} — موشن ديزاينر ومونتير. بحوّل فيديوهات التوك هيد لمحتوى قصير بجرافيكس زجاجية ومونتاج مشدود وصوت يخلّي المشاهد يكمّل للآخر.",
       "hero.cta1": "شوف شغلي", "hero.cta2": "ابدأ مشروعك",
-      "hero.reel": "شغّل الشوريل", "hero.reelSoon": "الشوريل · قريبًا",
-      "phone.caption": "أفكار بتتحرّك",
+      "hero.reel": "الشوريل", "hero.latest": "أحدث شغل", "hero.play": "شغّل",
       "chip.captions": "كابشن", "chip.sound": "صوت",
-      "work.kicker": "أعمال مختارة", "work.title": "أحدث المشاريع",
-      "work.sub": "فيديوهات قصيرة وموشن جرافيك ومونتاج. دوس على أي مشروع عشان يشتغل.",
+      "work.kicker": "أعمال مختارة", "work.title": "أحدث الشغل",
+      "work.sub": "متقسّم حسب النوع، والأحدث الأول. دوس على أي فيديو يشتغل.",
       "work.all": "الكل", "work.soon": "قريبًا", "work.soonTitle": "مشروع جديد",
+      "work.more": "اعرض أكتر", "work.less": "اعرض أقل", "work.latest": "الأحدث",
       "services.kicker": "الخدمات", "services.title": "أقدر أساعدك في إيه",
       "process.kicker": "طريقة الشغل", "process.title": "من الفوتيج الخام لفيديو جاهز للنشر",
       "about.kicker": "عنّي", "about.title": "أهلًا، أنا {first}.",
@@ -105,7 +105,10 @@
   const t = (key) => {
     let s = T[lang][key] ?? T.en[key] ?? "";
     if (key === "brand.name") return fullName();
-    if (typeof s === "string") s = s.replace(/\{name\}/g, fullName()).replace(/\{first\}/g, fullName().split(/\s+/)[0]);
+    if (typeof s === "string") {
+      const other = S.name && typeof S.name === "object" ? (lang === "ar" ? S.name.en : S.name.ar) || "" : "";
+      s = s.replace(/\{name\}/g, fullName()).replace(/\{first\}/g, fullName().split(/\s+/)[0]).replace(/\{other\}/g, other).replace(/ \(\)/g, "");
+    }
     return s;
   };
 
@@ -177,65 +180,137 @@
     $("#marquee").innerHTML = row + row + row + row;
   }
 
-  function trackLabel(id) {
-    const tk = (S.tracks || []).find((x) => x.id === id);
-    return tk ? tr(tk.label) : "";
+  let WORKS = [];
+  const expanded = {};
+  const THUMB_W = { tall: 540, wide: 960 };
+
+  function thumbFor(w, layout) {
+    if (w.thumb) return w.thumb;
+    const v = parseVideo(w.url);
+    if (!v || !v.thumb) return "";
+    return v.thumb.replace(/=w\d+$/, "=w" + (THUMB_W[layout] || 720));
+  }
+
+  function fmtDate(d) {
+    const [y, m] = String(d || "").split("-").map(Number);
+    if (!y) return "";
+    if (!m) return String(y);
+    try {
+      return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : "en", { month: "short", year: "numeric" }).format(new Date(y, m - 1, 1));
+    } catch { return `${m}/${y}`; }
+  }
+
+  /* Wide cards sit on a 6-column grid: rows of 2 big cards first, then rows of 3, so no row is left half empty */
+  function wideSpans(n) {
+    if (n === 1) return [6];
+    const spans = [];
+    for (let k = 0; k < (3 - n % 3) % 3; k++) spans.push(3, 3);
+    while (spans.length < n) spans.push(2);
+    return spans.slice(0, n);
+  }
+
+  function groupsOf(works) {
+    const tracks = (S.tracks || []).slice();
+    const known = new Set(tracks.map((x) => x.id));
+    if (works.some((w) => !known.has(w.track))) tracks.push({ id: "_other", label: { en: "More work", ar: "شغل تاني" } });
+    return tracks
+      .map((tk) => ({ tk, items: works.map((w, i) => ({ w, i })).filter(({ w }) => (known.has(w.track) ? w.track : "_other") === tk.id) }))
+      .filter((g) => g.items.length);
+  }
+
+  function cardHTML(w, i, layout, k, opts) {
+    const thumb = thumbFor(w, layout);
+    const title = tr(w.title);
+    const sub = [tr(w.client), fmtDate(w.date)].filter(Boolean).join(" · ");
+    const [a1, a2] = PALETTES[i % PALETTES.length];
+    const cols = layout === "wide" ? 3 : 4;
+    return `<button type="button" class="card${opts.extra ? " extra" : ""}" data-i="${i}"${w.ratio ? ` data-shape="${esc(w.ratio)}"` : ""} data-reveal style="--d:${k % cols};--a1:${a1};--a2:${a2}${opts.span ? `;--span:${opts.span}` : ""}" aria-label="${esc(title)}">
+          ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="card-art"></span>`}
+          <span class="card-shade"></span>
+          <span class="card-play">${icon("play")}</span>
+          ${opts.latest ? `<span class="card-badge"><i></i>${esc(t("work.latest"))}</span>` : ""}
+          <span class="card-meta"><span class="card-title">${esc(title)}</span>${sub ? `<span class="card-client">${esc(sub)}</span>` : ""}</span></button>`;
   }
 
   function renderWorks() {
-    const works = (S.works || []).filter((w) => w && w.url);
-    const grid = $("#works");
-    let cards = "";
-    if (!works.length) {
+    WORKS = (S.works || []).filter((w) => w && w.url);
+    const box = $("#workGroups");
+    if (!WORKS.length) {
       const tracks = S.tracks && S.tracks.length ? S.tracks : [{ id: "", label: "" }];
+      let cards = "";
       for (let i = 0; i < 4; i++) {
         const tk = tracks[i % tracks.length];
         const [a1, a2] = PALETTES[i % PALETTES.length];
-        cards += `<div class="card soon" data-track="${esc(tk.id)}" data-reveal style="--d:${i};--a1:${a1};--a2:${a2}">
+        cards += `<div class="card soon" data-reveal style="--d:${i};--a1:${a1};--a2:${a2}">
           <span class="card-art"></span><span class="shimmer"></span><span class="card-shade"></span>
-          <span class="card-meta"><span class="card-tag">${esc(t("work.soon"))}</span><span class="card-title">${esc(t("work.soonTitle"))}</span>
-          ${tk.label ? `<span class="card-client">${esc(tr(tk.label))}</span>` : ""}</span></div>`;
+          <span class="card-meta"><span class="card-title">${esc(t("work.soonTitle"))}</span>
+          <span class="card-client">${esc(tk.label ? tr(tk.label) : t("work.soon"))}</span></span></div>`;
       }
-    } else {
-      works.forEach((w, i) => {
-        const v = parseVideo(w.url) || {};
-        const thumb = w.thumb || v.thumb || "";
-        const [a1, a2] = PALETTES[i % PALETTES.length];
-        const title = tr(w.title);
-        cards += `<button type="button" class="card" data-i="${i}" data-track="${esc(w.track)}" data-reveal style="--d:${i % 4};--a1:${a1};--a2:${a2}" aria-label="${esc(title)}">
-          ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="card-art"></span>`}
-          <span class="card-shade"></span>
-          <span class="card-play">${icon("play")}</span>
-          <span class="card-meta">
-            ${w.track ? `<span class="card-tag">${esc(trackLabel(w.track))}</span>` : ""}
-            <span class="card-title">${esc(title)}</span>
-            ${w.client ? `<span class="card-client">${esc(tr(w.client))}</span>` : ""}
-          </span></button>`;
-      });
+      box.innerHTML = `<div class="works tall">${cards}</div>`;
+      renderFilters([]);
+      return;
     }
-    grid.innerHTML = cards;
-    $$(".card[data-i]", grid).forEach((c) => c.addEventListener("click", () => {
-      const w = works[+c.dataset.i];
+
+    const groups = groupsOf(WORKS);
+    box.innerHTML = groups.map(({ tk, items }, gi) => {
+      const layout = tk.layout === "wide" ? "wide" : "tall";
+      const limit = layout === "tall" && tk.show && items.length > tk.show ? tk.show : 0;
+      const spans = layout === "wide" ? wideSpans(items.length) : [];
+      const cards = items.map(({ w, i }, k) => cardHTML(w, i, layout, limit && k >= limit ? k - limit : k, {
+        span: spans[k], extra: limit && k >= limit, latest: gi === 0 && k === 0
+      })).join("");
+      const id = esc(tk.id);
+      return `<section class="work-group${limit && !expanded[tk.id] ? " collapsed" : ""}" data-track="${id}" aria-labelledby="g-${id}">
+        <div class="group-head" data-reveal>
+          <span class="group-num">${String(gi + 1).padStart(2, "0")}</span>
+          <div><h3 class="group-title" id="g-${id}">${esc(tr(tk.label))}<span class="n">${items.length}</span></h3>
+          ${tk.note ? `<p class="group-note">${esc(tr(tk.note))}</p>` : ""}</div>
+        </div>
+        <div class="works ${layout}">${cards}</div>
+        ${limit ? `<button type="button" class="btn btn-glass more" data-more="${id}"></button>` : ""}
+      </section>`;
+    }).join("");
+
+    $$(".card[data-i]", box).forEach((c) => c.addEventListener("click", () => {
+      const w = WORKS[+c.dataset.i];
       openPlayer({ title: tr(w.title), url: w.url, ratio: w.ratio || c.dataset.shape || "9:16" });
     }));
-    $$(".card[data-i] img", grid).forEach((img) => {
+    $$(".card[data-i] img", box).forEach((img) => {
       if (img.complete && img.naturalWidth) fitThumb(img);
       else {
         img.addEventListener("load", () => fitThumb(img), { once: true });
         img.addEventListener("error", () => { const art = document.createElement("span"); art.className = "card-art"; img.replaceWith(art); }, { once: true });
       }
     });
-    renderFilters(works);
+    $$("[data-more]", box).forEach((btn) => {
+      const group = btn.closest(".work-group");
+      const label = () => {
+        const open = !group.classList.contains("collapsed");
+        const n = $$(".card.extra", group).length;
+        btn.innerHTML = open ? esc(t("work.less")) : `${esc(t("work.more"))}<span class="n">+${n}</span>`;
+        btn.setAttribute("aria-expanded", open);
+      };
+      label();
+      btn.addEventListener("click", () => {
+        const open = group.classList.toggle("collapsed") === false;
+        expanded[group.dataset.track] = open;
+        label();
+        if (!open) group.scrollIntoView({ block: "start" });
+      });
+    });
+    renderFilters(groups);
     applyFilter(false);
   }
 
-  /* Horizontal or square thumbnails: show the whole frame over a blurred copy, and remember the shape for the player */
+  /* A thumbnail whose shape differs from its card: show the whole frame over a blurred copy, and remember the shape for the player */
   function fitThumb(img) {
     const card = img.closest(".card");
     const w = img.naturalWidth, h = img.naturalHeight;
-    if (!card || !w || !h || w < h * 0.9) return;
-    if (!card.dataset.shape) card.dataset.shape = w > h * 1.2 ? "16:9" : "1:1";
-    if (card.classList.contains("fit")) return;
+    if (!card || !w || !h) return;
+    const ir = w / h;
+    if (!card.dataset.shape) card.dataset.shape = ir > 1.2 ? "16:9" : ir > 0.85 ? "1:1" : "9:16";
+    const cr = card.parentElement && card.parentElement.classList.contains("wide") ? 16 / 9 : 9 / 16;
+    if (Math.abs(Math.log(ir / cr)) < 0.12 || card.classList.contains("fit")) return;
     card.classList.add("fit");
     img.classList.add("fg");
     const bg = img.cloneNode();
@@ -244,15 +319,12 @@
     img.before(bg);
   }
 
-  function renderFilters(works) {
+  function renderFilters(groups) {
     const box = $("#filters");
-    const tracks = S.tracks || [];
-    const counts = {};
-    works.forEach((w) => { counts[w.track] = (counts[w.track] || 0) + 1; });
-    if (!works.length || tracks.length < 2) { box.innerHTML = ""; box.style.display = "none"; activeTrack = "all"; return; }
+    if (groups.length < 2) { box.innerHTML = ""; box.style.display = "none"; activeTrack = "all"; return; }
     box.style.display = "";
-    const items = [{ id: "all", label: t("work.all"), n: works.length }]
-      .concat(tracks.filter((tk) => counts[tk.id]).map((tk) => ({ id: tk.id, label: tr(tk.label), n: counts[tk.id] })));
+    const items = [{ id: "all", label: t("work.all"), n: WORKS.length }]
+      .concat(groups.map(({ tk, items: it }) => ({ id: tk.id, label: tr(tk.label), n: it.length })));
     if (!items.some((x) => x.id === activeTrack)) activeTrack = "all";
     box.innerHTML = items.map((x) => `<button type="button" role="tab" data-track="${esc(x.id)}" aria-selected="${x.id === activeTrack}">${esc(x.label)}<span class="n">${x.n}</span></button>`).join("");
     $$("button", box).forEach((b) => b.addEventListener("click", () => {
@@ -263,17 +335,17 @@
   }
 
   function applyFilter(animate) {
-    $$("#works .card").forEach((c, i) => {
-      const show = activeTrack === "all" || c.dataset.track === activeTrack;
-      c.classList.toggle("hide", !show);
+    $$("#workGroups .work-group").forEach((g) => {
+      const show = activeTrack === "all" || g.dataset.track === activeTrack;
+      g.classList.toggle("hide", !show);
       if (show && animate) {
-        c.classList.remove("in");
-        c.style.setProperty("--d", i % 4);
-        requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("in")));
+        $$("[data-reveal]", g).forEach((el) => {
+          el.classList.remove("in");
+          requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in")));
+        });
       }
     });
   }
-
   function renderServices() {
     $("#servicesGrid").innerHTML = (S.services || []).map((s, i) => `
       <article class="service glass spot" data-reveal style="--d:${i % 2}">
@@ -326,20 +398,29 @@
   }
 
   function renderPhone() {
-    const cap = $("#phoneCaption");
-    cap.innerHTML = t("phone.caption").split(/\s+/).map((w, i) => `<span style="--i:${i}">${esc(w)}</span>`).join("");
-    const wave = $(".scr-wave");
-    if (!wave.children.length) {
-      wave.innerHTML = Array.from({ length: 22 }, (_, i) => `<i style="--i:${i};--h:${(0.35 + Math.abs(Math.sin(i * 1.7)) * 0.65).toFixed(2)}"></i>`).join("");
-    }
     const btn = $("#reelBtn");
-    const reel = S.showreel && S.showreel.url;
-    btn.classList.toggle("has-reel", !!reel);
-    btn.setAttribute("aria-label", reel ? t("hero.reel") : t("hero.reelSoon"));
-    $("#reelLabel").textContent = reel ? t("hero.reel") : t("hero.reelSoon");
-    btn.onclick = reel ? () => openPlayer({ title: t("hero.reel"), url: S.showreel.url, ratio: S.showreel.ratio || "9:16" }) : null;
+    const firstTrack = (S.tracks || [])[0];
+    const latest = WORKS.find((w) => firstTrack && w.track === firstTrack.id) || WORKS[0];
+    let feat = null;
+    if (S.showreel && S.showreel.url) {
+      feat = { tag: t("hero.reel"), title: tr(S.name), url: S.showreel.url, ratio: S.showreel.ratio || "9:16", thumb: S.showreel.thumb || thumbFor(S.showreel, "tall") };
+    } else if (latest) {
+      feat = { tag: t("hero.latest"), title: tr(latest.title), sub: tr(latest.client), url: latest.url, ratio: latest.ratio || "9:16", thumb: thumbFor(latest, "tall") };
+    }
+    const img = $("#reelImg");
+    btn.classList.toggle("has-reel", !!feat);
+    if (!feat) { img.removeAttribute("src"); img.classList.remove("ok"); $("#reelTag").textContent = t("work.soon"); $("#reelLabel").textContent = ""; btn.onclick = null; return; }
+    if (feat.thumb && img.getAttribute("src") !== feat.thumb) {
+      img.classList.remove("ok");
+      img.onload = () => img.classList.add("ok");
+      img.onerror = () => img.classList.remove("ok");
+      img.src = feat.thumb;
+    }
+    $("#reelTag").textContent = feat.tag;
+    $("#reelLabel").innerHTML = `${feat.sub ? `<small>${esc(feat.sub)}</small>` : ""}${esc(feat.title)}`;
+    btn.setAttribute("aria-label", `${t("hero.play")}: ${feat.title}`);
+    btn.onclick = () => openPlayer({ title: feat.title, url: feat.url, ratio: feat.ratio });
   }
-
   function splitHero() {
     const h = $("#heroTitle");
     h.classList.remove("go");
@@ -391,7 +472,7 @@
   const io = "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => entries.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" })
+      }), { threshold: 0, rootMargin: "0px 0px -6% 0px" })
     : null;
   function observeReveals(isRerender) {
     $$("[data-reveal]").forEach((el) => {

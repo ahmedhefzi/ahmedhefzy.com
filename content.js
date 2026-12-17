@@ -3,10 +3,11 @@
    Site content — this is the only file you need to edit.
 
    • عشان تضيف شغل جديد: زوّد عنصر في  works  (انسخ واحد والزق تحته).
+     الأحدث يتحط فوق في القسم بتاعه.
      الرابط  url  ممكن يكون: يوتيوب (عادي أو Shorts) / إنستجرام Reel /
      تيك توك / Vimeo / جوجل درايف / أو رابط مباشر لملف mp4.
-   • عشان تضيف مسار (تخصص) جديد: زوّد عنصر في  tracks  وبعدين
-     استخدم الـ id بتاعه في الشغل اللي يخصّه.
+   • الأقسام (tracks) بتظهر بالترتيب ده في صفحة الأعمال. كل شغل بيروح
+     للقسم اللي الـ id بتاعه مكتوب في  track.
    • السوشيال ميديا: حط الرابط بين العلامتين "" واللي فاضي مش هيظهر.
    ===================================================================== */
 
@@ -19,7 +20,8 @@ window.SITE = {
   // الإيميل متقسّم نصّين عشان برامج السبام ما تلقطهوش بسهولة
   email: { user: "ahmedhefzy42", domain: "gmail.com" },
 
-  // الشوريل: فيديو بيشتغل لما حد يدوس على الموبايل اللي في أول الصفحة
+  // الشوريل: لو حطيت رابطه هنا هيشتغل من الموبايل اللي في أول الصفحة.
+  // لو فاضي، الموبايل بيعرض أحدث فيديو في أول قسم.
   showreel: { url: "", ratio: "9:16" },   // ratio: "9:16" رأسي أو "16:9" عرضي
 
   // واتساب بيظهر كزرار جنب "ابعتلي إيميل"، والباقي أيقونات تحت
@@ -34,79 +36,87 @@ window.SITE = {
     x:         ""
   },
 
-  // ===== المسارات (التخصصات) — بتظهر كفلاتر فوق الأعمال =====
+  // ===== أقسام الأعمال =====
+  //   layout: "tall" كروت رأسية (ريلز) — "wide" كروت عرضية (إعلانات وتلوين)
+  //   show  : كام فيديو يظهر الأول، والباقي ورا زرار "اعرض أكتر" (للرأسي بس)
   tracks: [
-    { id: "editing", label: { en: "Video Editing", ar: "مونتاج" } },
-    { id: "motion",  label: { en: "Motion Design", ar: "موشن جرافيك" } },
-    { id: "color",   label: { en: "Color Grading", ar: "تلوين" } }
+    { id: "reels", layout: "tall", show: 8,
+      label: { en: "Short-form · Rawaa", ar: "فيديوهات قصيرة · رواء" },
+      note:  { en: "Tech reels I edit and animate for Rawaa — liquid-glass graphics, captions and sound. Newest first.",
+               ar: "ريلز تقنية بعملها مونتاج وموشن لرواء — جرافيكس زجاجية وكابشن وصوت. الأحدث الأول." } },
+    { id: "ads", layout: "wide",
+      label: { en: "Commercials & Motion", ar: "إعلانات وموشن" },
+      note:  { en: "Brand promos, product ads and 2D animation.",
+               ar: "إعلانات براندات ومنتجات وأنيميشن 2D." } },
+    { id: "color", layout: "wide",
+      label: { en: "Color Grading", ar: "تلوين" },
+      note:  { en: "Cinematic grades for footage.",
+               ar: "تلوين سينمائي للفوتيج." } }
   ],
 
   // ===== الأعمال =====
-  // كل شغل = سطر بين { }. الترتيب هنا هو ترتيبه في الموقع.
-  //   track : id المسار (editing / motion / color)
-  //   title : الاسم بالإنجليزي والعربي
+  //   track : id القسم (reels / ads / color)
+  //   title : الاسم — نص واحد، أو { en: "...", ar: "..." } لو عايزه مختلف بالعربي
   //   client: سطر صغير تحت الاسم (اختياري)
+  //   date  : "2026-12" سنة-شهر (اختياري) — بيظهر جنب اسم العميل
   //   url   : رابط الفيديو. لو درايف لازم يكون متشيّر "Anyone with the link"
   //   ratio : "9:16" رأسي، "16:9" عرضي، "1:1" مربع
   //   thumb : صورة غلاف (اختياري). درايف ويوتيوب بيجيبوا الغلاف لوحدهم
   works: [
-    { track: "editing", title: { en: "Discover Egypt — Sundiva Travel", ar: "اكتشف مصر — Sundiva Travel" },
-      client: { en: "Travel promo", ar: "إعلان سياحي" },
+    // ---- ريلز رواء (الأحدث فوق) ----
+    { track: "reels", title: "Meta Muse", client: { en: "Rawaa", ar: "رواء" }, date: "2026-12",
+      url: "https://drive.google.com/file/d/1KT_EaFhtGBfkH6w-fmW8xqsQcqUiFc_u/view", ratio: "9:16" },
+    { track: "reels", title: "MIRA AI", client: { en: "Rawaa", ar: "رواء" }, date: "2026-12",
+      url: "https://drive.google.com/file/d/1Dlqo-pur_yYj4_9ODOLN3e3tGwoznO8a/view", ratio: "9:16" },
+    { track: "reels", title: "Claude Skills for websites", client: { en: "Rawaa", ar: "رواء" }, date: "2026-12",
+      url: "https://drive.google.com/file/d/1sJ75zd1OStOv9-Q25bL79j-wxintM8aj/view", ratio: "9:16" },
+    { track: "reels", title: "Gemini Tasks", client: { en: "Rawaa", ar: "رواء" }, date: "2026-11",
+      url: "https://drive.google.com/file/d/1yzCTqMN-jLB9vKViJn33pvnQgYLkxDWW/view", ratio: "9:16" },
+    { track: "reels", title: "Suhail AI", client: { en: "Rawaa", ar: "رواء" }, date: "2026-11",
+      url: "https://drive.google.com/file/d/1LJKVR36Q-dtnSUtymmLiZTn0yjPK62IV/view", ratio: "9:16" },
+    { track: "reels", title: "Theme Park", client: { en: "Rawaa", ar: "رواء" }, date: "2026-10",
+      url: "https://drive.google.com/file/d/1x81oJm3THRB8wa9f4zpN8pR_ywD0wrMu/view", ratio: "9:16" },
+    { track: "reels", title: "Tech Neck", client: { en: "Rawaa", ar: "رواء" }, date: "2026-10",
+      url: "https://drive.google.com/file/d/13WaN19cZq1bNE10Xy0MoxUNp8OLDe7Ft/view", ratio: "9:16" },
+    { track: "reels", title: "Web Clipper", client: { en: "Rawaa", ar: "رواء" }, date: "2026-10",
+      url: "https://drive.google.com/file/d/1Rq-dWVsS0KlI3vWk2q1x0_UPeLGuQrOB/view", ratio: "9:16" },
+    { track: "reels", title: "Mobile Obsolescence", client: { en: "Rawaa", ar: "رواء" }, date: "2026-10",
+      url: "https://drive.google.com/file/d/1pEe52j5Gf9L4p2JsUT8qfgUrcwaI1kHb/view", ratio: "9:16" },
+    { track: "reels", title: "iPhone Volume", client: { en: "Rawaa", ar: "رواء" }, date: "2026-09",
+      url: "https://drive.google.com/file/d/1ZxFRL_LC-V8CcfVr7nM6zBEf1wJubfnh/view", ratio: "9:16" },
+    { track: "reels", title: "Widget Stacks", client: { en: "Rawaa", ar: "رواء" }, date: "2026-09",
+      url: "https://drive.google.com/file/d/1TqOG429hPBOzddmKQrhTM_sQ6TtSYj5V/view", ratio: "9:16" },
+    { track: "reels", title: "Gemini", client: { en: "Rawaa", ar: "رواء" }, date: "2026-09",
+      url: "https://drive.google.com/file/d/1RYRxOQ6lhKkWLdsydA4Wvza7tTfCP1TO/view", ratio: "9:16" },
+    { track: "reels", title: "UGREEN", client: { en: "Rawaa", ar: "رواء" }, date: "2026-09",
+      url: "https://drive.google.com/file/d/1NugAUbWNlA4bxfdpMSRoVF9iYWgevclu/view", ratio: "9:16" },
+    { track: "reels", title: "AI Agents", client: { en: "Rawaa", ar: "رواء" }, date: "2026-09",
+      url: "https://drive.google.com/file/d/1djo7s5aVK-LRaZankMwr81u7jU061G_3/view", ratio: "9:16" },
+
+    // ---- إعلانات وموشن ----
+    { track: "ads", title: { en: "Discover Egypt — Sundiva Travel", ar: "اكتشف مصر — Sundiva Travel" },
+      client: { en: "Travel promo", ar: "إعلان سياحي" }, date: "2026-10",
       url: "https://drive.google.com/file/d/1raUit1YF5f0kdE8RbLq0xF4WqwwjI624/view", ratio: "16:9", thumb: "thumbs/sundiva.jpg" },
-
-    { track: "editing", title: { en: "Dyson", ar: "Dyson" },
-      client: { en: "Tech reel", ar: "ريل تقني" },
-      url: "https://drive.google.com/file/d/1bmcXCwUrDN2tSMjtHpN6AUWxL9aWACMu/view", ratio: "9:16" },
-
-    { track: "motion", title: { en: "Spiro Spathis — animated ad", ar: "سبيرو سباتس — إعلان أنيميشن" },
+    { track: "ads", title: { en: "Raheeq honey", ar: "عسل رحيق" },
+      client: { en: "Product ad", ar: "إعلان منتج" }, date: "2026-04",
+      url: "https://drive.google.com/file/d/1ZFRgsVDGxJzWRBGYzwqhgVGBpDja4R-d/view", ratio: "16:9", thumb: "thumbs/raheeq.jpg" },
+    { track: "ads", title: { en: "Spiro Spathis — animated ad", ar: "سبيرو سباتس — إعلان أنيميشن" },
       client: { en: "2D animation", ar: "أنيميشن 2D" },
       url: "https://drive.google.com/file/d/15T-mejZaPDKrjn3Wg6G4z891VWrh2CwU/view", ratio: "16:9", thumb: "thumbs/spiro.jpg" },
-
-    { track: "editing", title: { en: "Iman Gadzhi-style edit", ar: "مونتاج بستايل Iman Gadzhi" },
-      client: { en: "Talking-head edit", ar: "مونتاج توك هيد" },
-      url: "https://drive.google.com/file/d/16NqOckUfra7C3dWNuWiQcOmAc8_Hk_SP/view", ratio: "9:16" },
-
-    { track: "editing", title: { en: "Raheeq honey", ar: "عسل رحيق" },
-      client: { en: "Product ad", ar: "إعلان منتج" },
-      url: "https://drive.google.com/file/d/1ZFRgsVDGxJzWRBGYzwqhgVGBpDja4R-d/view", ratio: "16:9", thumb: "thumbs/raheeq.jpg" },
-
-    { track: "motion", title: { en: "Ramadan Camp promo", ar: "إعلان رمضان كامب" },
+    { track: "ads", title: { en: "Ramadan Camp promo", ar: "إعلان رمضان كامب" },
       client: { en: "Course promo", ar: "إعلان كورسات" },
       url: "https://drive.google.com/file/d/15AfDsK2J6-07XtG_UPVBtYOB399-mbLV/view", ratio: "9:16", thumb: "thumbs/ramadan.jpg" },
-
-    { track: "editing", title: { en: "A2RL", ar: "A2RL" },
-      client: { en: "Tech reel", ar: "ريل تقني" },
-      url: "https://drive.google.com/file/d/1JfXYX-NFCPRGju8oHdj8QpoQ5jIJKL3m/view", ratio: "9:16" },
-
-    { track: "color", title: { en: "Cinematic grade 01", ar: "تلوين سينمائي 01" },
-      url: "https://drive.google.com/file/d/1M0gx0Dmnf47uVARAVyBSOCcw4w4OvDpk/view", ratio: "16:9" },
-
-    { track: "editing", title: { en: "AMD", ar: "AMD" },
-      client: { en: "Tech reel", ar: "ريل تقني" },
-      url: "https://drive.google.com/file/d/1CRElJILtJedX--pQ24yeaX3WHondSFG4/view", ratio: "9:16" },
-
-    { track: "motion", title: { en: "Grape soda", ar: "مشروب العنب" },
+    { track: "ads", title: { en: "Grape soda", ar: "مشروب العنب" },
       client: { en: "Product motion", ar: "موشن منتج" },
       url: "https://drive.google.com/file/d/11riqRQbuhlMmfUkpIyXihGHftu23IzLY/view", ratio: "1:1" },
 
+    // ---- تلوين ----
+    { track: "color", title: { en: "Cinematic grade 01", ar: "تلوين سينمائي 01" },
+      url: "https://drive.google.com/file/d/1M0gx0Dmnf47uVARAVyBSOCcw4w4OvDpk/view", ratio: "16:9" },
     { track: "color", title: { en: "Cinematic grade 02", ar: "تلوين سينمائي 02" },
       url: "https://drive.google.com/file/d/1KdDI9kfa2mh_e5NE0hAhymgYQG8mlyAI/view", ratio: "16:9" },
-
-    { track: "editing", title: { en: "UGREEN", ar: "UGREEN" },
-      client: { en: "Tech reel", ar: "ريل تقني" },
-      url: "https://drive.google.com/file/d/1NugAUbWNlA4bxfdpMSRoVF9iYWgevclu/view", ratio: "9:16" },
-
-    { track: "editing", title: { en: "Meta Muse", ar: "Meta Muse" },
-      client: { en: "Tech reel", ar: "ريل تقني" },
-      url: "https://drive.google.com/file/d/1KT_EaFhtGBfkH6w-fmW8xqsQcqUiFc_u/view", ratio: "9:16" },
-
     { track: "color", title: { en: "Cinematic grade 03", ar: "تلوين سينمائي 03" },
       url: "https://drive.google.com/file/d/1hLtr6H3G4CBo--G3eL2yp_G5P76VD-rv/view", ratio: "16:9" },
-
-    { track: "editing", title: { en: "Samsung Fold 8 Ultra", ar: "Samsung Fold 8 Ultra" },
-      client: { en: "Tech reel", ar: "ريل تقني" },
-      url: "https://drive.google.com/file/d/1CVJbTmOv4VL8jh1oPee-C5HZ_4-jYwfO/view", ratio: "9:16" },
-
     { track: "color", title: { en: "Cinematic grade 04", ar: "تلوين سينمائي 04" },
       url: "https://drive.google.com/file/d/1SmsSk2X3aWvj-W2KnBc_JfPsvs85Luc4/view", ratio: "16:9" }
   ],
