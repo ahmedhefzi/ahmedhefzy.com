@@ -70,29 +70,29 @@
     ar: {
       "meta.title": "{name} ({other}) — موشن ديزاينر ومونتير",
       "meta.desc": "{name} ({other}) موشن ديزاينر ومونتير من مصر — مونتاج فيديوهات قصيرة وموشن جرافيك وكابشن وصوت لريلز وتيك توك وشورتس.",
-      "a11y.skip": "تخطَّ إلى المحتوى",
+      "a11y.skip": "روح للمحتوى",
       "lang.switch": "Switch to English",
-      "nav.work": "الأعمال", "nav.services": "الخدمات", "nav.process": "طريقة العمل", "nav.about": "نبذة عني", "nav.cta": "تواصل معي",
+      "nav.work": "الأعمال", "nav.services": "الخدمات", "nav.process": "إزاي بشتغل", "nav.about": "عني", "nav.cta": "كلمني",
       "hero.badge": "متاح لمشاريع جديدة",
       "hero.title": "فيديوهات <em>تخطف العين</em> من أول ثانية.",
       "hero.sub": "موشن ديزاينر ومونتير للفيديوهات القصيرة.",
-      "hero.cta1": "شاهد أعمالي", "hero.cta2": "ابدأ مشروعك", "hero.portfolio": "البورتفوليو الكامل", "work.portfolio": "شاهد البورتفوليو الكامل",
-      "hero.reel": "الشوريل", "hero.latest": "أحدث الأعمال", "hero.play": "تشغيل",
+      "hero.cta1": "شوف أعمالي", "hero.cta2": "يلا نبدأ مشروعك", "hero.portfolio": "البورتفوليو كامل", "work.portfolio": "شوف البورتفوليو كامل",
+      "hero.reel": "الشوريل", "hero.latest": "أحدث الأعمال", "hero.play": "شغّل",
       "chip.captions": "كابشن", "chip.sound": "صوت",
-      "work.kicker": "أعمال مختارة", "work.title": "أحدث الأعمال",
-      "work.sub": "اضغط على أي فيديو لمشاهدته.",
-      "work.all": "الكل", "work.soon": "قريبًا", "work.soonTitle": "مشروع جديد",
-      "work.more": "عرض المزيد", "work.less": "عرض أقل", "work.latest": "الأحدث",
-      "services.kicker": "الخدمات", "services.title": "كيف أساعدك",
-      "process.kicker": "طريقة العمل", "process.title": "من الفوتيج الخام إلى فيديو جاهز للنشر",
-      "about.kicker": "نبذة عني", "about.title": "أهلًا، أنا {first}.",
-      "about.p1": "أعمل مونتاج وموشن جرافيك للفيديوهات القصيرة لصناع المحتوى والعلامات التجارية.",
-      "about.loc": "من مصر · أعمل عن بُعد", "about.focus": "فيديوهات قصيرة · موشن · مونتاج", "about.tools": "الأدوات",
-      "contact.kicker": "تواصل", "contact.title": "لديك فيديو يحتاج أن <em>يتحرّك؟</em>",
-      "contact.sub": "أخبرني عن مشروعك، وسأرد عليك بأفكار.",
-      "contact.email": "راسلني بالإيميل", "contact.wa": "تواصل عبر واتساب", "contact.copy": "نسخ الإيميل", "contact.copied": "تم نسخ الإيميل", "contact.subject": "مشروع جديد",
-      "footer.rights": "جميع الحقوق محفوظة.", "footer.top": "للأعلى",
-      "modal.close": "إغلاق", "modal.open": "فتح الأصل",
+      "work.kicker": "من أعمالي", "work.title": "أحدث الأعمال",
+      "work.sub": "دوس على أي فيديو عشان تشوفه.",
+      "work.all": "الكل", "work.soon": "قريب", "work.soonTitle": "مشروع جديد",
+      "work.more": "اعرض أكتر", "work.less": "اعرض أقل", "work.latest": "الأحدث",
+      "services.kicker": "الخدمات", "services.title": "أقدر أساعدك في إيه",
+      "process.kicker": "إزاي بشتغل", "process.title": "من الفوتيج الخام لفيديو جاهز للنشر",
+      "about.kicker": "عني", "about.title": "أهلًا، أنا {first}.",
+      "about.p1": "بعمل مونتاج وموشن جرافيك للفيديوهات القصيرة لصناع المحتوى والبراندات.",
+      "about.loc": "من مصر · بشتغل أونلاين", "about.focus": "فيديوهات قصيرة · موشن · مونتاج", "about.tools": "الأدوات",
+      "contact.kicker": "كلمني", "contact.title": "عندك فيديو محتاج <em>يتحرّك؟</em>",
+      "contact.sub": "احكيلي عن مشروعك، وهرد عليك بأفكار.",
+      "contact.email": "ابعتلي إيميل", "contact.wa": "كلمني واتساب", "contact.copy": "انسخ الإيميل", "contact.copied": "الإيميل اتنسخ", "contact.subject": "مشروع جديد",
+      "footer.rights": "كل الحقوق محفوظة.", "footer.top": "لفوق",
+      "modal.close": "اقفل", "modal.open": "افتح الأصلي",
       marquee: ["موشن جرافيك", "مونتاج فيديو", "فيديوهات قصيرة", "تلوين", "كابشن", "ساوند ديزاين", "ريلز · تيك توك · شورتس", "مونتاج"]
     }
   };
@@ -169,7 +169,7 @@
   modal.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closePlayer(); });
 
   /* ---------------- Rendering ---------------- */
-  const PALETTES = [["#5fe3ff", "#8f7dff"], ["#ff72d6", "#ffc27a"], ["#8f7dff", "#ff72d6"], ["#3dffa8", "#5fe3ff"]];
+  const PALETTES = [["#5fe3ff", "#2f6bff"], ["#4d8dff", "#8fd3ff"], ["#2f6bff", "#5fe3ff"], ["#8fd3ff", "#3b5bff"]];
   let activeTrack = "all";
 
   function renderMarquee() {
@@ -483,22 +483,26 @@
   }
   $("#langBtn").addEventListener("click", () => applyLang(lang === "en" ? "ar" : "en"));
 
-  /* ---------------- Reveal on scroll ---------------- */
-  const io = "IntersectionObserver" in window
-    ? new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      }), { threshold: 0, rootMargin: "0px 0px -6% 0px" })
-    : null;
-  function observeReveals(isRerender) {
+  /* ---------------- Reveal on scroll (down and up) ---------------- */
+  // Plays when an element comes into view: from below when scrolling down, from above when scrolling up.
+  // Only opacity + transform are animated, so the browser does it on the GPU and scrolling stays smooth.
+  const canObserve = "IntersectionObserver" in window && !reduceMotion;
+  const io = canObserve ? new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.toggle("from-top", e.boundingClientRect.top < 0);
+    e.target.classList.add("in");
+  }), { threshold: 0, rootMargin: "0px 0px -6% 0px" }) : null;
+  // once it is well off screen, reset it so it plays again next time
+  // (the 100px margin stops it from resetting while its own slide-in nudges it past the edge)
+  const out = canObserve ? new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) e.target.classList.remove("in");
+  }), { threshold: 0, rootMargin: "100px 0px 100px 0px" }) : null;
+  function observeReveals() {
     $$("[data-reveal]").forEach((el) => {
-      if (el.classList.contains("in")) return;
-      if (!io || reduceMotion) { el.classList.add("in"); return; }
-      // elements already on screen after a language switch: show at once
-      if (isRerender && el.getBoundingClientRect().top < innerHeight) {
-        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in")));
-        return;
-      }
-      io.observe(el);
+      if (!canObserve) { el.classList.add("in"); return; }
+      if (el.dataset.watch) return;
+      el.dataset.watch = "1";
+      io.observe(el); out.observe(el);
     });
   }
 
