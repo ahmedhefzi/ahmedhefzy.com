@@ -41,61 +41,61 @@
   const T = {
     en: {
       "meta.title": "{name} ({other}) — Motion Designer & Video Editor",
-      "meta.desc": "{name} ({other}) is a motion designer and video editor from Egypt — short-form edits, liquid-glass motion graphics, captions and sound for Reels, TikTok and Shorts.",
+      "meta.desc": "{name} ({other}) is a motion designer and video editor from Egypt — short-form edits, motion graphics, captions and sound for Reels, TikTok and Shorts.",
       "a11y.skip": "Skip to content",
       "lang.switch": "Switch to Arabic",
       "nav.work": "Work", "nav.services": "Services", "nav.process": "Process", "nav.about": "About", "nav.cta": "Let's talk",
       "hero.badge": "Available for new projects",
       "hero.title": "Motion that <em>stops the scroll.</em>",
-      "hero.sub": "I'm {name} — a motion designer and video editor. I turn talking-head videos into short-form content with liquid-glass graphics, sharp edits and sound that keeps people watching.",
-      "hero.cta1": "See my work", "hero.cta2": "Start a project",
+      "hero.sub": "I'm {name} — a motion designer and video editor. I turn talking-head videos into short-form content with sharp edits, motion graphics and sound that keep people watching.",
+      "hero.cta1": "See my work", "hero.cta2": "Start a project", "hero.portfolio": "Full portfolio", "work.portfolio": "See the full portfolio",
       "hero.reel": "Showreel", "hero.latest": "Latest work", "hero.play": "Play",
       "chip.captions": "Captions", "chip.sound": "Sound",
       "work.kicker": "Selected work", "work.title": "Latest work",
-      "work.sub": "Grouped by type, newest first. Tap any video to play it.",
+      "work.sub": "Tap any video to play it.",
       "work.all": "All", "work.soon": "Coming soon", "work.soonTitle": "New project",
       "work.more": "Show more", "work.less": "Show less", "work.latest": "Latest",
       "services.kicker": "Services", "services.title": "What I can do for you",
       "process.kicker": "Process", "process.title": "From raw footage to a finished video",
       "about.kicker": "About", "about.title": "Hi, I'm {first}.",
-      "about.p1": "I'm a motion designer and video editor focused on short vertical videos — Reels, TikTok and Shorts. My signature is a clean liquid-glass look: soft blur, light glints and smooth spring motion that make information feel premium.",
-      "about.p2": "Instead of filling the screen with text, I look for visual metaphors that explain the idea at a glance — and I handle the whole finish: edit, captions, transitions and sound mix.",
+      "about.p1": "I'm a motion designer and video editor focused on short vertical videos — Reels, TikTok and Shorts — for creators and brands.",
+      "about.p2": "I handle the whole finish — edit, motion graphics, captions, transitions and sound mix — so every video is ready to post.",
       "about.loc": "Based in Egypt · Working remotely", "about.focus": "Short-form · Motion · Editing", "about.tools": "Toolkit",
       "contact.kicker": "Contact", "contact.title": "Got a video that needs to <em>move?</em>",
       "contact.sub": "Tell me about your project and I'll get back to you with ideas.",
       "contact.email": "Email me", "contact.wa": "Chat on WhatsApp", "contact.copy": "Copy email", "contact.copied": "Email copied", "contact.subject": "New project inquiry",
       "footer.rights": "All rights reserved.", "footer.top": "Back to top",
       "modal.close": "Close", "modal.open": "Open original",
-      marquee: ["Motion Graphics", "Liquid Glass", "Short-form Video", "Color Grading", "Captions", "Sound Design", "Reels · TikTok · Shorts"]
+      marquee: ["Motion Graphics", "Video Editing", "Short-form Video", "Color Grading", "Captions", "Sound Design", "Reels · TikTok · Shorts"]
     },
     ar: {
       "meta.title": "{name} ({other}) — موشن ديزاينر ومونتير",
-      "meta.desc": "{name} ({other}) موشن ديزاينر ومونتير من مصر — مونتاج فيديوهات قصيرة وموشن جرافيك بستايل الزجاج وكابشن وصوت لريلز وتيك توك وشورتس.",
+      "meta.desc": "{name} ({other}) موشن ديزاينر ومونتير من مصر — مونتاج فيديوهات قصيرة وموشن جرافيك وكابشن وصوت لريلز وتيك توك وشورتس.",
       "a11y.skip": "تخطَّ للمحتوى",
       "lang.switch": "Switch to English",
       "nav.work": "الأعمال", "nav.services": "الخدمات", "nav.process": "طريقة الشغل", "nav.about": "عنّي", "nav.cta": "يلا نتكلم",
       "hero.badge": "متاح لمشاريع جديدة",
       "hero.title": "فيديوهات <em>تخطف العين</em> من أول ثانية.",
-      "hero.sub": "أنا {name} — موشن ديزاينر ومونتير. بحوّل فيديوهات التوك هيد لمحتوى قصير بجرافيكس زجاجية ومونتاج مشدود وصوت يخلّي المشاهد يكمّل للآخر.",
-      "hero.cta1": "شوف شغلي", "hero.cta2": "ابدأ مشروعك",
+      "hero.sub": "أنا {name} — موشن ديزاينر ومونتير. بحوّل فيديوهات التوك هيد لمحتوى قصير بمونتاج مشدود وموشن جرافيك وصوت يخلّي المشاهد يكمّل للآخر.",
+      "hero.cta1": "شوف شغلي", "hero.cta2": "ابدأ مشروعك", "hero.portfolio": "البورتفوليو كامل", "work.portfolio": "شوف البورتفوليو كامل",
       "hero.reel": "الشوريل", "hero.latest": "أحدث شغل", "hero.play": "شغّل",
       "chip.captions": "كابشن", "chip.sound": "صوت",
       "work.kicker": "أعمال مختارة", "work.title": "أحدث الشغل",
-      "work.sub": "متقسّم حسب النوع، والأحدث الأول. دوس على أي فيديو يشتغل.",
+      "work.sub": "دوس على أي فيديو يشتغل.",
       "work.all": "الكل", "work.soon": "قريبًا", "work.soonTitle": "مشروع جديد",
       "work.more": "اعرض أكتر", "work.less": "اعرض أقل", "work.latest": "الأحدث",
       "services.kicker": "الخدمات", "services.title": "أقدر أساعدك في إيه",
       "process.kicker": "طريقة الشغل", "process.title": "من الفوتيج الخام لفيديو جاهز للنشر",
       "about.kicker": "عنّي", "about.title": "أهلًا، أنا {first}.",
-      "about.p1": "موشن ديزاينر ومونتير متخصص في الفيديوهات الرأسية القصيرة — ريلز وتيك توك وشورتس. ستايلي المميز هو الـ Liquid Glass: بلور ناعم ولمعة ضوء وحركة مرنة بتخلّي المعلومة شكلها فخم.",
-      "about.p2": "بدل ما أملأ الشاشة كلام، بدوّر على تشبيه بصري يوصّل الفكرة من أول نظرة — وبستلم التشطيب كله: المونتاج والكابشن والترانزيشن وميكس الصوت.",
+      "about.p1": "موشن ديزاينر ومونتير متخصص في الفيديوهات الرأسية القصيرة — ريلز وتيك توك وشورتس — لصناع المحتوى والبراندات.",
+      "about.p2": "بستلم التشطيب كله — المونتاج والموشن والكابشن والترانزيشن وميكس الصوت — والفيديو يطلع جاهز للنشر.",
       "about.loc": "من مصر · بشتغل أونلاين", "about.focus": "فيديو قصير · موشن · مونتاج", "about.tools": "الأدوات",
       "contact.kicker": "تواصل", "contact.title": "عندك فيديو محتاج <em>يتحرّك؟</em>",
       "contact.sub": "احكيلي عن مشروعك وهرد عليك بأفكار.",
       "contact.email": "ابعتلي إيميل", "contact.wa": "كلّمني واتساب", "contact.copy": "انسخ الإيميل", "contact.copied": "اتنسخ الإيميل", "contact.subject": "مشروع جديد",
       "footer.rights": "جميع الحقوق محفوظة.", "footer.top": "للأعلى",
       "modal.close": "إغلاق", "modal.open": "افتح الأصل",
-      marquee: ["موشن جرافيك", "Liquid Glass", "فيديوهات قصيرة", "تلوين", "كابشن", "ساوند ديزاين", "ريلز · تيك توك · شورتس", "مونتاج"]
+      marquee: ["موشن جرافيك", "مونتاج فيديو", "فيديوهات قصيرة", "تلوين", "كابشن", "ساوند ديزاين", "ريلز · تيك توك · شورتس", "مونتاج"]
     }
   };
 
@@ -402,7 +402,18 @@
     const firstTrack = (S.tracks || [])[0];
     const latest = WORKS.find((w) => firstTrack && w.track === firstTrack.id) || WORKS[0];
     let feat = null;
-    if (S.showreel && S.showreel.url) {
+    const vid = $("#reelVideo");
+    ["#portfolioBtn", "#portfolioBtn2"].forEach((s) => { const a = $(s); if (a) { if (S.portfolio) a.href = S.portfolio; else a.style.display = "none"; } });
+    if (S.showreel && S.showreel.video && vid) {
+      const src = new URL(S.showreel.video, location.href).href;
+      if (vid.getAttribute("src") !== S.showreel.video) {
+        if (S.showreel.poster) vid.poster = S.showreel.poster;
+        vid.addEventListener("playing", () => vid.classList.add("ok"), { once: true });
+        vid.src = S.showreel.video;
+        if (!reduceMotion) vid.play().catch(() => {});
+      }
+      feat = { tag: t("hero.reel"), title: tr(S.name), url: src, ratio: S.showreel.ratio || "9:16", thumb: S.showreel.poster };
+    } else if (S.showreel && S.showreel.url) {
       feat = { tag: t("hero.reel"), title: tr(S.name), url: S.showreel.url, ratio: S.showreel.ratio || "9:16", thumb: S.showreel.thumb || thumbFor(S.showreel, "tall") };
     } else if (latest) {
       feat = { tag: t("hero.latest"), title: tr(latest.title), sub: tr(latest.client), url: latest.url, ratio: latest.ratio || "9:16", thumb: thumbFor(latest, "tall") };

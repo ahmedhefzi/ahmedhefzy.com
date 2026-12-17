@@ -20,9 +20,13 @@ window.SITE = {
   // الإيميل متقسّم نصّين عشان برامج السبام ما تلقطهوش بسهولة
   email: { user: "ahmedhefzy42", domain: "gmail.com" },
 
-  // الشوريل: لو حطيت رابطه هنا هيشتغل من الموبايل اللي في أول الصفحة.
-  // لو فاضي، الموبايل بيعرض أحدث فيديو في أول قسم.
-  showreel: { url: "", ratio: "9:16" },   // ratio: "9:16" رأسي أو "16:9" عرضي
+  // الشوريل: فيديو قصير بيشتغل لوحده (من غير صوت) جوه الموبايل اللي في أول الصفحة،
+  // ولما حد يدوس عليه بيفتح كبير. الملف showreel.mp4 والصورة showreel.jpg جنب index.html.
+  // لو مسحت video، الموبايل بيعرض أحدث فيديو في أول قسم.
+  showreel: { video: "showreel.mp4", poster: "showreel.jpg", ratio: "9:16" },
+
+  // البورتفوليو الكامل (فولدر الدرايف) — بيظهر كزرار في أول الصفحة وتحت الأعمال
+  portfolio: "https://drive.google.com/drive/folders/1ovgKXb-XnmdZnHtkKX02iS0undRFnGx3",
 
   // واتساب بيظهر كزرار جنب "ابعتلي إيميل"، والباقي أيقونات تحت
   socials: {
@@ -42,8 +46,8 @@ window.SITE = {
   tracks: [
     { id: "reels", layout: "tall", show: 8,
       label: { en: "Short-form · Rawaa", ar: "فيديوهات قصيرة · رواء" },
-      note:  { en: "Tech reels I edit and animate for Rawaa — liquid-glass graphics, captions and sound. Newest first.",
-               ar: "ريلز تقنية بعملها مونتاج وموشن لرواء — جرافيكس زجاجية وكابشن وصوت. الأحدث الأول." } },
+      note:  { en: "Tech reels I edit and animate for Rawaa.",
+               ar: "ريلز تقنية بعملها مونتاج وموشن لرواء." } },
     { id: "ads", layout: "wide",
       label: { en: "Commercials & Motion", ar: "إعلانات وموشن" },
       note:  { en: "Brand promos, product ads and 2D animation.",
@@ -63,35 +67,35 @@ window.SITE = {
   //   ratio : "9:16" رأسي، "16:9" عرضي، "1:1" مربع
   //   thumb : صورة غلاف (اختياري). درايف ويوتيوب بيجيبوا الغلاف لوحدهم
   works: [
-    // ---- ريلز رواء (الأحدث فوق) ----
+    // ---- ريلز رواء — الغلاف من إنستجرام رواء (thumbs/rawaa-*.jpg) ----
     { track: "reels", title: "Meta Muse", client: { en: "Rawaa", ar: "رواء" }, date: "2026-12",
-      url: "https://drive.google.com/file/d/1KT_EaFhtGBfkH6w-fmW8xqsQcqUiFc_u/view", ratio: "9:16" },
+      url: "https://drive.google.com/file/d/1KT_EaFhtGBfkH6w-fmW8xqsQcqUiFc_u/view", ratio: "9:16", thumb: "thumbs/rawaa-meta-muse.jpg" },
     { track: "reels", title: "MIRA AI", client: { en: "Rawaa", ar: "رواء" }, date: "2026-12",
-      url: "https://drive.google.com/file/d/1Dlqo-pur_yYj4_9ODOLN3e3tGwoznO8a/view", ratio: "9:16" },
+      url: "https://drive.google.com/file/d/1Dlqo-pur_yYj4_9ODOLN3e3tGwoznO8a/view", ratio: "9:16", thumb: "thumbs/rawaa-mira-ai.jpg" },
     { track: "reels", title: "Claude Skills for websites", client: { en: "Rawaa", ar: "رواء" }, date: "2026-12",
-      url: "https://drive.google.com/file/d/1sJ75zd1OStOv9-Q25bL79j-wxintM8aj/view", ratio: "9:16" },
+      url: "https://drive.google.com/file/d/1sJ75zd1OStOv9-Q25bL79j-wxintM8aj/view", ratio: "9:16", thumb: "thumbs/rawaa-claude-skills.jpg" },
     { track: "reels", title: "Gemini Tasks", client: { en: "Rawaa", ar: "رواء" }, date: "2026-11",
-      url: "https://drive.google.com/file/d/1yzCTqMN-jLB9vKViJn33pvnQgYLkxDWW/view", ratio: "9:16" },
+      url: "https://drive.google.com/file/d/1yzCTqMN-jLB9vKViJn33pvnQgYLkxDWW/view", ratio: "9:16", thumb: "thumbs/rawaa-gemini-tasks.jpg" },
+    { track: "reels", title: "Samsung Theme Park", client: { en: "Rawaa", ar: "رواء" }, date: "2026-10",
+      url: "https://drive.google.com/file/d/1x81oJm3THRB8wa9f4zpN8pR_ywD0wrMu/view", ratio: "9:16", thumb: "thumbs/rawaa-theme-park.jpg" },
+    { track: "reels", title: "Tech Neck", client: { en: "Rawaa", ar: "رواء" }, date: "2026-10",
+      url: "https://drive.google.com/file/d/13WaN19cZq1bNE10Xy0MoxUNp8OLDe7Ft/view", ratio: "9:16", thumb: "thumbs/rawaa-tech-neck.jpg" },
+    { track: "reels", title: "Web Clipper", client: { en: "Rawaa", ar: "رواء" }, date: "2026-10",
+      url: "https://drive.google.com/file/d/1Rq-dWVsS0KlI3vWk2q1x0_UPeLGuQrOB/view", ratio: "9:16", thumb: "thumbs/rawaa-web-clipper.jpg" },
+    { track: "reels", title: "Mobile Obsolescence", client: { en: "Rawaa", ar: "رواء" }, date: "2026-10",
+      url: "https://drive.google.com/file/d/1pEe52j5Gf9L4p2JsUT8qfgUrcwaI1kHb/view", ratio: "9:16", thumb: "thumbs/rawaa-mobile-expiry.jpg" },
+    { track: "reels", title: "UGREEN", client: { en: "Rawaa", ar: "رواء" }, date: "2026-09",
+      url: "https://drive.google.com/file/d/1NugAUbWNlA4bxfdpMSRoVF9iYWgevclu/view", ratio: "9:16", thumb: "thumbs/rawaa-ugreen.jpg" },
+    { track: "reels", title: "Gemini", client: { en: "Rawaa", ar: "رواء" }, date: "2026-09",
+      url: "https://drive.google.com/file/d/1RYRxOQ6lhKkWLdsydA4Wvza7tTfCP1TO/view", ratio: "9:16", thumb: "thumbs/rawaa-gemini.jpg" },
+    { track: "reels", title: "AI Agents", client: { en: "Rawaa", ar: "رواء" }, date: "2026-09",
+      url: "https://drive.google.com/file/d/1djo7s5aVK-LRaZankMwr81u7jU061G_3/view", ratio: "9:16", thumb: "thumbs/rawaa-ai-agents.jpg" },
     { track: "reels", title: "Suhail AI", client: { en: "Rawaa", ar: "رواء" }, date: "2026-11",
       url: "https://drive.google.com/file/d/1LJKVR36Q-dtnSUtymmLiZTn0yjPK62IV/view", ratio: "9:16" },
-    { track: "reels", title: "Theme Park", client: { en: "Rawaa", ar: "رواء" }, date: "2026-10",
-      url: "https://drive.google.com/file/d/1x81oJm3THRB8wa9f4zpN8pR_ywD0wrMu/view", ratio: "9:16" },
-    { track: "reels", title: "Tech Neck", client: { en: "Rawaa", ar: "رواء" }, date: "2026-10",
-      url: "https://drive.google.com/file/d/13WaN19cZq1bNE10Xy0MoxUNp8OLDe7Ft/view", ratio: "9:16" },
-    { track: "reels", title: "Web Clipper", client: { en: "Rawaa", ar: "رواء" }, date: "2026-10",
-      url: "https://drive.google.com/file/d/1Rq-dWVsS0KlI3vWk2q1x0_UPeLGuQrOB/view", ratio: "9:16" },
-    { track: "reels", title: "Mobile Obsolescence", client: { en: "Rawaa", ar: "رواء" }, date: "2026-10",
-      url: "https://drive.google.com/file/d/1pEe52j5Gf9L4p2JsUT8qfgUrcwaI1kHb/view", ratio: "9:16" },
     { track: "reels", title: "iPhone Volume", client: { en: "Rawaa", ar: "رواء" }, date: "2026-09",
       url: "https://drive.google.com/file/d/1ZxFRL_LC-V8CcfVr7nM6zBEf1wJubfnh/view", ratio: "9:16" },
     { track: "reels", title: "Widget Stacks", client: { en: "Rawaa", ar: "رواء" }, date: "2026-09",
       url: "https://drive.google.com/file/d/1TqOG429hPBOzddmKQrhTM_sQ6TtSYj5V/view", ratio: "9:16" },
-    { track: "reels", title: "Gemini", client: { en: "Rawaa", ar: "رواء" }, date: "2026-09",
-      url: "https://drive.google.com/file/d/1RYRxOQ6lhKkWLdsydA4Wvza7tTfCP1TO/view", ratio: "9:16" },
-    { track: "reels", title: "UGREEN", client: { en: "Rawaa", ar: "رواء" }, date: "2026-09",
-      url: "https://drive.google.com/file/d/1NugAUbWNlA4bxfdpMSRoVF9iYWgevclu/view", ratio: "9:16" },
-    { track: "reels", title: "AI Agents", client: { en: "Rawaa", ar: "رواء" }, date: "2026-09",
-      url: "https://drive.google.com/file/d/1djo7s5aVK-LRaZankMwr81u7jU061G_3/view", ratio: "9:16" },
 
     // ---- إعلانات وموشن ----
     { track: "ads", title: { en: "Discover Egypt — Sundiva Travel", ar: "اكتشف مصر — Sundiva Travel" },
@@ -125,9 +129,9 @@ window.SITE = {
   services: [
     { icon: "motion",
       title: { en: "Motion Graphics", ar: "موشن جرافيك" },
-      text:  { en: "Custom After Effects graphics for your videos — liquid-glass cards, icons, numbers and visual metaphors that explain the idea without walls of text.",
-               ar: "جرافيكس مخصّصة على After Effects لفيديوهاتك — كروت زجاجية وأيقونات وأرقام وتشبيهات بصرية تشرح الفكرة من غير ما تملأ الشاشة كلام." },
-      tags:  ["After Effects", "Liquid Glass", "Kinetic Type"] },
+      text:  { en: "Custom After Effects graphics for your videos — icons, numbers and animated visuals that explain the idea fast.",
+               ar: "جرافيكس مخصّصة على After Effects لفيديوهاتك — أيقونات وأرقام ومشاهد متحركة بتوصّل الفكرة بسرعة." },
+      tags:  ["After Effects", "Kinetic Type", "2D Animation"] },
     { icon: "edit",
       title: { en: "Short-form Editing", ar: "مونتاج الفيديوهات القصيرة" },
       text:  { en: "Fast, punchy edits for Reels, TikTok and Shorts — tight pacing, zooms on the moments that matter and smooth transitions.",

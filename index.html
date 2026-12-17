@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ahmed Hefzy (أحمد حفظي) — Motion Designer &amp; Video Editor</title>
-  <meta name="description" content="Ahmed Hefzy (أحمد حفظي) is a motion designer and video editor from Egypt — short-form edits, liquid-glass motion graphics, captions and sound for Reels, TikTok and Shorts.">
+  <meta name="description" content="Ahmed Hefzy (أحمد حفظي) is a motion designer and video editor from Egypt — short-form edits, motion graphics, captions and sound for Reels, TikTok and Shorts.">
   <meta name="author" content="Ahmed Hefzy">
   <meta name="google-site-verification" content="zW7mPUJgJ7-cEqwhJRExUHIPVOEzwDrl0hQZskur3K0">
   <meta name="theme-color" content="#06070b">
@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://ahmedhefzy.com/">
   <meta property="og:site_name" content="Ahmed Hefzy">
   <meta property="og:title" content="Ahmed Hefzy (أحمد حفظي) — Motion Designer & Video Editor">
-  <meta property="og:description" content="Short-form edits and liquid-glass motion graphics that stop the scroll.">
+  <meta property="og:description" content="Short-form edits and motion graphics that stop the scroll.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_EG">
   <meta property="og:image" content="https://ahmedhefzy.com/og-image.png">
@@ -33,7 +33,7 @@
   {"@context":"https://schema.org","@graph":[
     {"@type":"Person","@id":"https://ahmedhefzy.com/#person","name":"Ahmed Hefzy","alternateName":["أحمد حفظي","Ahmed Hefzi","Ahmed Hefzii"],
      "url":"https://ahmedhefzy.com/","image":"https://ahmedhefzy.com/og-image.png",
-     "jobTitle":"Motion Designer & Video Editor","description":"Motion designer and video editor from Egypt making short-form edits and liquid-glass motion graphics.",
+     "jobTitle":"Motion Designer & Video Editor","description":"Motion designer and video editor from Egypt making short-form edits and motion graphics.",
      "address":{"@type":"PostalAddress","addressCountry":"EG"},
      "knowsAbout":["Motion graphics","Video editing","Short-form video","Color grading","After Effects","Premiere Pro"],
      "sameAs":["https://www.facebook.com/ahmed.hefziiii"]},
@@ -82,9 +82,10 @@
             <span class="hero-name" data-reveal style="--d:1"><span>Ahmed Hefzy</span><span class="sep" aria-hidden="true"></span><span lang="ar">أحمد حفظي</span></span>
             <span class="hero-title" id="heroTitle" data-i18n-html="hero.title">Motion that <em>stops the scroll.</em></span>
           </h1>
-          <p class="hero-sub" data-reveal style="--d:4" data-i18n="hero.sub">I'm Ahmed Hefzy — a motion designer and video editor. I turn talking-head videos into short-form content with liquid-glass graphics, sharp edits and sound that keeps people watching.</p>
+          <p class="hero-sub" data-reveal style="--d:4" data-i18n="hero.sub">I'm Ahmed Hefzy — a motion designer and video editor. I turn talking-head videos into short-form content with sharp edits, motion graphics and sound that keep people watching.</p>
           <div class="hero-ctas" data-reveal style="--d:5">
             <a class="btn btn-primary" href="#work"><span data-i18n="hero.cta1">See my work</span><i class="ico" data-icon="arrow"></i></a>
+            <a class="btn btn-glass" id="portfolioBtn" href="#work" target="_blank" rel="noopener"><span data-i18n="hero.portfolio">Full portfolio</span><i class="ico" data-icon="external"></i></a>
             <a class="btn btn-glass" href="#contact" data-i18n="hero.cta2">Start a project</a>
           </div>
         </div>
@@ -94,6 +95,7 @@
           <button class="phone glass" id="reelBtn" type="button">
             <span class="screen">
               <img class="scr-img" id="reelImg" alt="" referrerpolicy="no-referrer" decoding="async">
+              <video class="scr-video" id="reelVideo" muted loop playsinline preload="none" aria-hidden="true"></video>
               <span class="scr-shade"></span>
               <span class="scr-pill"><i></i><span id="reelTag">Latest work</span></span>
               <span class="scr-play"><i class="ico" data-icon="play"></i></span>
@@ -123,10 +125,13 @@
             <p class="kicker" data-reveal><span class="num">01</span><span data-i18n="work.kicker">Selected work</span></p>
             <h2 class="h2" data-reveal style="--d:1" data-i18n="work.title">Latest work</h2>
           </div>
-          <p class="lead" data-reveal style="--d:2" data-i18n="work.sub">Grouped by type, newest first. Tap any video to play it.</p>
+          <p class="lead" data-reveal style="--d:2" data-i18n="work.sub">Tap any video to play it.</p>
         </div>
         <div class="filters" id="filters" role="tablist" data-reveal style="--d:2"></div>
         <div class="work-groups" id="workGroups"></div>
+        <div class="work-foot" data-reveal>
+          <a class="btn btn-primary" id="portfolioBtn2" href="#work" target="_blank" rel="noopener"><span data-i18n="work.portfolio">See the full portfolio</span><i class="ico" data-icon="external"></i></a>
+        </div>
       </div>
     </section>
 
@@ -164,8 +169,8 @@
         <div class="about-copy">
           <p class="kicker" data-reveal><span class="num">04</span><span data-i18n="about.kicker">About</span></p>
           <h2 class="h2" data-reveal style="--d:1" data-i18n="about.title">Hi, I'm Ahmed.</h2>
-          <p class="lead" data-reveal style="--d:2" data-i18n="about.p1">I'm a motion designer and video editor focused on short vertical videos — Reels, TikTok and Shorts. My signature is a clean liquid-glass look: soft blur, light glints and smooth spring motion that make information feel premium.</p>
-          <p class="lead" data-reveal style="--d:3" data-i18n="about.p2">Instead of filling the screen with text, I look for visual metaphors that explain the idea at a glance — and I handle the whole finish: edit, captions, transitions and sound mix.</p>
+          <p class="lead" data-reveal style="--d:2" data-i18n="about.p1">I'm a motion designer and video editor focused on short vertical videos — Reels, TikTok and Shorts — for creators and brands.</p>
+          <p class="lead" data-reveal style="--d:3" data-i18n="about.p2">I handle the whole finish — edit, motion graphics, captions, transitions and sound mix — so every video is ready to post.</p>
         </div>
         <aside class="about-card glass spot" data-reveal style="--d:2">
           <div class="monogram" aria-hidden="true"><span>AH</span></div>
