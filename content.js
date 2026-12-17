@@ -32,7 +32,7 @@ window.SITE = {
   socials: {
     whatsapp:  "https://wa.me/ahmed_hefzii",
     facebook:  "https://www.facebook.com/ahmed.hefziiii",
-    linkedin:  "",
+    linkedin:  "https://www.linkedin.com/in/ahmedhefzy/",
     instagram: "",
     behance:   "",
     youtube:   "",
