@@ -189,7 +189,7 @@ html[dir="rtl"] .ico[data-icon="arrow"] { transform: scaleX(-1); }
 }
 .nav.scrolled .nav-inner { background: rgba(14, 16, 24, .72); }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; }
-.brand-mark { width: 36px; height: 36px; flex: none; filter: drop-shadow(0 6px 16px rgba(154, 77, 255, .55)); }
+.brand-mark { width: 38px; height: 38px; flex: none; overflow: visible; filter: drop-shadow(0 6px 16px rgba(154, 77, 255, .5)); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .brand-name { font-family: var(--f-display); font-size: 15px; letter-spacing: -.01em; }
 .nav-links { display: flex; gap: 4px; margin-inline: auto; }

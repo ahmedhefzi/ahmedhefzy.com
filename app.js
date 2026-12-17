@@ -577,6 +577,22 @@
     embers.innerHTML = html;
   }
 
+  /* ---------------- Logo: the playhead plays through the letters ---------------- */
+  const playMark = (svg) => $$("animate, animateTransform", svg).forEach((an) => an.beginElement());
+  const rewindMark = (svg) => { $("clipPath rect", svg).setAttribute("width", "0"); $(".ph", svg).setAttribute("transform", "translate(0 0)"); };
+  const navMark = $(".brand .scrub"), aboutMark = $(".monogram .scrub");
+  if (!reduceMotion && navMark && navMark.pauseAnimations) {
+    rewindMark(navMark);
+    setTimeout(() => playMark(navMark), 350);
+    let last = 0;
+    $(".brand").addEventListener("mouseenter", () => { const n = Date.now(); if (n - last > 1700) { last = n; playMark(navMark); } });
+    if (aboutMark) {
+      rewindMark(aboutMark);
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { playMark(aboutMark); io.disconnect(); } }), { threshold: 0.6 });
+      io.observe(aboutMark);
+    }
+  }
+
   /* ---------------- Glow that follows the mouse ---------------- */
   const glow = $("#cursorGlow");
   if (glow && !reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
