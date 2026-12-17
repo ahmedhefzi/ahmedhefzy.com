@@ -479,7 +479,7 @@
     fillIcons();
     splitHero();
     observeReveals(true);
-    try { localStorage.setItem("lang", lang); } catch {}
+    try { sessionStorage.setItem("lang", lang); } catch {}
   }
   $("#langBtn").addEventListener("click", () => applyLang(lang === "en" ? "ar" : "en"));
 
@@ -620,11 +620,15 @@
 
   /* ---------------- Start ---------------- */
   $("#year").textContent = new Date().getFullYear();
+  // Every new visit opens in English (defaultLang). A switch to Arabic is kept only while the tab is open.
+  // A link ending in ?lang=ar opens straight in Arabic.
   let start = S.defaultLang || "en";
   try {
-    const saved = localStorage.getItem("lang");
-    if (saved) start = saved;
-    else if ((navigator.language || "").toLowerCase().startsWith("ar")) start = "ar";
+    const q = new URLSearchParams(location.search).get("lang");
+    const saved = sessionStorage.getItem("lang");
+    if (q === "ar" || q === "en") start = q;
+    else if (saved) start = saved;
+    localStorage.removeItem("lang");
   } catch {}
   applyLang(start);
 })();
