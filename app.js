@@ -358,6 +358,7 @@
 
   function renderProcess() {
     const grid = $("#processGrid");
+    if (!grid) return;
     const line = $(".process-line", grid);
     $$(".step", grid).forEach((x) => x.remove());
     (S.process || []).forEach((p, i) => {
