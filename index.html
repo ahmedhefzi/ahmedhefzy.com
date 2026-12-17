@@ -7,7 +7,7 @@
   <meta name="description" content="Ahmed Hefzy (أحمد حفظي) is a motion designer and video editor from Egypt — short-form edits, motion graphics, captions and sound for Reels, TikTok and Shorts.">
   <meta name="author" content="Ahmed Hefzy">
   <meta name="google-site-verification" content="zW7mPUJgJ7-cEqwhJRExUHIPVOEzwDrl0hQZskur3K0">
-  <meta name="theme-color" content="#05070b">
+  <meta name="theme-color" content="#06070b">
   <link rel="canonical" href="https://ahmedhefzy.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
@@ -25,7 +25,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500..700;1,6..72,500..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js')</script>
@@ -42,22 +42,16 @@
   </script>
 </head>
 <body>
-  <!-- Logo mark: slanted AH monogram (A and H share one stem) -->
+  <!-- Logo: a play button cut into timeline tracks, two tracks slipped -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="lgAH" x1="4" y1="6" x2="44" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9CC8FF"/><stop offset=".45" stop-color="#4A86FF"/><stop offset="1" stop-color="#1F4FE6"/></linearGradient>
-      <symbol id="mark" viewBox="0 0 48 48">
-        <g fill="url(#lgAH)" transform="translate(4.2 0) skewX(-10)">
-          <path d="M5 42 L21 6 H26 V42 H21 V20.6 L11.5 42 Z"/><rect x="16.4" y="26" width="25.6" height="5"/><rect x="37" y="6" width="5" height="36"/>
-        </g>
-      </symbol>
-    </defs>
+    <symbol id="mark" viewBox="0 0 48 48"><g fill="#9A4DFF" stroke="#9A4DFF" stroke-width="1.2" stroke-linejoin="round" transform="translate(0.5 0)"><polygon points="8,5 18.45,10.84 8,10.84"/><polygon points="8,13.04 22.39,13.04 32.84,18.88 8,18.88" transform="translate(3 0)"/><polygon points="8,21.08 36.77,21.08 42,24 36.77,26.92 8,26.92"/><polygon points="8,29.12 32.84,29.12 22.39,34.96 8,34.96" transform="translate(-3 0)"/><polygon points="8,37.16 18.45,37.16 8,43"/></g></symbol>
   </svg>
 
   <!-- Background -->
   <div class="bg" aria-hidden="true">
     <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-    <div class="embers" id="embers"></div>
+    <div class="grid"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
     <div class="grain"></div>
   </div>
 
@@ -98,6 +92,7 @@
           <div class="hero-ctas" data-reveal style="--d:5">
             <a class="btn btn-primary" href="#work"><span data-i18n="hero.cta1">See my work</span><i class="ico" data-icon="arrow"></i></a>
             <a class="btn btn-glass" id="portfolioBtn" href="#work" target="_blank" rel="noopener"><span data-i18n="hero.portfolio">Full portfolio</span><i class="ico" data-icon="external"></i></a>
+            <a class="btn btn-glass" href="#contact" data-i18n="hero.cta2">Start a project</a>
           </div>
         </div>
 
@@ -114,8 +109,8 @@
               <span class="scr-bar"><i></i></span>
             </span>
           </button>
-          <span class="chip glass k1"><i class="dot" style="--c:#7DB2FF"></i>After Effects</span>
-          <span class="chip glass k2"><i class="dot" style="--c:#3B7BFF"></i>Premiere Pro</span>
+          <span class="chip glass k1"><i class="dot" style="--c:#9999ff"></i>After Effects</span>
+          <span class="chip glass k2"><i class="dot" style="--c:#9b8cff"></i>Premiere Pro</span>
           <span class="chip glass k3"><i class="ico" data-icon="captions"></i><span data-i18n="chip.captions">Captions</span></span>
           <span class="chip glass k4"><i class="ico" data-icon="sound"></i><span data-i18n="chip.sound">Sound</span></span>
         </div>

@@ -564,17 +564,25 @@
     });
   }
 
-  /* ---------------- Embers in the background ---------------- */
-  const embers = $("#embers");
-  if (embers && !reduceMotion) {
-    const n = innerWidth < 700 ? 12 : 22;
-    const rnd = (a, b) => a + Math.random() * (b - a);
-    let html = "";
-    for (let i = 0; i < n; i++) {
-      const t = rnd(4.5, 9);
-      html += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--s:${rnd(2, 4.5).toFixed(1)}px;--t:${t.toFixed(1)}s;--d:${(-rnd(0, t)).toFixed(1)}s;--dx:${rnd(-12, 12).toFixed(1)}vw;--o:${rnd(.35, .9).toFixed(2)}"></i>`;
-    }
-    embers.innerHTML = html;
+  /* ---------------- Glow that follows the mouse ---------------- */
+  const glow = $("#cursorGlow");
+  if (glow && !reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let tx = innerWidth / 2, ty = innerHeight / 3, x = tx, y = ty, s = 1, ts = 1, lx = tx, ly = ty, raf = 0;
+    const loop = () => {
+      x += (tx - x) * 0.075; y += (ty - y) * 0.075;
+      ts += (1 - ts) * 0.035; s += (ts - s) * 0.08;
+      glow.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(1 - s) > 0.4 ? requestAnimationFrame(loop) : 0;
+    };
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      const v = Math.hypot(e.clientX - lx, e.clientY - ly);
+      lx = tx = e.clientX; ly = ty = e.clientY;
+      ts = Math.min(1.45, Math.max(ts, 1 + v / 140));
+      glow.classList.add("on");
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => glow.classList.remove("on"));
   }
 
   /* ---------------- Start ---------------- */
