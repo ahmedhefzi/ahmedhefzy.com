@@ -70,29 +70,29 @@
     ar: {
       "meta.title": "{name} ({other}) — موشن ديزاينر ومونتير",
       "meta.desc": "{name} ({other}) موشن ديزاينر ومونتير من مصر — مونتاج فيديوهات قصيرة وموشن جرافيك وكابشن وصوت لريلز وتيك توك وشورتس.",
-      "a11y.skip": "تخطَّ للمحتوى",
+      "a11y.skip": "تخطَّ إلى المحتوى",
       "lang.switch": "Switch to English",
-      "nav.work": "الأعمال", "nav.services": "الخدمات", "nav.process": "طريقة الشغل", "nav.about": "عنّي", "nav.cta": "يلا نتكلم",
+      "nav.work": "الأعمال", "nav.services": "الخدمات", "nav.process": "طريقة العمل", "nav.about": "نبذة عني", "nav.cta": "تواصل معي",
       "hero.badge": "متاح لمشاريع جديدة",
       "hero.title": "فيديوهات <em>تخطف العين</em> من أول ثانية.",
       "hero.sub": "موشن ديزاينر ومونتير للفيديوهات القصيرة.",
-      "hero.cta1": "شوف شغلي", "hero.cta2": "ابدأ مشروعك", "hero.portfolio": "البورتفوليو كامل", "work.portfolio": "شوف البورتفوليو كامل",
-      "hero.reel": "الشوريل", "hero.latest": "أحدث شغل", "hero.play": "شغّل",
+      "hero.cta1": "شاهد أعمالي", "hero.cta2": "ابدأ مشروعك", "hero.portfolio": "البورتفوليو الكامل", "work.portfolio": "شاهد البورتفوليو الكامل",
+      "hero.reel": "الشوريل", "hero.latest": "أحدث الأعمال", "hero.play": "تشغيل",
       "chip.captions": "كابشن", "chip.sound": "صوت",
-      "work.kicker": "أعمال مختارة", "work.title": "أحدث الشغل",
-      "work.sub": "دوس على أي فيديو يشتغل.",
+      "work.kicker": "أعمال مختارة", "work.title": "أحدث الأعمال",
+      "work.sub": "اضغط على أي فيديو لمشاهدته.",
       "work.all": "الكل", "work.soon": "قريبًا", "work.soonTitle": "مشروع جديد",
-      "work.more": "اعرض أكتر", "work.less": "اعرض أقل", "work.latest": "الأحدث",
-      "services.kicker": "الخدمات", "services.title": "أقدر أساعدك في إيه",
-      "process.kicker": "طريقة الشغل", "process.title": "من الفوتيج الخام لفيديو جاهز للنشر",
-      "about.kicker": "عنّي", "about.title": "أهلًا، أنا {first}.",
-      "about.p1": "بعمل مونتاج وموشن لفيديوهات قصيرة لصناع المحتوى والبراندات.",
-      "about.loc": "من مصر · بشتغل أونلاين", "about.focus": "فيديو قصير · موشن · مونتاج", "about.tools": "الأدوات",
-      "contact.kicker": "تواصل", "contact.title": "عندك فيديو محتاج <em>يتحرّك؟</em>",
-      "contact.sub": "احكيلي عن مشروعك وهرد عليك بأفكار.",
-      "contact.email": "ابعتلي إيميل", "contact.wa": "كلّمني واتساب", "contact.copy": "انسخ الإيميل", "contact.copied": "اتنسخ الإيميل", "contact.subject": "مشروع جديد",
+      "work.more": "عرض المزيد", "work.less": "عرض أقل", "work.latest": "الأحدث",
+      "services.kicker": "الخدمات", "services.title": "كيف أساعدك",
+      "process.kicker": "طريقة العمل", "process.title": "من الفوتيج الخام إلى فيديو جاهز للنشر",
+      "about.kicker": "نبذة عني", "about.title": "أهلًا، أنا {first}.",
+      "about.p1": "أعمل مونتاج وموشن جرافيك للفيديوهات القصيرة لصناع المحتوى والعلامات التجارية.",
+      "about.loc": "من مصر · أعمل عن بُعد", "about.focus": "فيديوهات قصيرة · موشن · مونتاج", "about.tools": "الأدوات",
+      "contact.kicker": "تواصل", "contact.title": "لديك فيديو يحتاج أن <em>يتحرّك؟</em>",
+      "contact.sub": "أخبرني عن مشروعك، وسأرد عليك بأفكار.",
+      "contact.email": "راسلني بالإيميل", "contact.wa": "تواصل عبر واتساب", "contact.copy": "نسخ الإيميل", "contact.copied": "تم نسخ الإيميل", "contact.subject": "مشروع جديد",
       "footer.rights": "جميع الحقوق محفوظة.", "footer.top": "للأعلى",
-      "modal.close": "إغلاق", "modal.open": "افتح الأصل",
+      "modal.close": "إغلاق", "modal.open": "فتح الأصل",
       marquee: ["موشن جرافيك", "مونتاج فيديو", "فيديوهات قصيرة", "تلوين", "كابشن", "ساوند ديزاين", "ريلز · تيك توك · شورتس", "مونتاج"]
     }
   };
@@ -210,7 +210,7 @@
   function groupsOf(works) {
     const tracks = (S.tracks || []).slice();
     const known = new Set(tracks.map((x) => x.id));
-    if (works.some((w) => !known.has(w.track))) tracks.push({ id: "_other", label: { en: "More work", ar: "شغل تاني" } });
+    if (works.some((w) => !known.has(w.track))) tracks.push({ id: "_other", label: { en: "More work", ar: "أعمال أخرى" } });
     return tracks
       .map((tk) => ({ tk, items: works.map((w, i) => ({ w, i })).filter(({ w }) => (known.has(w.track) ? w.track : "_other") === tk.id) }))
       .filter((g) => g.items.length);
@@ -571,7 +571,7 @@
     const rnd = (a, b) => a + Math.random() * (b - a);
     let html = "";
     for (let i = 0; i < n; i++) {
-      const t = rnd(9, 18);
+      const t = rnd(4.5, 9);
       html += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--s:${rnd(2, 4.5).toFixed(1)}px;--t:${t.toFixed(1)}s;--d:${(-rnd(0, t)).toFixed(1)}s;--dx:${rnd(-12, 12).toFixed(1)}vw;--o:${rnd(.35, .9).toFixed(2)}"></i>`;
     }
     embers.innerHTML = html;
