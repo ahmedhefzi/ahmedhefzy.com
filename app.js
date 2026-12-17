@@ -1,0 +1,449 @@
+/* Ahmed Hefzy — site logic. Content lives in content.js */
+(() => {
+  "use strict";
+  const S = window.SITE || {};
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const html = document.documentElement;
+  const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------------- Icons ---------------- */
+  const st = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const fl = (d) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>`;
+  const ICONS = {
+    arrow: st('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+    play: fl('<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>'),
+    captions: st('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 11h10M7 15h4M13 15h4"/>'),
+    sound: st('<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/>'),
+    motion: st('<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/>'),
+    edit: st('<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/>'),
+    pin: st('<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+    mail: st('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>'),
+    copy: st('<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>'),
+    external: st('<path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>'),
+    close: st('<path d="M6 6l12 12M18 6L6 18"/>'),
+    up: st('<path d="M12 19V5M6 11l6-6 6 6"/>'),
+    linkedin: fl('<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-1.75 3.4-1.75 3.6 0 4.25 2.2 4.25 5.1v6.15h-4v-5.4c0-1.3-.02-2.95-1.8-2.95-1.8 0-2.07 1.4-2.07 2.86v5.49H9.5z"/>'),
+    instagram: st('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>'),
+    behance: fl('<path d="M8.2 11.3c.9-.4 1.5-1.2 1.5-2.3C9.7 7 8.2 6 6.3 6H1v12h5.5c2.1 0 4-1 4-3.4 0-1.5-.8-2.8-2.3-3.3zM3.6 8.1h2.3c.9 0 1.6.3 1.6 1.2 0 .9-.6 1.3-1.5 1.3H3.6zm2.5 7.8H3.6v-3.2h2.6c1.1 0 1.8.4 1.8 1.6 0 1.2-.9 1.6-1.9 1.6zM17.6 9.4c-2.6 0-4.4 2-4.4 4.6 0 2.7 1.7 4.5 4.4 4.5 2 0 3.4-.9 4.1-2.9h-2.1c-.3.7-1 1.1-1.9 1.1-1.4 0-2.2-.8-2.2-2.2h6.4c.1-2.9-1.4-5.1-4.3-5.1zm-2.1 3.7c.1-1.1.8-1.9 2-1.9 1.1 0 1.8.7 1.9 1.9zM15 7h5v1.3h-5z"/>'),
+    youtube: fl('<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/>'),
+    tiktok: fl('<path d="M16.6 3c.4 2.3 1.9 3.9 4.4 4.1v3.1c-1.6.1-3-.4-4.4-1.3v6.2c0 3.6-2.6 6-6 6a5.8 5.8 0 0 1-5.9-5.8c0-3.6 3.1-6.2 6.8-5.7v3.2c-1.7-.5-3.5.7-3.5 2.5 0 1.5 1.2 2.7 2.7 2.7 1.6 0 2.7-1.1 2.7-3V3z"/>'),
+    x: fl('<path d="M17.8 3h3.3l-7.2 8.2L22.4 21h-6.6l-5.2-6.8L4.7 21H1.4l7.7-8.8L1 3h6.8l4.7 6.2zm-1.2 16.1h1.8L6.5 4.8H4.6z"/>')
+  };
+  const icon = (name) => `<i class="ico" data-icon="${name}">${ICONS[name] || ""}</i>`;
+  const fillIcons = (root = document) => $$("[data-icon]", root).forEach((el) => { if (!el.innerHTML) el.innerHTML = ICONS[el.dataset.icon] || ""; });
+
+  /* ---------------- Text ---------------- */
+  const T = {
+    en: {
+      "meta.title": "{name} — Motion Designer & Video Editor",
+      "meta.desc": "{name} is a motion designer and video editor crafting liquid-glass motion graphics and short-form edits for Reels, TikTok and Shorts.",
+      "a11y.skip": "Skip to content",
+      "lang.switch": "Switch to Arabic",
+      "nav.work": "Work", "nav.services": "Services", "nav.process": "Process", "nav.about": "About", "nav.cta": "Let's talk",
+      "hero.badge": "Available for new projects",
+      "hero.title": "Motion that <em>stops the scroll.</em>",
+      "hero.sub": "I'm {name} — a motion designer and video editor. I turn talking-head videos into short-form content with liquid-glass graphics, sharp edits and sound that keeps people watching.",
+      "hero.cta1": "See my work", "hero.cta2": "Start a project",
+      "hero.reel": "Play showreel", "hero.reelSoon": "Showreel · coming soon",
+      "phone.caption": "Ideas that move.",
+      "chip.captions": "Captions", "chip.sound": "Sound",
+      "work.kicker": "Selected work", "work.title": "Recent projects",
+      "work.sub": "Short-form videos, motion graphics and edits. Tap any project to play it.",
+      "work.all": "All", "work.soon": "Coming soon", "work.soonTitle": "New project",
+      "services.kicker": "Services", "services.title": "What I can do for you",
+      "process.kicker": "Process", "process.title": "From raw footage to a finished video",
+      "about.kicker": "About", "about.title": "Hi, I'm {first}.",
+      "about.p1": "I'm a motion designer and video editor focused on short vertical videos — Reels, TikTok and Shorts. My signature is a clean liquid-glass look: soft blur, light glints and smooth spring motion that make information feel premium.",
+      "about.p2": "Instead of filling the screen with text, I look for visual metaphors that explain the idea at a glance — and I handle the whole finish: edit, captions, transitions and sound mix.",
+      "about.loc": "Based in Egypt · Working remotely", "about.focus": "Short-form · Motion · Editing", "about.tools": "Toolkit",
+      "contact.kicker": "Contact", "contact.title": "Got a video that needs to <em>move?</em>",
+      "contact.sub": "Tell me about your project and I'll get back to you with ideas.",
+      "contact.email": "Email me", "contact.copy": "Copy email", "contact.copied": "Email copied", "contact.subject": "New project inquiry",
+      "footer.rights": "All rights reserved.", "footer.top": "Back to top",
+      "modal.close": "Close", "modal.open": "Open original",
+      marquee: ["Motion Graphics", "Liquid Glass", "Short-form Video", "Kinetic Typography", "Captions", "Sound Design", "Reels · TikTok · Shorts"]
+    },
+    ar: {
+      "meta.title": "{name} — موشن ديزاينر ومونتير",
+      "meta.desc": "{name} موشن ديزاينر ومونتير بيعمل موشن جرافيك بستايل الزجاج ومونتاج فيديوهات قصيرة لريلز وتيك توك وشورتس.",
+      "a11y.skip": "تخطَّ للمحتوى",
+      "lang.switch": "Switch to English",
+      "nav.work": "الأعمال", "nav.services": "الخدمات", "nav.process": "طريقة الشغل", "nav.about": "عنّي", "nav.cta": "يلا نتكلم",
+      "hero.badge": "متاح لمشاريع جديدة",
+      "hero.title": "فيديوهات <em>تخطف العين</em> من أول ثانية.",
+      "hero.sub": "أنا {name} — موشن ديزاينر ومونتير. بحوّل فيديوهات التوك هيد لمحتوى قصير بجرافيكس زجاجية ومونتاج مشدود وصوت يخلّي المشاهد يكمّل للآخر.",
+      "hero.cta1": "شوف شغلي", "hero.cta2": "ابدأ مشروعك",
+      "hero.reel": "شغّل الشوريل", "hero.reelSoon": "الشوريل · قريبًا",
+      "phone.caption": "أفكار بتتحرّك",
+      "chip.captions": "كابشن", "chip.sound": "صوت",
+      "work.kicker": "أعمال مختارة", "work.title": "أحدث المشاريع",
+      "work.sub": "فيديوهات قصيرة وموشن جرافيك ومونتاج. دوس على أي مشروع عشان يشتغل.",
+      "work.all": "الكل", "work.soon": "قريبًا", "work.soonTitle": "مشروع جديد",
+      "services.kicker": "الخدمات", "services.title": "أقدر أساعدك في إيه",
+      "process.kicker": "طريقة الشغل", "process.title": "من الفوتيج الخام لفيديو جاهز للنشر",
+      "about.kicker": "عنّي", "about.title": "أهلًا، أنا {first}.",
+      "about.p1": "موشن ديزاينر ومونتير متخصص في الفيديوهات الرأسية القصيرة — ريلز وتيك توك وشورتس. ستايلي المميز هو الـ Liquid Glass: بلور ناعم ولمعة ضوء وحركة مرنة بتخلّي المعلومة شكلها فخم.",
+      "about.p2": "بدل ما أملأ الشاشة كلام، بدوّر على تشبيه بصري يوصّل الفكرة من أول نظرة — وبستلم التشطيب كله: المونتاج والكابشن والترانزيشن وميكس الصوت.",
+      "about.loc": "من مصر · بشتغل أونلاين", "about.focus": "فيديو قصير · موشن · مونتاج", "about.tools": "الأدوات",
+      "contact.kicker": "تواصل", "contact.title": "عندك فيديو محتاج <em>يتحرّك؟</em>",
+      "contact.sub": "احكيلي عن مشروعك وهرد عليك بأفكار.",
+      "contact.email": "ابعتلي إيميل", "contact.copy": "انسخ الإيميل", "contact.copied": "اتنسخ الإيميل", "contact.subject": "مشروع جديد",
+      "footer.rights": "جميع الحقوق محفوظة.", "footer.top": "للأعلى",
+      "modal.close": "إغلاق", "modal.open": "افتح الأصل",
+      marquee: ["موشن جرافيك", "Liquid Glass", "فيديوهات قصيرة", "كابشن", "ساوند ديزاين", "ريلز · تيك توك · شورتس", "مونتاج"]
+    }
+  };
+
+  let lang = "en";
+  const tr = (v) => (v && typeof v === "object" ? (v[lang] ?? v.en ?? "") : (v ?? ""));
+  const fullName = () => tr(S.name) || "Ahmed Hefzy";
+  const t = (key) => {
+    let s = T[lang][key] ?? T.en[key] ?? "";
+    if (key === "brand.name") return fullName();
+    if (typeof s === "string") s = s.replace(/\{name\}/g, fullName()).replace(/\{first\}/g, fullName().split(/\s+/)[0]);
+    return s;
+  };
+
+  /* ---------------- Video links ---------------- */
+  function parseVideo(url) {
+    if (!url) return null;
+    let u;
+    try { u = new URL(url); } catch { return null; }
+    const h = u.hostname.replace(/^(www\.|m\.)/, "");
+    let m;
+    const yt = (id) => {
+      id = id.split(/[?&/#]/)[0];
+      return { type: "iframe", src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`, thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` };
+    };
+    if (h === "youtu.be") return yt(u.pathname.slice(1));
+    if (h.endsWith("youtube.com")) {
+      if (u.searchParams.get("v")) return yt(u.searchParams.get("v"));
+      if ((m = u.pathname.match(/\/(shorts|embed|live)\/([\w-]{6,})/))) return yt(m[2]);
+    }
+    if (h.endsWith("vimeo.com") && (m = u.pathname.match(/\/(\d+)/))) return { type: "iframe", src: `https://player.vimeo.com/video/${m[1]}?autoplay=1` };
+    if (h === "drive.google.com" && (m = u.pathname.match(/\/file\/d\/([^/]+)/))) return { type: "iframe", src: `https://drive.google.com/file/d/${m[1]}/preview` };
+    if (h.endsWith("instagram.com") && (m = u.pathname.match(/\/(p|reel|reels|tv)\/([\w-]+)/))) return { type: "iframe", src: `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/embed` };
+    if (h.endsWith("tiktok.com") && (m = u.pathname.match(/\/video\/(\d+)/))) return { type: "iframe", src: `https://www.tiktok.com/embed/v2/${m[1]}` };
+    if (/\.(mp4|webm|mov)$/i.test(u.pathname)) return { type: "video", src: url };
+    return { type: "link", src: url };
+  }
+
+  /* ---------------- Modal ---------------- */
+  const modal = $("#modal");
+  const modalMedia = $("#modalMedia");
+  const modalDialog = $(".modal-dialog", modal);
+  let lastFocus = null;
+
+  function openPlayer({ title, url, ratio }) {
+    const v = parseVideo(url);
+    if (!v) return;
+    if (v.type === "link") { window.open(v.src, "_blank", "noopener"); return; }
+    lastFocus = document.activeElement;
+    $("#modalTitle").textContent = title || "";
+    $("#modalOpen").href = url;
+    modalDialog.classList.toggle("vertical", ratio !== "16:9");
+    modalMedia.innerHTML = v.type === "video"
+      ? `<video src="${esc(v.src)}" controls autoplay playsinline></video>`
+      : `<iframe src="${esc(v.src)}" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    $("[data-close].icon-btn", modal).focus();
+  }
+  function closePlayer() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    modalMedia.innerHTML = "";
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  modal.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closePlayer(); });
+
+  /* ---------------- Rendering ---------------- */
+  const PALETTES = [["#5fe3ff", "#8f7dff"], ["#ff72d6", "#ffc27a"], ["#8f7dff", "#ff72d6"], ["#3dffa8", "#5fe3ff"]];
+  let activeTrack = "all";
+
+  function renderMarquee() {
+    const words = T[lang].marquee;
+    const row = words.map((w) => `<span class="${/[؀-ۿ]/.test(w) ? "ar" : ""}">${esc(w)}</span>`).join("");
+    $("#marquee").innerHTML = row + row + row + row;
+  }
+
+  function trackLabel(id) {
+    const tk = (S.tracks || []).find((x) => x.id === id);
+    return tk ? tr(tk.label) : "";
+  }
+
+  function renderWorks() {
+    const works = (S.works || []).filter((w) => w && w.url);
+    const grid = $("#works");
+    let cards = "";
+    if (!works.length) {
+      const tracks = S.tracks && S.tracks.length ? S.tracks : [{ id: "", label: "" }];
+      for (let i = 0; i < 4; i++) {
+        const tk = tracks[i % tracks.length];
+        const [a1, a2] = PALETTES[i % PALETTES.length];
+        cards += `<div class="card soon" data-track="${esc(tk.id)}" data-reveal style="--d:${i};--a1:${a1};--a2:${a2}">
+          <span class="card-art"></span><span class="shimmer"></span><span class="card-shade"></span>
+          <span class="card-meta"><span class="card-tag">${esc(t("work.soon"))}</span><span class="card-title">${esc(t("work.soonTitle"))}</span>
+          ${tk.label ? `<span class="card-client">${esc(tr(tk.label))}</span>` : ""}</span></div>`;
+      }
+    } else {
+      works.forEach((w, i) => {
+        const v = parseVideo(w.url) || {};
+        const thumb = w.thumb || v.thumb || "";
+        const [a1, a2] = PALETTES[i % PALETTES.length];
+        const title = tr(w.title);
+        cards += `<button type="button" class="card" data-i="${i}" data-track="${esc(w.track)}" data-reveal style="--d:${i % 4};--a1:${a1};--a2:${a2}" aria-label="${esc(title)}">
+          ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : `<span class="card-art"></span>`}
+          <span class="card-shade"></span>
+          <span class="card-play">${icon("play")}</span>
+          <span class="card-meta">
+            ${w.track ? `<span class="card-tag">${esc(trackLabel(w.track))}</span>` : ""}
+            <span class="card-title">${esc(title)}</span>
+            ${w.client ? `<span class="card-client">${esc(tr(w.client))}</span>` : ""}
+          </span></button>`;
+      });
+    }
+    grid.innerHTML = cards;
+    $$(".card[data-i]", grid).forEach((c) => c.addEventListener("click", () => {
+      const w = works[+c.dataset.i];
+      openPlayer({ title: tr(w.title), url: w.url, ratio: w.ratio || "9:16" });
+    }));
+    renderFilters(works);
+    applyFilter(false);
+  }
+
+  function renderFilters(works) {
+    const box = $("#filters");
+    const tracks = S.tracks || [];
+    const counts = {};
+    works.forEach((w) => { counts[w.track] = (counts[w.track] || 0) + 1; });
+    if (!works.length || tracks.length < 2) { box.innerHTML = ""; box.style.display = "none"; activeTrack = "all"; return; }
+    box.style.display = "";
+    const items = [{ id: "all", label: t("work.all"), n: works.length }]
+      .concat(tracks.filter((tk) => counts[tk.id]).map((tk) => ({ id: tk.id, label: tr(tk.label), n: counts[tk.id] })));
+    if (!items.some((x) => x.id === activeTrack)) activeTrack = "all";
+    box.innerHTML = items.map((x) => `<button type="button" role="tab" data-track="${esc(x.id)}" aria-selected="${x.id === activeTrack}">${esc(x.label)}<span class="n">${x.n}</span></button>`).join("");
+    $$("button", box).forEach((b) => b.addEventListener("click", () => {
+      activeTrack = b.dataset.track;
+      $$("button", box).forEach((x) => x.setAttribute("aria-selected", x === b));
+      applyFilter(true);
+    }));
+  }
+
+  function applyFilter(animate) {
+    $$("#works .card").forEach((c, i) => {
+      const show = activeTrack === "all" || c.dataset.track === activeTrack;
+      c.classList.toggle("hide", !show);
+      if (show && animate) {
+        c.classList.remove("in");
+        c.style.setProperty("--d", i % 4);
+        requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("in")));
+      }
+    });
+  }
+
+  function renderServices() {
+    $("#servicesGrid").innerHTML = (S.services || []).map((s, i) => `
+      <article class="service glass spot" data-reveal style="--d:${i % 2}">
+        <div class="service-ico">${icon(s.icon || "motion")}</div>
+        <h3>${esc(tr(s.title))}</h3>
+        <p>${esc(tr(s.text))}</p>
+        <div class="tags">${(s.tags || []).map((x) => `<span>${esc(tr(x))}</span>`).join("")}</div>
+      </article>`).join("");
+  }
+
+  function renderProcess() {
+    const grid = $("#processGrid");
+    const line = $(".process-line", grid);
+    $$(".step", grid).forEach((x) => x.remove());
+    (S.process || []).forEach((p, i) => {
+      const el = document.createElement("article");
+      el.className = "step glass spot";
+      el.setAttribute("data-reveal", "");
+      el.style.setProperty("--d", i);
+      el.innerHTML = `<span class="step-num">${String(i + 1).padStart(2, "0")}</span><h3>${esc(tr(p.title))}</h3><p>${esc(tr(p.text))}</p>`;
+      grid.appendChild(el);
+    });
+    if (line) grid.prepend(line);
+  }
+
+  function renderAbout() {
+    $("#tools").innerHTML = (S.toolkit || []).map((x) => `<span>${esc(x)}</span>`).join("");
+    const en = (S.name && S.name.en) || "AH";
+    $(".monogram span").textContent = en.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  }
+
+  function renderContact() {
+    const email = S.email ? `${S.email.user}@${S.email.domain}` : "";
+    const big = $("#emailBig");
+    if (email) {
+      const href = `mailto:${email}?subject=${encodeURIComponent(t("contact.subject"))}`;
+      big.textContent = email; big.href = href;
+      $("#emailBtn").href = href;
+    } else {
+      big.style.display = "none"; $("#emailBtn").style.display = "none"; $("#copyBtn").style.display = "none";
+    }
+    const names = { linkedin: "LinkedIn", instagram: "Instagram", behance: "Behance", youtube: "YouTube", tiktok: "TikTok", x: "X" };
+    $("#socials").innerHTML = Object.entries(S.socials || {})
+      .filter(([, url]) => url)
+      .map(([k, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener me" aria-label="${names[k] || k}" title="${names[k] || k}">${icon(ICONS[k] ? k : "external")}</a>`)
+      .join("");
+  }
+
+  function renderPhone() {
+    const cap = $("#phoneCaption");
+    cap.innerHTML = t("phone.caption").split(/\s+/).map((w, i) => `<span style="--i:${i}">${esc(w)}</span>`).join("");
+    const wave = $(".scr-wave");
+    if (!wave.children.length) {
+      wave.innerHTML = Array.from({ length: 22 }, (_, i) => `<i style="--i:${i};--h:${(0.35 + Math.abs(Math.sin(i * 1.7)) * 0.65).toFixed(2)}"></i>`).join("");
+    }
+    const btn = $("#reelBtn");
+    const reel = S.showreel && S.showreel.url;
+    btn.classList.toggle("has-reel", !!reel);
+    btn.setAttribute("aria-label", reel ? t("hero.reel") : t("hero.reelSoon"));
+    $("#reelLabel").textContent = reel ? t("hero.reel") : t("hero.reelSoon");
+    btn.onclick = reel ? () => openPlayer({ title: t("hero.reel"), url: S.showreel.url, ratio: S.showreel.ratio || "9:16" }) : null;
+  }
+
+  function splitHero() {
+    const h = $("#heroTitle");
+    h.classList.remove("go");
+    let i = 0;
+    [...h.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(document.createTextNode(" ")); return; }
+          const s = document.createElement("span");
+          s.className = "w"; s.style.setProperty("--i", i++); s.textContent = part;
+          frag.append(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) {
+        n.classList.add("w"); n.style.setProperty("--i", i++);
+      }
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add("go")));
+  }
+
+  /* ---------------- Language ---------------- */
+  function applyLang(l) {
+    lang = T[l] ? l : "en";
+    html.lang = lang;
+    html.dir = lang === "ar" ? "rtl" : "ltr";
+    $$("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    $$("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+    document.title = t("meta.title");
+    const md = $('meta[name="description"]');
+    if (md) md.setAttribute("content", t("meta.desc"));
+    const lb = $("#langBtn");
+    lb.textContent = lang === "en" ? "عربي" : "EN";
+    lb.setAttribute("aria-label", t("lang.switch"));
+    lb.lang = lang === "en" ? "ar" : "en";
+    $(".icon-btn[data-close]").setAttribute("aria-label", t("modal.close"));
+    $("#modalOpen").setAttribute("aria-label", t("modal.open"));
+
+    renderMarquee(); renderWorks(); renderServices(); renderProcess(); renderAbout(); renderContact(); renderPhone();
+    fillIcons();
+    splitHero();
+    observeReveals(true);
+    try { localStorage.setItem("lang", lang); } catch {}
+  }
+  $("#langBtn").addEventListener("click", () => applyLang(lang === "en" ? "ar" : "en"));
+
+  /* ---------------- Reveal on scroll ---------------- */
+  const io = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" })
+    : null;
+  function observeReveals(isRerender) {
+    $$("[data-reveal]").forEach((el) => {
+      if (el.classList.contains("in")) return;
+      if (!io || reduceMotion) { el.classList.add("in"); return; }
+      // elements already on screen after a language switch: show at once
+      if (isRerender && el.getBoundingClientRect().top < innerHeight) {
+        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in")));
+        return;
+      }
+      io.observe(el);
+    });
+  }
+
+  /* ---------------- Nav ---------------- */
+  const nav = $("#nav");
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 10);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  $("#burger").addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    $("#burger").setAttribute("aria-expanded", open);
+  });
+  $$("#navLinks a, .nav-actions .btn").forEach((a) => a.addEventListener("click", () => { nav.classList.remove("open"); $("#burger").setAttribute("aria-expanded", false); }));
+  if ("IntersectionObserver" in window) {
+    const links = $$("#navLinks a");
+    const so = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    ["work", "services", "process", "about", "contact"].forEach((id) => { const s = document.getElementById(id); if (s) so.observe(s); });
+  }
+  addEventListener("keydown", (e) => { if (e.key === "Escape") { closePlayer(); nav.classList.remove("open"); } });
+
+  /* ---------------- Copy email ---------------- */
+  const toast = $("#toast");
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+  $("#copyBtn").addEventListener("click", async () => {
+    const email = `${S.email.user}@${S.email.domain}`;
+    try { await navigator.clipboard.writeText(email); }
+    catch {
+      const ta = document.createElement("textarea"); ta.value = email; document.body.append(ta); ta.select();
+      try { document.execCommand("copy"); } catch {} ta.remove();
+    }
+    showToast(t("contact.copied"));
+  });
+
+  /* ---------------- Pointer effects ---------------- */
+  if (canHover && !reduceMotion) {
+    document.addEventListener("pointermove", (e) => {
+      const el = e.target.closest && e.target.closest(".spot");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }, { passive: true });
+
+    const hero = $(".hero"), stage = $("#stage");
+    const chips = $$(".chip", stage);
+    const depth = [18, -14, 12, -20];
+    hero.addEventListener("pointermove", (e) => {
+      const r = stage.getBoundingClientRect();
+      const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2)));
+      const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2)));
+      stage.style.setProperty("--ry", `${dx * 12}deg`);
+      stage.style.setProperty("--rx", `${-dy * 9}deg`);
+      chips.forEach((c, i) => { c.style.setProperty("--tx", `${dx * depth[i]}px`); c.style.setProperty("--ty", `${dy * depth[i]}px`); });
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => {
+      ["--rx", "--ry"].forEach((p) => stage.style.setProperty(p, "0deg"));
+      chips.forEach((c) => { c.style.setProperty("--tx", "0px"); c.style.setProperty("--ty", "0px"); });
+    });
+  }
+
+  /* ---------------- Start ---------------- */
+  $("#year").textContent = new Date().getFullYear();
+  let start = S.defaultLang || "en";
+  try {
+    const saved = localStorage.getItem("lang");
+    if (saved) start = saved;
+    else if ((navigator.language || "").toLowerCase().startsWith("ar")) start = "ar";
+  } catch {}
+  applyLang(start);
+})();
