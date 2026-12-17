@@ -416,9 +416,9 @@
         vid.src = S.showreel.video;
         if (!reduceMotion) vid.play().catch(() => {});
       }
-      feat = { tag: t("hero.reel"), title: tr(S.name), url: src, ratio: S.showreel.ratio || "9:16", thumb: S.showreel.poster };
+      feat = { reel: true, tag: t("hero.reel"), title: tr(S.name), url: src, ratio: S.showreel.ratio || "9:16", thumb: S.showreel.poster };
     } else if (S.showreel && S.showreel.url) {
-      feat = { tag: t("hero.reel"), title: tr(S.name), url: S.showreel.url, ratio: S.showreel.ratio || "9:16", thumb: S.showreel.thumb || thumbFor(S.showreel, "tall") };
+      feat = { reel: true, tag: t("hero.reel"), title: tr(S.name), url: S.showreel.url, ratio: S.showreel.ratio || "9:16", thumb: S.showreel.thumb || thumbFor(S.showreel, "tall") };
     } else if (latest) {
       feat = { tag: t("hero.latest"), title: tr(latest.title), sub: tr(latest.client), url: latest.url, ratio: latest.ratio || "9:16", thumb: thumbFor(latest, "tall") };
     }
@@ -432,7 +432,7 @@
       img.src = feat.thumb;
     }
     $("#reelTag").textContent = feat.tag;
-    $("#reelLabel").innerHTML = `${feat.sub ? `<small>${esc(feat.sub)}</small>` : ""}${esc(feat.title)}`;
+    $("#reelLabel").innerHTML = feat.reel ? "" : `${feat.sub ? `<small>${esc(feat.sub)}</small>` : ""}${esc(feat.title)}`;
     btn.setAttribute("aria-label", `${t("hero.play")}: ${feat.title}`);
     btn.onclick = () => openPlayer({ title: feat.title, url: feat.url, ratio: feat.ratio });
   }
@@ -562,6 +562,19 @@
       ["--rx", "--ry"].forEach((p) => stage.style.setProperty(p, "0deg"));
       chips.forEach((c) => { c.style.setProperty("--tx", "0px"); c.style.setProperty("--ty", "0px"); });
     });
+  }
+
+  /* ---------------- Particles rising in the background ---------------- */
+  const embers = $("#embers");
+  if (embers && !reduceMotion) {
+    const n = innerWidth < 700 ? 12 : 22;
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    let html = "";
+    for (let i = 0; i < n; i++) {
+      const t = rnd(5, 10);
+      html += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--s:${rnd(2, 4.5).toFixed(1)}px;--t:${t.toFixed(1)}s;--d:${(-rnd(0, t)).toFixed(1)}s;--dx:${rnd(-12, 12).toFixed(1)}vw;--o:${rnd(.35, .9).toFixed(2)}"></i>`;
+    }
+    embers.innerHTML = html;
   }
 
   /* ---------------- Glow that follows the mouse ---------------- */
