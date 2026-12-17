@@ -30,7 +30,9 @@
     behance: fl('<path d="M8.2 11.3c.9-.4 1.5-1.2 1.5-2.3C9.7 7 8.2 6 6.3 6H1v12h5.5c2.1 0 4-1 4-3.4 0-1.5-.8-2.8-2.3-3.3zM3.6 8.1h2.3c.9 0 1.6.3 1.6 1.2 0 .9-.6 1.3-1.5 1.3H3.6zm2.5 7.8H3.6v-3.2h2.6c1.1 0 1.8.4 1.8 1.6 0 1.2-.9 1.6-1.9 1.6zM17.6 9.4c-2.6 0-4.4 2-4.4 4.6 0 2.7 1.7 4.5 4.4 4.5 2 0 3.4-.9 4.1-2.9h-2.1c-.3.7-1 1.1-1.9 1.1-1.4 0-2.2-.8-2.2-2.2h6.4c.1-2.9-1.4-5.1-4.3-5.1zm-2.1 3.7c.1-1.1.8-1.9 2-1.9 1.1 0 1.8.7 1.9 1.9zM15 7h5v1.3h-5z"/>'),
     youtube: fl('<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/>'),
     tiktok: fl('<path d="M16.6 3c.4 2.3 1.9 3.9 4.4 4.1v3.1c-1.6.1-3-.4-4.4-1.3v6.2c0 3.6-2.6 6-6 6a5.8 5.8 0 0 1-5.9-5.8c0-3.6 3.1-6.2 6.8-5.7v3.2c-1.7-.5-3.5.7-3.5 2.5 0 1.5 1.2 2.7 2.7 2.7 1.6 0 2.7-1.1 2.7-3V3z"/>'),
-    x: fl('<path d="M17.8 3h3.3l-7.2 8.2L22.4 21h-6.6l-5.2-6.8L4.7 21H1.4l7.7-8.8L1 3h6.8l4.7 6.2zm-1.2 16.1h1.8L6.5 4.8H4.6z"/>')
+    x: fl('<path d="M17.8 3h3.3l-7.2 8.2L22.4 21h-6.6l-5.2-6.8L4.7 21H1.4l7.7-8.8L1 3h6.8l4.7 6.2zm-1.2 16.1h1.8L6.5 4.8H4.6z"/>'),
+    facebook: fl('<path d="M14 8.5V6.8c0-.8.5-1.3 1.4-1.3H17V2.2A21 21 0 0 0 14.6 2C12 2 10.5 3.6 10.5 6.3v2.2H8v3.4h2.5V22H14V11.9h2.7l.4-3.4z"/>'),
+    whatsapp: fl('<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.16 1.75 2.67 4.24 3.74 1.57.68 2.19.74 2.98.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/>')
   };
   const icon = (name) => `<i class="ico" data-icon="${name}">${ICONS[name] || ""}</i>`;
   const fillIcons = (root = document) => $$("[data-icon]", root).forEach((el) => { if (!el.innerHTML) el.innerHTML = ICONS[el.dataset.icon] || ""; });
@@ -61,10 +63,10 @@
       "about.loc": "Based in Egypt · Working remotely", "about.focus": "Short-form · Motion · Editing", "about.tools": "Toolkit",
       "contact.kicker": "Contact", "contact.title": "Got a video that needs to <em>move?</em>",
       "contact.sub": "Tell me about your project and I'll get back to you with ideas.",
-      "contact.email": "Email me", "contact.copy": "Copy email", "contact.copied": "Email copied", "contact.subject": "New project inquiry",
+      "contact.email": "Email me", "contact.wa": "Chat on WhatsApp", "contact.copy": "Copy email", "contact.copied": "Email copied", "contact.subject": "New project inquiry",
       "footer.rights": "All rights reserved.", "footer.top": "Back to top",
       "modal.close": "Close", "modal.open": "Open original",
-      marquee: ["Motion Graphics", "Liquid Glass", "Short-form Video", "Kinetic Typography", "Captions", "Sound Design", "Reels · TikTok · Shorts"]
+      marquee: ["Motion Graphics", "Liquid Glass", "Short-form Video", "Color Grading", "Captions", "Sound Design", "Reels · TikTok · Shorts"]
     },
     ar: {
       "meta.title": "{name} — موشن ديزاينر ومونتير",
@@ -90,10 +92,10 @@
       "about.loc": "من مصر · بشتغل أونلاين", "about.focus": "فيديو قصير · موشن · مونتاج", "about.tools": "الأدوات",
       "contact.kicker": "تواصل", "contact.title": "عندك فيديو محتاج <em>يتحرّك؟</em>",
       "contact.sub": "احكيلي عن مشروعك وهرد عليك بأفكار.",
-      "contact.email": "ابعتلي إيميل", "contact.copy": "انسخ الإيميل", "contact.copied": "اتنسخ الإيميل", "contact.subject": "مشروع جديد",
+      "contact.email": "ابعتلي إيميل", "contact.wa": "كلّمني واتساب", "contact.copy": "انسخ الإيميل", "contact.copied": "اتنسخ الإيميل", "contact.subject": "مشروع جديد",
       "footer.rights": "جميع الحقوق محفوظة.", "footer.top": "للأعلى",
       "modal.close": "إغلاق", "modal.open": "افتح الأصل",
-      marquee: ["موشن جرافيك", "Liquid Glass", "فيديوهات قصيرة", "كابشن", "ساوند ديزاين", "ريلز · تيك توك · شورتس", "مونتاج"]
+      marquee: ["موشن جرافيك", "Liquid Glass", "فيديوهات قصيرة", "تلوين", "كابشن", "ساوند ديزاين", "ريلز · تيك توك · شورتس", "مونتاج"]
     }
   };
 
@@ -124,7 +126,10 @@
       if ((m = u.pathname.match(/\/(shorts|embed|live)\/([\w-]{6,})/))) return yt(m[2]);
     }
     if (h.endsWith("vimeo.com") && (m = u.pathname.match(/\/(\d+)/))) return { type: "iframe", src: `https://player.vimeo.com/video/${m[1]}?autoplay=1` };
-    if (h === "drive.google.com" && (m = u.pathname.match(/\/file\/d\/([^/]+)/))) return { type: "iframe", src: `https://drive.google.com/file/d/${m[1]}/preview` };
+    if (h === "drive.google.com") {
+      const id = (m = u.pathname.match(/\/file\/d\/([^/]+)/)) ? m[1] : u.searchParams.get("id");
+      if (id) return { type: "iframe", src: `https://drive.google.com/file/d/${id}/preview`, thumb: `https://lh3.googleusercontent.com/d/${id}=w720` };
+    }
     if (h.endsWith("instagram.com") && (m = u.pathname.match(/\/(p|reel|reels|tv)\/([\w-]+)/))) return { type: "iframe", src: `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/embed` };
     if (h.endsWith("tiktok.com") && (m = u.pathname.match(/\/video\/(\d+)/))) return { type: "iframe", src: `https://www.tiktok.com/embed/v2/${m[1]}` };
     if (/\.(mp4|webm|mov)$/i.test(u.pathname)) return { type: "video", src: url };
@@ -144,7 +149,8 @@
     lastFocus = document.activeElement;
     $("#modalTitle").textContent = title || "";
     $("#modalOpen").href = url;
-    modalDialog.classList.toggle("vertical", ratio !== "16:9");
+    modalDialog.classList.toggle("vertical", ratio !== "16:9" && ratio !== "1:1");
+    modalDialog.classList.toggle("square", ratio === "1:1");
     modalMedia.innerHTML = v.type === "video"
       ? `<video src="${esc(v.src)}" controls autoplay playsinline></video>`
       : `<iframe src="${esc(v.src)}" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
@@ -197,7 +203,7 @@
         const [a1, a2] = PALETTES[i % PALETTES.length];
         const title = tr(w.title);
         cards += `<button type="button" class="card" data-i="${i}" data-track="${esc(w.track)}" data-reveal style="--d:${i % 4};--a1:${a1};--a2:${a2}" aria-label="${esc(title)}">
-          ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : `<span class="card-art"></span>`}
+          ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="card-art"></span>`}
           <span class="card-shade"></span>
           <span class="card-play">${icon("play")}</span>
           <span class="card-meta">
@@ -210,10 +216,32 @@
     grid.innerHTML = cards;
     $$(".card[data-i]", grid).forEach((c) => c.addEventListener("click", () => {
       const w = works[+c.dataset.i];
-      openPlayer({ title: tr(w.title), url: w.url, ratio: w.ratio || "9:16" });
+      openPlayer({ title: tr(w.title), url: w.url, ratio: w.ratio || c.dataset.shape || "9:16" });
     }));
+    $$(".card[data-i] img", grid).forEach((img) => {
+      if (img.complete && img.naturalWidth) fitThumb(img);
+      else {
+        img.addEventListener("load", () => fitThumb(img), { once: true });
+        img.addEventListener("error", () => { const art = document.createElement("span"); art.className = "card-art"; img.replaceWith(art); }, { once: true });
+      }
+    });
     renderFilters(works);
     applyFilter(false);
+  }
+
+  /* Horizontal or square thumbnails: show the whole frame over a blurred copy, and remember the shape for the player */
+  function fitThumb(img) {
+    const card = img.closest(".card");
+    const w = img.naturalWidth, h = img.naturalHeight;
+    if (!card || !w || !h || w < h * 0.9) return;
+    if (!card.dataset.shape) card.dataset.shape = w > h * 1.2 ? "16:9" : "1:1";
+    if (card.classList.contains("fit")) return;
+    card.classList.add("fit");
+    img.classList.add("fg");
+    const bg = img.cloneNode();
+    bg.className = "bg";
+    bg.removeAttribute("loading");
+    img.before(bg);
   }
 
   function renderFilters(works) {
@@ -287,9 +315,12 @@
     } else {
       big.style.display = "none"; $("#emailBtn").style.display = "none"; $("#copyBtn").style.display = "none";
     }
-    const names = { linkedin: "LinkedIn", instagram: "Instagram", behance: "Behance", youtube: "YouTube", tiktok: "TikTok", x: "X" };
+    const wa = (S.socials || {}).whatsapp;
+    const waBtn = $("#waBtn");
+    if (wa) { waBtn.href = wa; waBtn.style.display = ""; } else waBtn.style.display = "none";
+    const names = { whatsapp: "WhatsApp", facebook: "Facebook", linkedin: "LinkedIn", instagram: "Instagram", behance: "Behance", youtube: "YouTube", tiktok: "TikTok", x: "X" };
     $("#socials").innerHTML = Object.entries(S.socials || {})
-      .filter(([, url]) => url)
+      .filter(([k, url]) => url && k !== "whatsapp")
       .map(([k, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener me" aria-label="${names[k] || k}" title="${names[k] || k}">${icon(ICONS[k] ? k : "external")}</a>`)
       .join("");
   }
