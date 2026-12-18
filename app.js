@@ -479,14 +479,16 @@
     if (k === "sound") {
       const d = $(".s-sound", s), bars = $$(".sv-wave i", s), st = $(".sv-state", s);
       d.classList.add("raw"); st.textContent = D.raw;
-      const rawA = bars.map((b, i) => b.animate(Array.from({ length: 8 }, (_, j) => ({ transform: `scaleY(${rawH(i * 8 + j)})` })), { duration: 1100, easing: "steps(8, end)", fill: "forwards" }));
+      // raw: the bars bounce smoothly and fast (14 shapes in 0.7 s), then snap into the clean mix
+      const RAW_N = 14, RAW_MS = 700;
+      const rawA = bars.map((b, i) => b.animate(Array.from({ length: RAW_N }, (_, j) => ({ transform: `scaleY(${rawH(i * RAW_N + j)})` })), { duration: RAW_MS, easing: "linear", fill: "forwards" }));
       later(card, () => {
-        d.classList.remove("raw"); st.textContent = D.mixed; blurIn(st, 0, 300);
+        d.classList.remove("raw"); st.textContent = D.mixed; blurIn(st, 0, 260);
         bars.forEach((b, i) => {
           rawA[i].cancel();
-          b.animate([{ transform: `scaleY(${rawH(i * 8 + 7)})` }, { transform: `scaleY(${cleanH(i)})` }], { duration: 650, delay: i * 12, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+          b.animate([{ transform: `scaleY(${rawH(i * RAW_N + RAW_N - 1)})` }, { transform: `scaleY(${cleanH(i)})` }], { duration: 420, delay: i * 7, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
         });
-      }, 1150);
+      }, RAW_MS + 20);
     }
   }
 
@@ -520,7 +522,7 @@
 
   /* Scrolling to a card plays its demo once by itself, then it goes back to the text.
      It plays again the next time it scrolls into view. Tapping still opens and closes it. */
-  const SVC_PLAY_MS = { motion: 3300, edit: 3500, captions: 5200, sound: 3300 };
+  const SVC_PLAY_MS = { motion: 3300, edit: 3500, captions: 5200, sound: 3000 };
   let svcIO = null;
   const endAuto = (card) => { clearTimeout(card._autoT); card._auto = false; };
   function autoPlay(card) {
