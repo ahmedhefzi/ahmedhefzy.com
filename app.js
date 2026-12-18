@@ -59,7 +59,7 @@
       "process.kicker": "Process", "process.title": "From raw footage to a finished video",
       "about.kicker": "About", "about.title": "Hi, I'm {first}.",
       "about.p1": "I'm a motion designer and video editor. I take short vertical videos from raw footage to the final cut: editing, captions, sound and motion graphics.",
-      "about.p2": "What I love most is turning an idea into a visual, so viewers get it without extra text on screen. Most of my work is tech and AI videos for creators and brands.",
+      "about.p2": "What I love most is turning an idea into a visual, so viewers get it without extra text on screen. I've worked with creators and brands on reels, ads, motion graphics and color grading.",
       "about.loc": "Based in Egypt · Working remotely", "about.focus": "Short-form · Motion · Editing", "about.tools": "Toolkit",
       "contact.kicker": "Contact", "contact.title": "Got a video that needs to <em>move?</em>",
       "contact.sub": "Tell me about your project and I'll get back to you with ideas.",
@@ -88,7 +88,7 @@
       "process.kicker": "إزاي بشتغل", "process.title": "من الفوتيج الخام لفيديو جاهز للنشر",
       "about.kicker": "عني", "about.title": "أهلًا، أنا {first}.",
       "about.p1": "أنا موشن ديزاينر ومونتير. بستلم الفيديو القصير من الفوتيج الخام لحد النسخة النهائية: مونتاج وكابشن وصوت وموشن جرافيك.",
-      "about.p2": "أكتر حاجة بحبها إني أحوّل الفكرة لصورة، عشان اللي بيتفرج يفهمها من غير كلام كتير على الشاشة. وأغلب شغلي فيديوهات تك وذكاء اصطناعي لصناع محتوى وبراندات.",
+      "about.p2": "أكتر حاجة بحبها إني أحوّل الفكرة لصورة، عشان اللي بيتفرج يفهمها من غير كلام كتير على الشاشة. واشتغلت مع صناع محتوى وبراندات على ريلز وإعلانات وموشن جرافيك وتلوين.",
       "about.loc": "من مصر · بشتغل أونلاين", "about.focus": "فيديوهات قصيرة · موشن · مونتاج", "about.tools": "الأدوات",
       "contact.kicker": "كلمني", "contact.title": "عندك فيديو محتاج <em>يتحرّك؟</em>",
       "contact.sub": "احكيلي عن مشروعك، وهرد عليك بأفكار.",
@@ -377,15 +377,20 @@
   const rawH = (i) => .1 + ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1;
   const PEAKS = new Set([12, 13, 14, 15]);
 
+  // a person from the chest up, in real proportions (head, neck, sloped shoulders); keeps its shape at any size
+  const BUST = `<svg class="bust" viewBox="0 0 100 110" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <path class="b-body" d="M8 110C9 92 21 81 37 78.5L43 77V69h14v8l6 1.5C79 81 91 92 92 110Z"/>
+      <ellipse class="b-head" cx="50" cy="44" rx="15" ry="18"/></svg>`;
+
   function sceneHTML(k) {
     const D = SVC_TXT[lang] || SVC_TXT.en;
     if (k === "motion") return `<div class="s-motion">
         <div class="sv-num" data-bi><b>1.2M</b><small>${esc(D.views)}</small></div>
         <div class="sv-bars">${[.32, .48, .4, .62, .8, 1].map((h, i) => `<i class="lg${i === 5 ? " gold" : ""}" style="--h:${h}" data-bi></i>`).join("")}</div></div>`;
     if (k === "edit") return `<div class="s-edit">
-        <div class="sv-frame lg" data-bi><div class="sv-shot"><span class="hd"></span><span class="bd"></span></div><span class="sv-zoom">ZOOM</span></div>
+        <div class="sv-frame lg" data-bi><div class="sv-shot">${BUST}</div><span class="sv-zoom">ZOOM</span></div>
         <div class="sv-track">${[1.2, .8, 1, 1.4, .9].map((w) => `<i class="lg" style="--w:${w}" data-bi></i>`).join("")}<b class="sv-ph" data-bi></b></div></div>`;
-    if (k === "captions") return `<div class="s-cap"><span class="sv-who" data-bi></span>
+    if (k === "captions") return `<div class="s-cap"><span class="sv-who" data-bi>${BUST}</span>
         <div class="sv-line lg" data-bi>${D.cap[0].map((w) => `<span>${esc(w)}</span>`).join("")}</div></div>`;
     if (k === "sound") return `<div class="s-sound"><span class="sv-limit" data-bi><bdi dir="ltr">−6 dB</bdi></span>
         <div class="sv-wave">${Array.from({ length: WAVE_N }, (_, i) => `<i class="${PEAKS.has(i) ? "pk" : ""}" style="--h:${cleanH(i).toFixed(3)}" data-bi></i>`).join("")}</div>
@@ -502,10 +507,45 @@
     }).join("");
     $$("#servicesGrid .service").forEach((card) => {
       $$("[data-bi]", card).forEach((e) => (e.style.opacity = 0));
-      const toggle = () => (card.classList.contains("open") ? closeService(card) : openService(card));
+      const toggle = () => {
+        // a tap while the card is playing by itself keeps it open (it stops closing on its own)
+        if (card._auto) { endAuto(card); return; }
+        card.classList.contains("open") ? closeService(card) : openService(card);
+      };
       card.addEventListener("click", (e) => { if (!e.target.closest("a")) toggle(); });
       card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
     });
+    watchServices();
+  }
+
+  /* Scrolling to a card plays its demo once by itself, then it goes back to the text.
+     It plays again the next time it scrolls into view. Tapping still opens and closes it. */
+  const SVC_PLAY_MS = { motion: 3300, edit: 3500, captions: 5200, sound: 3300 };
+  let svcIO = null;
+  const endAuto = (card) => { clearTimeout(card._autoT); card._auto = false; };
+  function autoPlay(card) {
+    card._auto = true;
+    openService(card);
+    card._autoT = setTimeout(() => { if (card._auto) { card._auto = false; closeService(card); } }, SVC_PLAY_MS[card.dataset.demo] || 3500);
+  }
+  function watchServices() {
+    if (svcIO) svcIO.disconnect();
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    svcIO = new IntersectionObserver((entries) => {
+      let n = 0;
+      entries.forEach((en) => {
+        const card = en.target;
+        if (en.isIntersecting && en.intersectionRatio >= .6) {
+          if (card._seen || card.classList.contains("open")) return;
+          card._seen = true;
+          card._wait = setTimeout(() => autoPlay(card), 350 + n++ * 450);   // cards in view together play one after another
+        } else if (!en.isIntersecting) {
+          clearTimeout(card._wait); card._seen = false;
+          if (card._auto) { endAuto(card); closeService(card); }
+        }
+      });
+    }, { threshold: [0, .6] });
+    $$("#servicesGrid .service").forEach((c) => svcIO.observe(c));
   }
 
   function renderProcess() {
