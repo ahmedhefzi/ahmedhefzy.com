@@ -544,10 +544,12 @@ html[lang="ar"] .card-title { line-height: 1.5; }
 
 /* sound: a noisy grey wave becomes a clean white one under the limiter, the loud middle in gold */
 .sv-limit { position: absolute; inset-inline: 0; top: 10px; height: 16px; border-bottom: 1px dashed rgba(245, 208, 111, .55); font-size: 10px; line-height: 1; text-align: end; color: rgba(245, 208, 111, .9); }
-.sv-wave { position: absolute; inset: 30px 0 28px; display: flex; align-items: center; gap: 4px; }
-.sv-wave i { flex: 1; height: 100%; border-radius: 4px; transform: scaleY(var(--h)); background: linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, .35)); box-shadow: 0 0 10px rgba(255, 255, 255, .2); transition: background .3s; }
+.sv-wave { position: absolute; inset: 30px 0 28px; }
+/* raw -> mixed is one smooth fade on the whole wave (grey and dim -> white and gold), never a per-bar colour snap */
+.sv-bars { position: absolute; inset: 0; display: flex; align-items: center; gap: 4px; transition: filter .45s cubic-bezier(.33, 0, .2, 1); }
+.raw .sv-bars { filter: grayscale(1) brightness(.42); }
+.sv-wave i { flex: 1; height: 100%; border-radius: 4px; transform: scaleY(var(--h)); will-change: transform; background: linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, .35)); box-shadow: 0 0 10px rgba(255, 255, 255, .2); }
 .sv-wave i.pk { background: linear-gradient(#FFE7A3, #F5D06F); box-shadow: 0 0 14px rgba(245, 208, 111, .55); }
-.raw .sv-wave i, .raw .sv-wave i.pk { background: rgba(255, 255, 255, .22); box-shadow: none; }
 .sv-state { position: absolute; inset-inline-start: 0; bottom: 2px; font-size: 11.5px; font-weight: 600; color: var(--c1); }
 .raw .sv-state { color: var(--muted); }
 

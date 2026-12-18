@@ -393,7 +393,7 @@
     if (k === "captions") return `<div class="s-cap"><span class="sv-who" data-bi>${BUST}</span>
         <div class="sv-line lg" data-bi>${D.cap[0].map((w) => `<span>${esc(w)}</span>`).join("")}</div></div>`;
     if (k === "sound") return `<div class="s-sound"><span class="sv-limit" data-bi><bdi dir="ltr">−6 dB</bdi></span>
-        <div class="sv-wave" data-bi>${Array.from({ length: WAVE_N }, (_, i) => `<i class="${PEAKS.has(i) ? "pk" : ""}" style="--h:${cleanH(i).toFixed(3)}"></i>`).join("")}</div>
+        <div class="sv-wave" data-bi><div class="sv-bars">${Array.from({ length: WAVE_N }, (_, i) => `<i class="${PEAKS.has(i) ? "pk" : ""}" style="--h:${cleanH(i).toFixed(3)}"></i>`).join("")}</div></div>
         <span class="sv-state" data-bi>${esc(D.mixed)}</span></div>`;
     return "";
   }
@@ -414,6 +414,10 @@
     card.classList.add("open"); card.setAttribute("aria-expanded", "true");
     const scene = $(".sv-scene", card);
     scene.innerHTML = sceneHTML(card.dataset.demo);
+    if (!reduceMotion && card.dataset.demo === "sound") {   // start in the raw look, so it never snaps from mixed to raw
+      $(".s-sound", scene).classList.add("raw");
+      $(".sv-state", scene).textContent = (SVC_TXT[lang] || SVC_TXT.en).raw;
+    }
     const items = $$("[data-bi]", $(".svc-stage", card));
     items.forEach((e) => (e.style.opacity = 0));
     blurOut($(".svc-content", card), 0, 180);
@@ -477,16 +481,19 @@
       });
     }
     if (k === "sound") {
+      // the card already opened in its raw look (see openService), so nothing jumps at the start
       const d = $(".s-sound", s), bars = $$(".sv-wave i", s), st = $(".sv-state", s);
-      d.classList.add("raw"); st.textContent = D.raw;
-      // raw: the bars bounce smoothly and fast (14 shapes in 0.7 s), then snap into the clean mix
+      // raw: the bars bounce smoothly and fast (14 shapes in 0.7 s)
       const RAW_N = 14, RAW_MS = 700;
       const rawA = bars.map((b, i) => b.animate(Array.from({ length: RAW_N }, (_, j) => ({ transform: `scaleY(${rawH(i * RAW_N + j)})` })), { duration: RAW_MS, easing: "linear", fill: "forwards" }));
       later(card, () => {
-        d.classList.remove("raw"); st.textContent = D.mixed; blurIn(st, 0, 260);
+        // mixed: the whole wave fades up to white and gold while the bars settle, and the label blurs out and back in
+        d.classList.remove("raw");
+        blurOut(st, 0, 120);
+        later(card, () => { st.textContent = D.mixed; blurIn(st, 0, 320); }, 120);
         bars.forEach((b, i) => {
           rawA[i].cancel();
-          b.animate([{ transform: `scaleY(${rawH(i * RAW_N + RAW_N - 1)})` }, { transform: `scaleY(${cleanH(i)})` }], { duration: 420, delay: i * 7, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+          b.animate([{ transform: `scaleY(${rawH(i * RAW_N + RAW_N - 1)})` }, { transform: `scaleY(${cleanH(i)})` }], { duration: 520, delay: i * 8, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
         });
       }, RAW_MS + 20);
     }
