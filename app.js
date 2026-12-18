@@ -346,14 +346,166 @@
       }
     });
   }
+  /* ---------- Service cards: tap and the text blurs out, a small demo blurs in (Ahmed's blur in / blur out) ---------- */
+  const SVC_TXT = {
+    en: { views: "views", raw: "Raw", mixed: "Mixed", cap: [["Ideas", "you", "can", "see"], ["without", "extra", "text"], ["Ideas", "you", "can", "see"]] },
+    ar: { views: "مشاهدة", raw: "خام", mixed: "بعد الميكس", cap: [["الفكرة", "بتوصل", "من", "غير"], ["كلام", "كتير"], ["الفكرة", "بتوصل", "من", "غير"]] }
+  };
+  const GOLD = "#F5D06F";
+  const SVC_ICONS = {
+    // After Effects graph editor: an eased speed curve with its two handles
+    motion: `<svg class="si i-motion" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 26C14 26 18 6 27 6"/><path d="M5 26h7M27 6h-7" stroke-opacity=".55"/>
+      <circle cx="5" cy="26" r="2" fill="#fff"/><circle cx="27" cy="6" r="2" fill="#fff"/>
+      <circle class="acc" cx="12.5" cy="26" r="2.2" fill="${GOLD}" stroke="none"/><circle class="acc" cx="19.5" cy="6" r="2.2" fill="${GOLD}" stroke="none"/></svg>`,
+    // a vertical video with its progress bar
+    edit: `<svg class="si i-edit" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="9" y="3.5" width="14" height="21" rx="3.5"/><path d="M14 10.8v6.4l5-3.2z" fill="#fff"/>
+      <path d="M5 28.5h22" stroke-opacity=".35"/><path class="prog acc" d="M5 28.5h13" stroke="${GOLD}" stroke-width="2.2"/></svg>`,
+    // a caption line under a speaker, one word in gold
+    captions: `<svg class="si i-cap" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="16" cy="9" r="4"/><path d="M8.5 20c1.3-3.3 4.2-5 7.5-5s6.2 1.7 7.5 5" stroke-opacity=".55"/>
+      <rect x="3.5" y="23" width="10" height="5" rx="2" fill="#fff" stroke="none"/><rect class="w2 acc" x="15.5" y="23" width="13" height="5" rx="2" fill="${GOLD}" stroke="none"/></svg>`,
+    // a clean waveform, the loud middle in gold
+    sound: `<svg class="si i-sound" viewBox="0 0 32 32" fill="none" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+      ${[[4, 4], [8.5, 10], [13, 17], [17.5, 22], [22, 13], [26.5, 7]].map(([x, h], i) =>
+        `<path${i === 2 || i === 3 ? ' class="acc"' : ""} d="M${x} ${16 - h / 2}V${16 + h / 2}" stroke="${i === 2 || i === 3 ? GOLD : "#fff"}" style="--i:${i}"/>`).join("")}</svg>`
+  };
+
+  const WAVE_N = 28;
+  const cleanH = (i) => .3 + .55 * Math.pow(Math.sin((i + 1) / (WAVE_N + 1) * Math.PI), 1.3) + .1 * Math.sin(i * 1.9);
+  const rawH = (i) => .1 + ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1;
+  const PEAKS = new Set([12, 13, 14, 15]);
+
+  function sceneHTML(k) {
+    const D = SVC_TXT[lang] || SVC_TXT.en;
+    if (k === "motion") return `<div class="s-motion">
+        <div class="sv-num" data-bi><b>1.2M</b><small>${esc(D.views)}</small></div>
+        <div class="sv-bars">${[.32, .48, .4, .62, .8, 1].map((h, i) => `<i class="lg${i === 5 ? " gold" : ""}" style="--h:${h}" data-bi></i>`).join("")}</div></div>`;
+    if (k === "edit") return `<div class="s-edit">
+        <div class="sv-frame lg" data-bi><div class="sv-shot"><span class="hd"></span><span class="bd"></span></div><span class="sv-zoom">ZOOM</span></div>
+        <div class="sv-track">${[1.2, .8, 1, 1.4, .9].map((w) => `<i class="lg" style="--w:${w}" data-bi></i>`).join("")}<b class="sv-ph" data-bi></b></div></div>`;
+    if (k === "captions") return `<div class="s-cap"><span class="sv-who" data-bi></span>
+        <div class="sv-line lg" data-bi>${D.cap[0].map((w) => `<span>${esc(w)}</span>`).join("")}</div></div>`;
+    if (k === "sound") return `<div class="s-sound"><span class="sv-limit" data-bi><bdi dir="ltr">−6 dB</bdi></span>
+        <div class="sv-wave">${Array.from({ length: WAVE_N }, (_, i) => `<i class="${PEAKS.has(i) ? "pk" : ""}" style="--h:${cleanH(i).toFixed(3)}" data-bi></i>`).join("")}</div>
+        <span class="sv-state" data-bi>${esc(D.mixed)}</span></div>`;
+    return "";
+  }
+
+  /* blur in: the blur holds for the first 30 %, opacity rises over the whole In; no scale, no slide */
+  const BLUR = 14;
+  const blurIn = (el, delay = 0, dur = 420) => el.animate([
+    { filter: `blur(${BLUR}px)`, opacity: 0 },
+    { filter: `blur(${BLUR}px)`, opacity: .3, offset: .3 },
+    { filter: "blur(0px)", opacity: 1 }], { duration: reduceMotion ? 1 : dur, delay: reduceMotion ? 0 : delay, easing: "cubic-bezier(.33,0,.2,1)", fill: "both" });
+  const blurOut = (el, delay = 0, dur = 160) => el.animate([
+    { filter: "blur(0px)", opacity: 1 }, { filter: `blur(${BLUR}px)`, opacity: 0 }], { duration: reduceMotion ? 1 : dur, delay: reduceMotion ? 0 : delay, easing: "ease-in", fill: "both" });
+  const later = (card, fn, ms) => { const t = setTimeout(fn, ms); (card._t = card._t || []).push(t); };
+  const stopCard = (card) => { (card._t || []).forEach(clearTimeout); card._t = []; card.getAnimations({ subtree: true }).forEach((a) => a.cancel()); };
+
+  function openService(card) {
+    stopCard(card);
+    card.classList.add("open"); card.setAttribute("aria-expanded", "true");
+    const scene = $(".sv-scene", card);
+    scene.innerHTML = sceneHTML(card.dataset.demo);
+    const items = $$("[data-bi]", $(".svc-stage", card));
+    items.forEach((e) => (e.style.opacity = 0));
+    blurOut($(".svc-content", card), 0, 180);
+    items.forEach((e, i) => blurIn(e, 200 + Math.min(i, 8) * 90));
+    if (!reduceMotion) later(card, () => playScene(card), 450);
+  }
+
+  function closeService(card) {
+    stopCard(card);
+    $$("[data-bi]", $(".svc-stage", card)).forEach((e) => blurOut(e, 0, 140));
+    blurIn($(".svc-content", card), 140, 380);
+    later(card, () => { card.classList.remove("open"); card.setAttribute("aria-expanded", "false"); }, 360);
+  }
+
+  function playScene(card) {
+    const k = card.dataset.demo, s = $(".sv-scene", card), D = SVC_TXT[lang] || SVC_TXT.en;
+    if (k === "motion") {
+      const b = $(".sv-num b", s), t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / 1600), n = 1.2e6 * (1 - Math.pow(1 - p, 3));
+        b.textContent = n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(Math.round(n));
+        if (p < 1 && card.classList.contains("open")) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      $$(".sv-bars i", s).forEach((bar, i) => bar.animate([{ transform: "scaleY(.05)" }, { transform: `scaleY(${bar.style.getPropertyValue("--h")})` }],
+        { duration: 900, delay: i * 110, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
+      later(card, () => {
+        const g = $(".sv-bars i.gold", s); g.classList.add("glint", "go");
+        g.animate([{ transform: "scaleY(1)" }, { transform: "scale(1.06,.96)" }, { transform: "scaleY(1)" }], { duration: 420, easing: "ease-out" });
+      }, 1250);
+    }
+    if (k === "edit") {
+      const clips = $$(".sv-track i", s), ph = $(".sv-ph", s), shot = $(".sv-shot", s), zoom = $(".sv-zoom", s), track = $(".sv-track", s);
+      const SH = ["rgba(124,58,237,.55)", "rgba(167,139,250,.45)", "rgba(245,208,111,.45)", "rgba(109,40,217,.6)", "rgba(196,181,253,.4)"];
+      const dir = document.documentElement.dir === "rtl" ? -1 : 1;
+      const sweep = 2000, total = clips.reduce((a, x) => a + parseFloat(x.style.getPropertyValue("--w")), 0);
+      ph.animate([{ transform: "translateX(0)" }, { transform: `translateX(${dir * (track.clientWidth - 2)}px)` }], { duration: sweep, easing: "linear", fill: "forwards" });
+      let acc = 0;
+      clips.forEach((x, i) => {
+        const at = sweep * acc / total;
+        later(card, () => { clips.forEach((y) => y.classList.toggle("on", y === x)); shot.style.setProperty("--shot", SH[i]); }, at);
+        if (i === 3) later(card, () => {
+          shot.animate([{ transform: "scale(1)" }, { transform: "scale(1.3)", offset: .3 }, { transform: "scale(1.3)", offset: .7 }, { transform: "scale(1)" }], { duration: 900, easing: "cubic-bezier(.65,0,.35,1)" });
+          blurIn(zoom, 0, 300); later(card, () => blurOut(zoom, 0, 160), 700);
+        }, at + 60);
+        acc += parseFloat(x.style.getPropertyValue("--w"));
+      });
+      later(card, () => clips.forEach((y) => y.classList.remove("on")), sweep + 300);
+    }
+    if (k === "captions") {
+      const line = $(".sv-line", s);
+      let t = 100;
+      D.cap.forEach((ch, ci) => {
+        later(card, () => { line.innerHTML = ch.map((w) => `<span style="opacity:0">${esc(w)}</span>`).join(""); }, t);
+        ch.forEach((_, wi) => later(card, () => {
+          const ws = $$("span", line);
+          ws.forEach((x, j) => x.classList.toggle("now", j === wi && ci < D.cap.length - 1));
+          blurIn(ws[wi], 0, 260);
+        }, t + 40 + wi * 320));
+        t += 40 + ch.length * 320 + 380;
+      });
+    }
+    if (k === "sound") {
+      const d = $(".s-sound", s), bars = $$(".sv-wave i", s), st = $(".sv-state", s);
+      d.classList.add("raw"); st.textContent = D.raw;
+      const rawA = bars.map((b, i) => b.animate(Array.from({ length: 8 }, (_, j) => ({ transform: `scaleY(${rawH(i * 8 + j)})` })), { duration: 1100, easing: "steps(8, end)", fill: "forwards" }));
+      later(card, () => {
+        d.classList.remove("raw"); st.textContent = D.mixed; blurIn(st, 0, 300);
+        bars.forEach((b, i) => {
+          rawA[i].cancel();
+          b.animate([{ transform: `scaleY(${rawH(i * 8 + 7)})` }, { transform: `scaleY(${cleanH(i)})` }], { duration: 650, delay: i * 12, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+        });
+      }, 1150);
+    }
+  }
+
   function renderServices() {
-    $("#servicesGrid").innerHTML = (S.services || []).map((s, i) => `
-      <article class="service glass spot" data-reveal style="--d:${i % 2}">
-        <div class="service-ico">${icon(s.icon || "motion")}</div>
-        <h3>${esc(tr(s.title))}</h3>
-        <p>${esc(tr(s.text))}</p>
-        <div class="tags">${(s.tags || []).map((x) => `<span>${esc(tr(x))}</span>`).join("")}</div>
-      </article>`).join("");
+    $("#servicesGrid").innerHTML = (S.services || []).map((s, i) => {
+      const k = s.icon || "motion", title = esc(tr(s.title));
+      return `
+      <article class="service glass spot" data-reveal style="--d:${i % 2}" data-demo="${esc(k)}" tabindex="0" role="button" aria-expanded="false" aria-label="${title}">
+        <span class="svc-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5v11M6.5 12h11"/></svg></span>
+        <div class="svc-content">
+          <div class="service-ico">${SVC_ICONS[k] || icon(k)}</div>
+          <h3>${title}</h3>
+          <p>${esc(tr(s.text))}</p>
+          <div class="tags">${(s.tags || []).map((x) => `<span>${esc(tr(x))}</span>`).join("")}</div>
+        </div>
+        <div class="svc-stage" aria-hidden="true"><div class="sv-scene"></div><div class="sv-foot"><span class="sv-title" data-bi>${title}</span></div></div>
+      </article>`;
+    }).join("");
+    $$("#servicesGrid .service").forEach((card) => {
+      $$("[data-bi]", card).forEach((e) => (e.style.opacity = 0));
+      const toggle = () => (card.classList.contains("open") ? closeService(card) : openService(card));
+      card.addEventListener("click", (e) => { if (!e.target.closest("a")) toggle(); });
+      card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    });
   }
 
   function renderProcess() {

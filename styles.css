@@ -449,6 +449,101 @@ html[lang="ar"] .card-title { line-height: 1.5; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags span { padding: 5px 12px; border-radius: 999px; font-size: 12.5px; color: rgba(255, 255, 255, .8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13); direction: ltr; unicode-bidi: isolate; }
 
+/* service cards: tap and the text blurs out, a small demo blurs in */
+.service { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.service:focus-visible { outline: 2px solid var(--c1); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .service { cursor: default; } }
+
+/* + that turns into × */
+.svc-toggle {
+  position: absolute; z-index: 5; top: clamp(22px, 2.6vw, 32px); inset-inline-end: clamp(22px, 2.6vw, 32px);
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--text);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2), inset 0 1px 0 rgba(255, 255, 255, .35);
+  transition: transform .5s var(--ease), color .3s;
+}
+.svc-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.service:hover .svc-toggle { color: var(--c1); }
+.service.open .svc-toggle { transform: rotate(45deg); color: var(--c1); }
+
+/* icons: white line + soft glow + one gold accent, calm breathing on hover */
+.service-ico .si { width: 30px; height: 30px; overflow: visible; filter: drop-shadow(0 0 5px rgba(255, 255, 255, .35)); }
+.si .acc { filter: drop-shadow(0 0 4px rgba(245, 208, 111, .8)); }
+.i-sound path { transform-box: fill-box; transform-origin: center; }
+.i-edit .prog { transform-box: fill-box; transform-origin: left center; }
+.service:hover .i-motion .acc, .service:hover .i-cap .w2 { animation: si-breathe 2.4s ease-in-out infinite; }
+.service:hover .i-edit .prog { animation: si-prog 2.4s cubic-bezier(.65, 0, .35, 1) infinite; }
+.service:hover .i-sound path { animation: si-breatheY 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * .12s); }
+@keyframes si-breathe { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes si-breatheY { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.6); } }
+@keyframes si-prog { 0% { transform: scaleX(.15); } 60%, 100% { transform: scaleX(1); } }
+
+/* the stage that replaces the text */
+.svc-stage {
+  position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; gap: 14px;
+  padding: clamp(26px, 3vw, 38px); padding-top: calc(clamp(26px, 3vw, 38px) + 54px);
+  pointer-events: none; visibility: hidden;
+}
+.service.open .svc-stage { visibility: visible; }
+.sv-scene { flex: 1; min-height: 150px; position: relative; }
+.sv-scene > div { position: absolute; inset: 0; }
+.sv-title { font-family: var(--f-display); font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+
+/* liquid glass material + light glint */
+.lg {
+  position: relative; border-radius: 16px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .04) 58%, rgba(255, 255, 255, .09));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 0 0 1px rgba(255, 255, 255, .13), 0 12px 30px -12px rgba(0, 0, 0, .65);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.glint { overflow: hidden; }
+.glint::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .32) 50%, transparent 58%); transform: translateX(-130%);
+}
+.glint.go::after { animation: sv-glint .75s cubic-bezier(.45, 0, .2, 1) forwards; }
+@keyframes sv-glint { to { transform: translateX(130%); } }
+
+/* motion: views counter + glass bars */
+.s-motion { display: flex; align-items: center; gap: 18px; }
+.sv-num { min-width: 104px; }
+.sv-num b { display: block; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 32px; line-height: 1; letter-spacing: -.03em; direction: ltr; text-align: start; font-variant-numeric: tabular-nums; text-shadow: 0 0 24px rgba(255, 255, 255, .25); }
+.sv-num small { color: var(--muted); font-size: 13px; }
+.sv-bars { flex: 1; height: 72%; max-height: 120px; display: flex; align-items: flex-end; gap: 7px; }
+.sv-bars i { flex: 1; height: 100%; border-radius: 10px 10px 6px 6px; transform-origin: bottom; transform: scaleY(var(--h)); }
+.sv-bars i.gold { background: linear-gradient(to top, rgba(245, 208, 111, .25), rgba(245, 208, 111, .75)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 0 0 1px rgba(245, 208, 111, .6), 0 0 26px rgba(245, 208, 111, .35); }
+
+/* editing: a playhead runs over glass clips, the frame cuts and punches in */
+.s-edit { display: flex; align-items: center; gap: 20px; }
+.sv-frame { width: 74px; height: 124px; flex: none; border-radius: 14px; overflow: hidden; }
+.sv-shot { position: absolute; inset: 4px; border-radius: 11px; overflow: hidden; background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, .2), transparent 60%), var(--shot, rgba(124, 58, 237, .55)); }
+.sv-shot .hd { position: absolute; left: 50%; top: 28%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: rgba(255, 255, 255, .35); }
+.sv-shot .bd { position: absolute; left: 50%; bottom: -14px; width: 48px; height: 44px; margin-left: -24px; border-radius: 24px 24px 0 0; background: rgba(255, 255, 255, .25); }
+.sv-zoom { position: absolute; top: 8px; left: 8px; right: 8px; padding: 2px 0; border-radius: 6px; text-align: center; font: 700 9px/1.4 "Inter", sans-serif; letter-spacing: .12em; color: #1A1205; background: var(--c1); opacity: 0; }
+.sv-track { position: relative; flex: 1; height: 56px; display: flex; gap: 4px; }
+.sv-track i { flex: var(--w) 1 0; border-radius: 10px; transition: box-shadow .2s; }
+.sv-track i.on { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 0 0 1.5px var(--c1), 0 0 22px rgba(245, 208, 111, .35); }
+.sv-ph { position: absolute; top: -14px; bottom: -14px; inset-inline-start: 0; width: 2px; border-radius: 2px; background: var(--c1); box-shadow: 0 0 12px rgba(245, 208, 111, .8); }
+.sv-ph::before { content: ""; position: absolute; top: -3px; left: -5px; width: 12px; height: 10px; background: var(--c1); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+
+/* captions: words blur in one by one, the spoken one in gold */
+.s-cap { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; overflow: hidden; border-radius: 22px; }
+.sv-who { position: absolute; left: 50%; top: 0; width: 120px; height: 150px; margin-left: -60px; }
+.sv-who::before { content: ""; position: absolute; left: 50%; top: 0; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
+.sv-who::after { content: ""; position: absolute; left: 0; right: 0; top: 52px; height: 110px; border-radius: 60px 60px 0 0; background: rgba(255, 255, 255, .07); }
+.sv-line { position: relative; z-index: 1; display: flex; gap: 6px; padding: 8px 12px; border-radius: 14px; font-family: var(--f-display); font-weight: 700; font-size: 17px; line-height: 1.3; min-height: 42px; }
+.sv-line span { padding: 2px 7px; border-radius: 7px; transition: color .15s, background .15s; }
+.sv-line span.now { color: #1A1205; background: var(--c1); }
+
+/* sound: a noisy grey wave becomes a clean white one under the limiter, the loud middle in gold */
+.sv-limit { position: absolute; inset-inline: 0; top: 10px; height: 16px; border-bottom: 1px dashed rgba(245, 208, 111, .55); font-size: 10px; line-height: 1; text-align: end; color: rgba(245, 208, 111, .9); }
+.sv-wave { position: absolute; inset: 30px 0 28px; display: flex; align-items: center; gap: 4px; }
+.sv-wave i { flex: 1; height: 100%; border-radius: 4px; transform: scaleY(var(--h)); background: linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, .35)); box-shadow: 0 0 10px rgba(255, 255, 255, .2); transition: background .3s; }
+.sv-wave i.pk { background: linear-gradient(#FFE7A3, #F5D06F); box-shadow: 0 0 14px rgba(245, 208, 111, .55); }
+.raw .sv-wave i, .raw .sv-wave i.pk { background: rgba(255, 255, 255, .22); box-shadow: none; }
+.sv-state { position: absolute; inset-inline-start: 0; bottom: 2px; font-size: 11.5px; font-weight: 600; color: var(--c1); }
+.raw .sv-state { color: var(--muted); }
+
 /* ---------- Process ---------- */
 .process { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .process-line { position: absolute; top: 46px; inset-inline: 6%; height: 2px; z-index: -1; }
