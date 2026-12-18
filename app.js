@@ -698,7 +698,7 @@
     if (!e.isIntersecting) return;
     e.target.classList.toggle("from-top", e.boundingClientRect.top < 0);
     e.target.classList.add("in");
-  }), { threshold: 0, rootMargin: "0px 0px -6% 0px" }) : null;
+  }), { threshold: 0, rootMargin: "40px 0px 40px 0px" }) : null;   // starts just before it reaches the screen edge, so nothing waits to appear
   // once it is well off screen, reset it so it plays again next time
   // (the 100px margin stops it from resetting while its own slide-in nudges it past the edge)
   const out = canObserve ? new IntersectionObserver((entries) => entries.forEach((e) => {

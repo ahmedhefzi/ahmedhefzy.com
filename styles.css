@@ -347,10 +347,10 @@ html[dir="rtl"] .scr-bar i { transform-origin: right; }
 
 /* reveal */
 .js [data-reveal]:not(.in) { opacity: 0; }
-.js [data-reveal].in { animation: rise .55s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 45ms); }
+.js [data-reveal].in { animation: rise .38s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 30ms); }
 .js [data-reveal].in.from-top { animation-name: drop; }
-@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
-@keyframes drop { from { opacity: 0; transform: translateY(-28px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-18px); } }
 
 /* ---------- Work ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
