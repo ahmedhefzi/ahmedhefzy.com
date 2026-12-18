@@ -393,7 +393,7 @@
     if (k === "captions") return `<div class="s-cap"><span class="sv-who" data-bi>${BUST}</span>
         <div class="sv-line lg" data-bi>${D.cap[0].map((w) => `<span>${esc(w)}</span>`).join("")}</div></div>`;
     if (k === "sound") return `<div class="s-sound"><span class="sv-limit" data-bi><bdi dir="ltr">−6 dB</bdi></span>
-        <div class="sv-wave">${Array.from({ length: WAVE_N }, (_, i) => `<i class="${PEAKS.has(i) ? "pk" : ""}" style="--h:${cleanH(i).toFixed(3)}" data-bi></i>`).join("")}</div>
+        <div class="sv-wave" data-bi>${Array.from({ length: WAVE_N }, (_, i) => `<i class="${PEAKS.has(i) ? "pk" : ""}" style="--h:${cleanH(i).toFixed(3)}"></i>`).join("")}</div>
         <span class="sv-state" data-bi>${esc(D.mixed)}</span></div>`;
     return "";
   }
@@ -555,7 +555,10 @@
           card._visT = setTimeout(() => { card._visT = 0; card._ready = true; pumpServices(); }, 500);
         } else if (!en.isIntersecting) {
           clearTimeout(card._visT); clearTimeout(card._wait); card._visT = 0; card._ready = false; card._seen = false;
-          if (card._auto) { endAuto(card); closeService(card); }
+          // scrolled away: any open card (played by itself or tapped) goes back to its text,
+          // so it is normal again when you come back
+          endAuto(card);
+          if (card.classList.contains("open")) closeService(card);
         }
       });
     }, { threshold: [0, .6] });
