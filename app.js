@@ -593,11 +593,18 @@
     setTimeout(() => playMark(navMark), 350);
     let last = 0;
     $(".brand").addEventListener("mouseenter", () => { const n = Date.now(); if (n - last > 1700) { last = n; playMark(navMark); } });
+    let aboutSeen = false;
     if (aboutMark) {
       rewindMark(aboutMark);
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { playMark(aboutMark); io.disconnect(); } }), { threshold: 0.6 });
+      const io = new IntersectionObserver((es) => es.forEach((e) => { aboutSeen = e.isIntersecting; if (aboutSeen) playMark(aboutMark); }), { threshold: 0.6 });
       io.observe(aboutMark);
     }
+    // replay every 4 seconds (only while the tab is open in front; the About logo only while it is on screen)
+    setInterval(() => {
+      if (document.hidden) return;
+      last = Date.now(); playMark(navMark);
+      if (aboutMark && aboutSeen) playMark(aboutMark);
+    }, 4000);
   }
 
   /* ---------------- Glow that follows the mouse ---------------- */
