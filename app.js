@@ -171,7 +171,7 @@
   modal.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closePlayer(); });
 
   /* ---------------- Rendering ---------------- */
-  const PALETTES = [["#5fe3ff", "#2f6bff"], ["#4d8dff", "#8fd3ff"], ["#2f6bff", "#5fe3ff"], ["#8fd3ff", "#3b5bff"]];
+  const PALETTES = [["#F5D06F", "#6D28D9"], ["#A78BFA", "#FFE7A3"], ["#6D28D9", "#F5D06F"], ["#FFE7A3", "#7C3AED"]];
   let activeTrack = "all";
 
   function renderMarquee() {
@@ -599,12 +599,12 @@
       const io = new IntersectionObserver((es) => es.forEach((e) => { aboutSeen = e.isIntersecting; if (aboutSeen) playMark(aboutMark); }), { threshold: 0.6 });
       io.observe(aboutMark);
     }
-    // replay every 4 seconds (only while the tab is open in front; the About logo only while it is on screen)
+    // replay every 7 seconds (only while the tab is open in front; the About logo only while it is on screen)
     setInterval(() => {
       if (document.hidden) return;
       last = Date.now(); playMark(navMark);
       if (aboutMark && aboutSeen) playMark(aboutMark);
-    }, 4000);
+    }, 7000);
   }
 
   /* ---------------- Glow that follows the mouse ---------------- */
