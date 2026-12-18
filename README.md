@@ -1,3 +1,3 @@
 # ahmedhefzy.com
 
-الموقع الشخصي لأحمد حفظي، موشن ديزاينر ومونتير.
+Personal portfolio of Ahmed Hefzy, motion designer and video editor.
