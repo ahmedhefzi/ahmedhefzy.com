@@ -743,12 +743,11 @@
     const card = $("#contact .contact");
     if (!card) return;
     e.preventDefault();
-    requestAnimationFrame(() => {   // after the menu has closed
-      const head = Math.max(0, nav.getBoundingClientRect().bottom), free = innerHeight - head, h = card.offsetHeight;
-      const top = card.getBoundingClientRect().top + scrollY - (h + 24 <= free ? head + (free - h) / 2 : head + 12);
-      scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
-      if (location.hash !== "#contact") history.replaceState(null, "", "#contact");
-    });
+    // runs right away (the menu-closing listener above already ran), never waiting on a frame
+    const head = Math.max(0, nav.getBoundingClientRect().bottom), free = innerHeight - head, h = card.offsetHeight;
+    const top = card.getBoundingClientRect().top + scrollY - (h + 24 <= free ? head + (free - h) / 2 : head + 12);
+    scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+    if (location.hash !== "#contact") history.replaceState(null, "", "#contact");
   }));
   addEventListener("keydown", (e) => { if (e.key === "Escape") { closePlayer(); nav.classList.remove("open"); } });
 
