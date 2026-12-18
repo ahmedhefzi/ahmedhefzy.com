@@ -23,7 +23,7 @@ window.SITE = {
   // الشوريل: فيديو قصير بيشتغل لوحده (من غير صوت) جوه الموبايل اللي في أول الصفحة،
   // ولما حد يدوس عليه بيفتح كبير. الملف showreel.mp4 والصورة showreel.jpg جنب index.html.
   // لو مسحت video، الموبايل بيعرض أحدث فيديو في أول قسم.
-  showreel: { video: "/showreel.mp4?v=mix1", poster: "/showreel.jpg?v=mix1", ratio: "9:16" },
+  showreel: { video: "/showreel.mp4?v=mix2", poster: "/showreel.jpg?v=mix2", ratio: "9:16" },
 
   // البورتفوليو الكامل (فولدر الدرايف) — بيظهر كزرار في أول الصفحة وتحت الأعمال
   portfolio: "https://drive.google.com/drive/folders/1ovgKXb-XnmdZnHtkKX02iS0undRFnGx3",
