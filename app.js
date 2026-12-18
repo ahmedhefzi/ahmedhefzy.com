@@ -736,6 +736,20 @@
     }), { rootMargin: "-45% 0px -50% 0px" });
     ["work", "services", "process", "about", "contact"].forEach((id) => { const s = document.getElementById(id); if (s) so.observe(s); });
   }
+  // "Let's talk": bring the whole contact card into view. Jumping to the section left its top padding above the card,
+  // so on phones the card's bottom (the buttons) was cut off. Centre the card under the header, or if it is taller
+  // than the space, put its top just under the header.
+  $$('a[href="#contact"]').forEach((a) => a.addEventListener("click", (e) => {
+    const card = $("#contact .contact");
+    if (!card) return;
+    e.preventDefault();
+    requestAnimationFrame(() => {   // after the menu has closed
+      const head = Math.max(0, nav.getBoundingClientRect().bottom), free = innerHeight - head, h = card.offsetHeight;
+      const top = card.getBoundingClientRect().top + scrollY - (h + 24 <= free ? head + (free - h) / 2 : head + 12);
+      scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+      if (location.hash !== "#contact") history.replaceState(null, "", "#contact");
+    });
+  }));
   addEventListener("keydown", (e) => { if (e.key === "Escape") { closePlayer(); nav.classList.remove("open"); } });
 
   /* ---------------- Copy email ---------------- */
