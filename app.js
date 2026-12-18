@@ -784,12 +784,14 @@
   $("#year").textContent = new Date().getFullYear();
   // Every new visit opens in English (defaultLang). A switch to Arabic is kept only while the tab is open.
   // A link ending in ?lang=ar opens straight in Arabic.
-  let start = S.defaultLang || "en";
+  // The Arabic page (/ar/, written for Google) always opens in Arabic.
+  const arPage = html.dataset.page === "ar";
+  let start = arPage ? "ar" : (S.defaultLang || "en");
   try {
     const q = new URLSearchParams(location.search).get("lang");
     const saved = sessionStorage.getItem("lang");
     if (q === "ar" || q === "en") start = q;
-    else if (saved) start = saved;
+    else if (saved && !arPage) start = saved;
     localStorage.removeItem("lang");
   } catch {}
   applyLang(start);

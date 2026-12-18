@@ -727,12 +727,20 @@ html[lang="ar"] .contact-title { line-height: 1.3; font-weight: 700; }
 @media (hover: none), (pointer: coarse) { .cursor-glow { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cursor-glow { display: none; } }
 
+/* The top bar never mirrors: logo on the left, buttons on the right in both languages,
+   and the language button and "Let's talk" keep one width, so nothing moves when the language changes. */
+.nav-inner { direction: ltr; }
+.nav-links a { text-align: center; }
+.lang { width: 60px; min-width: 0; padding-inline: 0; }
+.nav-actions .btn-primary { min-width: 108px; justify-content: center; }
+
 /* very small phones: a bit more room between the logo and the buttons */
 @media (max-width: 360px) {
   .nav-start .brand { margin-inline-start: 4px; }
   .nav-actions { gap: 6px; }
   .nav-actions .btn { padding-inline: 11px; font-size: 13px; }
-  .lang { min-width: 44px; padding-inline: 10px; }
+  .lang { width: 48px; }
+  .nav-actions .btn-primary { min-width: 92px; }
 }
 
 /* particles rising (mauve) */
