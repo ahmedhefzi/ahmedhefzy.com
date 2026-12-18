@@ -348,8 +348,8 @@
   }
   /* ---------- Service cards: tap and the text blurs out, a small demo blurs in (Ahmed's blur in / blur out) ---------- */
   const SVC_TXT = {
-    en: { views: "views", raw: "Raw", mixed: "Mixed", cap: [["Ideas", "you", "can", "see"], ["without", "extra", "text"], ["Ideas", "you", "can", "see"]] },
-    ar: { views: "مشاهدة", raw: "خام", mixed: "بعد الميكس", cap: [["الفكرة", "بتوصل", "من", "غير"], ["كلام", "كتير"], ["الفكرة", "بتوصل", "من", "غير"]] }
+    en: { views: "views", raw: "Raw", mixed: "Mixed", cap: [["Ideas", "you", "can", "see"], ["without", "extra", "text"]] },
+    ar: { views: "مشاهدة", raw: "خام", mixed: "بعد الميكس", cap: [["الفكرة", "بتوصل"], ["من", "غير"], ["كلام", "كتير"]] }
   };
   const GOLD = "#F5D06F";
   const SVC_ICONS = {
@@ -470,7 +470,7 @@
         later(card, () => { line.innerHTML = ch.map((w) => `<span style="opacity:0">${esc(w)}</span>`).join(""); }, t);
         ch.forEach((_, wi) => later(card, () => {
           const ws = $$("span", line);
-          ws.forEach((x, j) => x.classList.toggle("now", j === wi && ci < D.cap.length - 1));
+          ws.forEach((x, j) => x.classList.toggle("now", j === wi));
           blurIn(ws[wi], 0, 260);
         }, t + 40 + wi * 320));
         t += 40 + ch.length * 320 + 380;
