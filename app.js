@@ -348,8 +348,8 @@
   }
   /* ---------- Service cards: tap and the text blurs out, a small demo blurs in (Ahmed's blur in / blur out) ---------- */
   const SVC_TXT = {
-    en: { views: "views", raw: "Raw", mixed: "Mixed", cap: [["Ideas", "you", "can", "see"], ["without", "extra", "text"]] },
-    ar: { views: "مشاهدة", raw: "خام", mixed: "بعد الميكس", cap: [["الفكرة", "بتوصل"], ["من", "غير"], ["كلام", "كتير"]] }
+    en: { views: "views", cap: [["Ideas", "you", "can", "see"], ["without", "extra", "text"]] },
+    ar: { views: "مشاهدة", cap: [["الفكرة", "بتوصل"], ["من", "غير"], ["كلام", "كتير"]] }
   };
   const GOLD = "#F5D06F";
   const SVC_ICONS = {
@@ -372,10 +372,15 @@
         `<path${i === 2 || i === 3 ? ' class="acc"' : ""} d="M${x} ${16 - h / 2}V${16 + h / 2}" stroke="${i === 2 || i === 3 ? GOLD : "#fff"}" style="--i:${i}"/>`).join("")}</svg>`
   };
 
-  const WAVE_N = 28;
-  const cleanH = (i) => .3 + .55 * Math.pow(Math.sin((i + 1) / (WAVE_N + 1) * Math.PI), 1.3) + .1 * Math.sin(i * 1.9);
   const rawH = (i) => .1 + ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1;
-  const PEAKS = new Set([12, 13, 14, 15]);
+  // sound card: a mirrored waveform like in an audio editor. The ±6 dB lines sit at 76 % of full height:
+  // the clean mix stays inside them, the raw take is uneven and clips past them.
+  const SND_N = 48, SND_LIM = .76;
+  const sndX = (i) => i / (SND_N - 1);
+  const sndEnv = (i) => Math.pow(Math.sin(Math.PI * (.04 + .92 * sndX(i))), .7);   // quiet edges, full in the middle
+  const sndClean = (i) => Math.min(SND_LIM - .04, .16 + .52 * sndEnv(i) * (.84 + .16 * Math.sin(i * 2.7)) + .035 * Math.sin(i * 5.3));
+  const sndRaw = (i) => Math.max(.05, Math.min(1, (.12 + .98 * sndEnv(i)) * (.2 + .85 * (rawH(i * 3 + 1) - .1))));
+  const sndGold = (i) => Math.abs(i - (SND_N - 1) / 2) < 3.5;   // the loud middle, in gold
 
   // the simple person icon (round head + rounded shoulders, no neck), drawn once so it never stretches
   const BUST = `<svg class="bust" viewBox="0 0 100 110" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -392,9 +397,9 @@
         <div class="sv-track">${[1.2, .8, 1, 1.4, .9].map((w) => `<i class="lg" style="--w:${w}" data-bi></i>`).join("")}<b class="sv-ph" data-bi></b></div></div>`;
     if (k === "captions") return `<div class="s-cap"><span class="sv-who" data-bi>${BUST}</span>
         <div class="sv-line lg" data-bi>${D.cap[0].map((w) => `<span>${esc(w)}</span>`).join("")}</div></div>`;
-    if (k === "sound") return `<div class="s-sound"><span class="sv-limit" data-bi><bdi dir="ltr">−6 dB</bdi></span>
-        <div class="sv-wave" data-bi><div class="sv-wv">${Array.from({ length: WAVE_N }, (_, i) => `<i class="${PEAKS.has(i) ? "pk" : ""}" style="--h:${cleanH(i).toFixed(3)};--r:${Math.min(1, rawH(i * 3 + 1)).toFixed(3)};--i:${Math.abs(i - (WAVE_N - 1) / 2).toFixed(1)}"></i>`).join("")}</div></div>
-        <span class="sv-state" data-bi>${esc(D.mixed)}</span></div>`;
+    if (k === "sound") return `<div class="s-sound"><div class="sv-wave" data-bi>
+        <span class="sv-lim"></span><span class="sv-lim lo"></span><span class="sv-db"><bdi dir="ltr">−6 dB</bdi></span>
+        <div class="sv-wv">${Array.from({ length: SND_N }, (_, i) => `<i class="${sndGold(i) ? "pk" : ""}" style="--h:${sndClean(i).toFixed(3)};--r:${sndRaw(i).toFixed(3)};--i:${Math.abs(i - (SND_N - 1) / 2).toFixed(1)}"></i>`).join("")}</div></div></div>`;
     return "";
   }
 
@@ -414,10 +419,7 @@
     card.classList.add("open"); card.setAttribute("aria-expanded", "true");
     const scene = $(".sv-scene", card);
     scene.innerHTML = sceneHTML(card.dataset.demo);
-    if (!reduceMotion && card.dataset.demo === "sound") {   // start in the raw look, so it never snaps from mixed to raw
-      $(".s-sound", scene).classList.add("raw");
-      $(".sv-state", scene).textContent = (SVC_TXT[lang] || SVC_TXT.en).raw;
-    }
+    if (!reduceMotion && card.dataset.demo === "sound") $(".s-sound", scene).classList.add("raw");   // start raw, so nothing snaps
     const items = $$("[data-bi]", $(".svc-stage", card));
     items.forEach((e) => (e.style.opacity = 0));
     blurOut($(".svc-content", card), 0, 180);
@@ -481,15 +483,11 @@
       });
     }
     if (k === "sound") {
-      // the card already opened in its raw look (see openService), so nothing jumps at the start
-      // simple and smooth: the noisy grey wave eases, in one calm move, into the clean white-and-gold mix
-      // (from the middle outwards). The move and the colour are plain CSS transitions, see .sv-wave i / .sv-wv (not .sv-bars: that name belongs to the motion card).
-      const d = $(".s-sound", s), st = $(".sv-state", s);
-      later(card, () => {
-        d.classList.remove("raw");
-        blurOut(st, 0, 160);
-        later(card, () => { st.textContent = D.mixed; blurIn(st, 0, 380); }, 160);
-      }, 300);
+      // the card opened in its raw look (see openService). Simple and smooth: the uneven grey take eases, in one calm
+      // move, into the clean white-and-gold mix inside the ±6 dB lines (middle bars first). No words.
+      // Both the move and the colour are plain CSS transitions, see .sv-wave i / .sv-wv (not .sv-bars: that is the motion card's).
+      const d = $(".s-sound", s);
+      later(card, () => d.classList.remove("raw"), 300);
     }
   }
 
