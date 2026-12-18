@@ -377,10 +377,10 @@
   const rawH = (i) => .1 + ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1;
   const PEAKS = new Set([12, 13, 14, 15]);
 
-  // a person from the chest up, in real proportions (head, neck, sloped shoulders); keeps its shape at any size
+  // the simple person icon (round head + rounded shoulders, no neck), drawn once so it never stretches
   const BUST = `<svg class="bust" viewBox="0 0 100 110" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-      <path class="b-body" d="M8 110C9 92 21 81 37 78.5L43 77V69h14v8l6 1.5C79 81 91 92 92 110Z"/>
-      <ellipse class="b-head" cx="50" cy="44" rx="15" ry="18"/></svg>`;
+      <path class="b-body" d="M16 110V96C16 80 31 70 50 70S84 80 84 96V110Z"/>
+      <circle class="b-head" cx="50" cy="44" r="18"/></svg>`;
 
   function sceneHTML(k) {
     const D = SVC_TXT[lang] || SVC_TXT.en;
