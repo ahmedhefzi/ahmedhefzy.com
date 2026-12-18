@@ -393,7 +393,7 @@
     if (k === "captions") return `<div class="s-cap"><span class="sv-who" data-bi>${BUST}</span>
         <div class="sv-line lg" data-bi>${D.cap[0].map((w) => `<span>${esc(w)}</span>`).join("")}</div></div>`;
     if (k === "sound") return `<div class="s-sound"><span class="sv-limit" data-bi><bdi dir="ltr">−6 dB</bdi></span>
-        <div class="sv-wave" data-bi><div class="sv-bars">${Array.from({ length: WAVE_N }, (_, i) => `<i class="${PEAKS.has(i) ? "pk" : ""}" style="--h:${cleanH(i).toFixed(3)};--r:${Math.min(1, rawH(i * 3 + 1)).toFixed(3)};--i:${Math.abs(i - (WAVE_N - 1) / 2).toFixed(1)}"></i>`).join("")}</div></div>
+        <div class="sv-wave" data-bi><div class="sv-wv">${Array.from({ length: WAVE_N }, (_, i) => `<i class="${PEAKS.has(i) ? "pk" : ""}" style="--h:${cleanH(i).toFixed(3)};--r:${Math.min(1, rawH(i * 3 + 1)).toFixed(3)};--i:${Math.abs(i - (WAVE_N - 1) / 2).toFixed(1)}"></i>`).join("")}</div></div>
         <span class="sv-state" data-bi>${esc(D.mixed)}</span></div>`;
     return "";
   }
@@ -483,7 +483,7 @@
     if (k === "sound") {
       // the card already opened in its raw look (see openService), so nothing jumps at the start
       // simple and smooth: the noisy grey wave eases, in one calm move, into the clean white-and-gold mix
-      // (from the middle outwards). The move and the colour are plain CSS transitions, see .sv-wave i / .sv-bars.
+      // (from the middle outwards). The move and the colour are plain CSS transitions, see .sv-wave i / .sv-wv (not .sv-bars: that name belongs to the motion card).
       const d = $(".s-sound", s), st = $(".sv-state", s);
       later(card, () => {
         d.classList.remove("raw");
