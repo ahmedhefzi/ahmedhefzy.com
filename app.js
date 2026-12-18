@@ -399,7 +399,7 @@
         <div class="sv-line lg" data-bi>${D.cap[0].map((w) => `<span>${esc(w)}</span>`).join("")}</div></div>`;
     if (k === "sound") return `<div class="s-sound"><div class="sv-wave" data-bi>
         <span class="sv-lim"></span><span class="sv-lim lo"></span><span class="sv-db"><bdi dir="ltr">−6 dB</bdi></span>
-        <div class="sv-wv">${Array.from({ length: SND_N }, (_, i) => `<i class="${sndGold(i) ? "pk" : ""}" style="--h:${sndClean(i).toFixed(3)};--r:${sndRaw(i).toFixed(3)};--i:${Math.abs(i - (SND_N - 1) / 2).toFixed(1)}"></i>`).join("")}</div></div></div>`;
+        <div class="sv-wv">${Array.from({ length: SND_N }, (_, i) => `<i class="${sndGold(i) ? "pk" : ""}" style="--h:${sndClean(i).toFixed(3)};--k:${(sndRaw(i) / sndClean(i)).toFixed(3)};--i:${Math.abs(i - (SND_N - 1) / 2).toFixed(1)}"></i>`).join("")}</div></div></div>`;
     return "";
   }
 
@@ -412,7 +412,9 @@
   const blurOut = (el, delay = 0, dur = 160) => el.animate([
     { filter: "blur(0px)", opacity: 1 }, { filter: `blur(${BLUR}px)`, opacity: 0 }], { duration: reduceMotion ? 1 : dur, delay: reduceMotion ? 0 : delay, easing: "ease-in", fill: "both" });
   const later = (card, fn, ms) => { const t = setTimeout(fn, ms); (card._t = card._t || []).push(t); };
-  const stopCard = (card) => { (card._t || []).forEach(clearTimeout); card._t = []; card.getAnimations({ subtree: true }).forEach((a) => a.cancel()); };
+  // stops the demo's own animations only: the icon's CSS loop must keep running (cancelling it would freeze the icon for good)
+  const isCssLoop = (a) => typeof CSSAnimation !== "undefined" && a instanceof CSSAnimation;
+  const stopCard = (card) => { (card._t || []).forEach(clearTimeout); card._t = []; card.getAnimations({ subtree: true }).forEach((a) => { if (!isCssLoop(a)) a.cancel(); }); };
 
   function openService(card) {
     stopCard(card);
@@ -549,6 +551,7 @@
     svcIO = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         const card = en.target;
+        card.classList.toggle("live", en.isIntersecting);   // the small icon moves by itself while the card is on screen
         if (en.isIntersecting && en.intersectionRatio >= .6) {
           if (card._ready || card._visT) return;
           card._visT = setTimeout(() => { card._visT = 0; card._ready = true; pumpServices(); }, 500);

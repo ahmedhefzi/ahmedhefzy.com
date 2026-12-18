@@ -471,9 +471,13 @@ html[lang="ar"] .card-title { line-height: 1.5; }
 .si .acc { filter: drop-shadow(0 0 4px rgba(245, 208, 111, .8)); }
 .i-sound path { transform-box: fill-box; transform-origin: center; }
 .i-edit .prog { transform-box: fill-box; transform-origin: left center; }
-.service:hover .i-motion .acc, .service:hover .i-cap .w2 { animation: si-breathe 2.4s ease-in-out infinite; }
-.service:hover .i-edit .prog { animation: si-prog 2.4s cubic-bezier(.65, 0, .35, 1) infinite; }
-.service:hover .i-sound path { animation: si-breatheY 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * .12s); }
+/* the small icons move by themselves, no hover needed. They only run while their card is on screen
+   (.live, set in watchServices) or hovered, and rest while the card shows its demo */
+.i-motion .acc, .i-cap .w2 { animation: si-breathe 2.4s ease-in-out infinite; }
+.i-cap .w2 { animation-delay: -1.2s; }   /* not in step with the motion icon */
+.i-edit .prog { animation: si-prog 2.4s cubic-bezier(.65, 0, .35, 1) infinite; }
+.i-sound path { animation: si-breatheY 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * .12s); }
+.js .service:not(.live):not(:hover) .si *, .service.open .si * { animation-play-state: paused; }
 @keyframes si-breathe { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 @keyframes si-breatheY { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.6); } }
 @keyframes si-prog { 0% { transform: scaleX(.15); } 60%, 100% { transform: scaleX(1); } }
@@ -556,13 +560,17 @@ html[lang="ar"] .card-title { line-height: 1.5; }
   transition: filter .9s cubic-bezier(.65, 0, .35, 1);
 }
 .raw .sv-wv { filter: grayscale(1) brightness(.45); }
-/* bars grow by height (not scale), so their round caps stay round at every size */
+/* smooth on phones too: each bar has its clean (mixed) height and only its scale moves (the GPU does it, no relayout
+   each frame). Raw is scaleY(--k = raw / clean), so the clean mix ends at scale 1 with perfectly round caps.
+   Don't animate height here: it made the wave stutter (v=snd6). */
 .sv-wave i {
   flex: 1; min-width: 2px; height: calc(var(--h) * 100%); border-radius: 99px;
   background: linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .95) 50%, rgba(255, 255, 255, .5));
-  transition: height 1s cubic-bezier(.65, 0, .35, 1) calc(var(--i, 0) * 10ms);   /* one smooth ease, middle bars first */
+  transition: transform 1s cubic-bezier(.65, 0, .35, 1) calc(var(--i, 0) * 10ms);   /* one smooth ease, middle bars first */
 }
-.raw .sv-wave i { height: calc(var(--r, var(--h)) * 100%); }
+.raw .sv-wave i { transform: scaleY(var(--k, 1)); }
+.service.open .sv-wv { will-change: filter; }
+.service.open .sv-wave i { will-change: transform; }
 .sv-wave i.pk { background: linear-gradient(#F5D06F, #FFE7A3 50%, #F5D06F); box-shadow: 0 0 10px rgba(245, 208, 111, .45); }
 
 /* ---------- Process ---------- */
