@@ -528,20 +528,31 @@
     openService(card);
     card._autoT = setTimeout(() => { if (card._auto) { card._auto = false; closeService(card); } }, SVC_PLAY_MS[card.dataset.demo] || 3500);
   }
+  // A card has to stay in view for 1 s before it may play. Then the cards play one at a time, always in page order
+  // (motion, editing, captions, sound); the next starts as the one before it goes back to its text.
+  let svcBusy = null, svcBusyT = 0;
+  function pumpServices() {
+    if (svcBusy) return;
+    const next = $$("#servicesGrid .service").find((c) => c._ready && !c._seen && !c.classList.contains("open"));
+    if (!next) return;
+    next._seen = true; svcBusy = next;
+    autoPlay(next);
+    svcBusyT = setTimeout(() => { svcBusy = null; pumpServices(); }, SVC_PLAY_MS[next.dataset.demo] || 3500);
+  }
   function watchServices() {
     if (svcIO) svcIO.disconnect();
+    clearTimeout(svcBusyT); svcBusy = null;
     if (reduceMotion || !("IntersectionObserver" in window)) return;
     svcIO = new IntersectionObserver((entries) => {
-      let n = 0;
       entries.forEach((en) => {
         const card = en.target;
         if (en.isIntersecting && en.intersectionRatio >= .6) {
-          if (card._seen || card.classList.contains("open")) return;
-          card._seen = true;
-          card._wait = setTimeout(() => autoPlay(card), 350 + n++ * 450);   // cards in view together play one after another
+          if (card._ready || card._visT) return;
+          card._visT = setTimeout(() => { card._visT = 0; card._ready = true; pumpServices(); }, 1000);
         } else if (!en.isIntersecting) {
-          clearTimeout(card._wait); card._seen = false;
+          clearTimeout(card._visT); card._visT = 0; card._ready = false; card._seen = false;
           if (card._auto) { endAuto(card); closeService(card); }
+          if (svcBusy === card) { clearTimeout(svcBusyT); svcBusy = null; pumpServices(); }
         }
       });
     }, { threshold: [0, .6] });
