@@ -874,39 +874,22 @@
   /* ---------------- Logo intro (every page load) ----------------
      The big AH fills as the playhead runs and a timecode counts, then the screen blurs away
      and the hero comes in. The <head> script adds html.intro on every load, but never with reduced motion; a CSS fallback hides the screen after 5 s if this code fails. */
+  /* The intro itself runs from the inline script right after #intro in index.html (it starts while
+     the page is still loading). Here we only wait for its "introdone" signal, then bring the hero in. */
   const introEl = $("#intro");
-  const INTRO_START = 380, INTRO_RUN = 1300, INTRO_HOLD = 260;
-  const introOn = html.classList.contains("intro") && !!introEl;
+  const introOn = html.classList.contains("intro") && !!introEl && !window.__introDone;
   const heroIn = () => { $("#heroTitle").classList.add("go"); countStats(); };
   if (introOn) {
-    const mark = $(".intro-mark", introEl), tc = $("#introTc");
-    const pad = (n) => String(n).padStart(2, "0");
-    const FPS = 25, FRAMES = Math.round(INTRO_RUN / 1000 * FPS);
-    let t0 = 0;
-    const tick = (now) => {
-      const p = Math.min(1, (now - t0) / INTRO_RUN), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      const f = Math.round(FRAMES * e);
-      tc.textContent = `00:${pad(Math.floor(f / FPS))}:${pad(f % FPS)}`;
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    setTimeout(() => {
-      if (mark.pauseAnimations) playMark(mark);
-      t0 = performance.now(); requestAnimationFrame(tick);
-    }, INTRO_START);
-    setTimeout(() => {
-      introEl.classList.add("out");
-      html.classList.remove("intro");      // the hero's reveal animations start under the fading screen
-      heroIn();
-      setTimeout(() => introEl.remove(), 700);
-    }, INTRO_START + INTRO_RUN + INTRO_HOLD);
+    document.addEventListener("introdone", heroIn, { once: true });
   } else {
-    if (introEl) introEl.remove();
+    if (introEl && !introEl.classList.contains("out")) introEl.remove();   // leave a fading intro to finish
     setTimeout(countStats, 0);   // after applyLang (below) has drawn the numbers
   }
 
   if (!reduceMotion && navMark && navMark.pauseAnimations) {
     rewindMark(navMark);
-    setTimeout(() => playMark(navMark), introOn ? INTRO_START + INTRO_RUN + INTRO_HOLD + 250 : 350);
+    if (introOn) document.addEventListener("introdone", () => setTimeout(() => playMark(navMark), 250), { once: true });
+    else setTimeout(() => playMark(navMark), 350);
     let last = 0;
     $(".brand").addEventListener("mouseenter", () => { const n = Date.now(); if (n - last > 1700) { last = n; playMark(navMark); } });
     let aboutSeen = false;
