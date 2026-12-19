@@ -247,8 +247,56 @@ html[lang="ar"] .hero-title { font-size: clamp(42px, 6.4vw, 84px); line-height: 
   transition: opacity .55s var(--ease), filter .55s var(--ease), transform .7s var(--ease);
   transition-delay: calc(var(--i) * 55ms + 60ms);
 }
-.hero-sub { font-size: clamp(16px, 1.5vw, 19px); color: var(--muted); max-width: 52ch; margin-bottom: 38px; }
+.hero-sub { font-size: clamp(16px, 1.5vw, 19px); color: var(--muted); max-width: 52ch; margin-bottom: 30px; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* smaller headline, so the bio and the numbers fit under it */
+.hero-title { font-size: clamp(36px, 4.8vw, 66px); line-height: 1.04; margin-bottom: 22px; }
+/* Arabic headline is two lines ("فيديوهات تخطف العين" / "من أول ثانية."), sized so line one always fits its column */
+html[lang="ar"] .hero-title { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.3; }
+@media (max-width: 900px) { html[lang="ar"] .hero-title { font-size: min(7vw, 52px); } }
+
+/* numbers under the bio */
+.hero-stats { display: flex; margin: 0 0 34px; padding: 0; }
+.hero-stats[hidden] { display: none; }
+.stat { flex: 1 1 0; min-width: 0; padding-inline: 22px; border-inline-start: 1px solid var(--line); }
+.stat:first-child { padding-inline-start: 0; border-inline-start: 0; }
+.stat dt b { font-weight: inherit; margin-inline-end: 2px; }
+.stat dt { font-family: "Unbounded", system-ui, sans-serif; font-weight: 600; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.stat dt i { font-style: normal; color: var(--c1); }
+.stat dd { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+@media (max-width: 420px) {
+  .stat { padding-inline: 12px; }
+  .stat dd { font-size: 12px; }
+}
+
+/* ---------- Logo intro ---------- */
+.intro-screen { display: none; }
+.intro .intro-screen, .intro-screen.out {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 200;
+  /* very soft light: a small warm gold glow behind the logo inside a wide purple glow,
+     both fading over many steps so there is no visible circle edge */
+  background:
+    radial-gradient(circle 30vmax at 50% 48%, rgba(245, 208, 111, 0.0900) 0%, rgba(245, 208, 111, 0.0891) 5%, rgba(245, 208, 111, 0.0863) 10%, rgba(245, 208, 111, 0.0819) 15%, rgba(245, 208, 111, 0.0761) 20%, rgba(245, 208, 111, 0.0692) 25%, rgba(245, 208, 111, 0.0616) 30%, rgba(245, 208, 111, 0.0537) 35%, rgba(245, 208, 111, 0.0458) 40%, rgba(245, 208, 111, 0.0381) 45%, rgba(245, 208, 111, 0.0310) 50%, rgba(245, 208, 111, 0.0246) 55%, rgba(245, 208, 111, 0.0189) 60%, rgba(245, 208, 111, 0.0141) 65%, rgba(245, 208, 111, 0.0101) 70%, rgba(245, 208, 111, 0.0070) 75%, rgba(245, 208, 111, 0.0045) 80%, rgba(245, 208, 111, 0.0027) 85%, rgba(245, 208, 111, 0.0014) 90%, rgba(245, 208, 111, 0.0005) 95%, rgba(245, 208, 111, 0) 100%),
+    radial-gradient(circle 95vmax at 50% 48%, rgba(109, 40, 217, 0.3600) 0%, rgba(109, 40, 217, 0.3562) 5%, rgba(109, 40, 217, 0.3452) 10%, rgba(109, 40, 217, 0.3275) 15%, rgba(109, 40, 217, 0.3043) 20%, rgba(109, 40, 217, 0.2768) 25%, rgba(109, 40, 217, 0.2465) 30%, rgba(109, 40, 217, 0.2148) 35%, rgba(109, 40, 217, 0.1831) 40%, rgba(109, 40, 217, 0.1525) 45%, rgba(109, 40, 217, 0.1240) 50%, rgba(109, 40, 217, 0.0983) 55%, rgba(109, 40, 217, 0.0757) 60%, rgba(109, 40, 217, 0.0564) 65%, rgba(109, 40, 217, 0.0406) 70%, rgba(109, 40, 217, 0.0279) 75%, rgba(109, 40, 217, 0.0181) 80%, rgba(109, 40, 217, 0.0108) 85%, rgba(109, 40, 217, 0.0056) 90%, rgba(109, 40, 217, 0.0022) 95%, rgba(109, 40, 217, 0) 100%),
+    var(--bg);
+}
+/* a faint film grain on top hides colour banding in the dark gradient */
+.intro-screen::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.intro .intro-screen { animation: intro-safety 0s 5s forwards; }       /* never stuck if the script fails */
+@keyframes intro-safety { to { visibility: hidden; } }
+.intro, .intro body { overflow: hidden; }
+.intro-box { position: relative; z-index: 1; display: grid; justify-items: center; gap: 22px; animation: intro-in .5s var(--ease) both; }
+@keyframes intro-in { from { opacity: 0; filter: blur(14px); } }
+.intro-mark { width: clamp(96px, 16vw, 150px); height: auto; overflow: visible; filter: drop-shadow(0 0 24px rgba(245, 208, 111, .28)); }
+.intro-tc { font: 500 12px/1 "Unbounded", system-ui, sans-serif; letter-spacing: .22em; color: var(--dim); font-variant-numeric: tabular-nums; direction: ltr; }
+.intro-screen.out { opacity: 0; pointer-events: none; transition: opacity .6s var(--ease) .1s; }
+.intro-screen.out .intro-box { opacity: 0; filter: blur(14px); transition: opacity .35s var(--ease), filter .35s var(--ease); animation: none; }
+/* the hero waits under the intro, then comes in */
+.intro .hero [data-reveal] { opacity: 0; animation: none !important; }
 
 .scroll-cue {
   position: absolute; bottom: 28px; left: 50%; translate: -50% 0;
@@ -277,6 +325,43 @@ html[lang="ar"] .hero-title { font-size: clamp(42px, 6.4vw, 84px); line-height: 
   cursor: default;
 }
 .phone.has-reel { cursor: pointer; }
+
+/* Ahmed's photo in the hero (instead of the phone) */
+.stage.has-photo { aspect-ratio: 4 / 5.3; }
+.stage.has-photo .phone { display: none; }
+.portrait {
+  position: absolute; inset: 3% 5%; margin: 0; border-radius: var(--r-xl); overflow: hidden;
+  background: #120B20;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 40px 80px -30px rgba(0, 0, 0, .85), 0 0 60px -10px rgba(124, 58, 237, .35);
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  transition: transform .8s var(--ease);
+  animation: float 7s ease-in-out infinite;
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+/* a soft purple wash from the top corner and a dark fade at the bottom, so the photo belongs to the page */
+.portrait::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background:
+    radial-gradient(120% 70% at 15% 0%, rgba(124, 58, 237, .28), transparent 60%),
+    linear-gradient(to top, rgba(12, 7, 22, .7), rgba(12, 7, 22, 0) 30%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+}
+
+/* About on desktop: photo card on the LEFT, text on the RIGHT, in both languages
+   (Arabic already flows that way; English is swapped here) */
+@media (min-width: 901px) {
+  html[dir="ltr"] .about-grid { grid-template-columns: .8fr 1.2fr; }
+  html[dir="ltr"] .about-card { order: -1; }
+}
+
+/* Ahmed's photo in About (instead of the logo box) */
+.monogram.has-photo { aspect-ratio: 4 / 4.4; max-height: 480px; }
+.monogram.has-photo::before, .monogram.has-photo svg { display: none; }
+.monogram.has-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.monogram.has-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 70% at 15% 0%, rgba(124, 58, 237, .25), transparent 60%), linear-gradient(to top, rgba(12, 7, 22, .55), transparent 35%);
+}
 @keyframes float { 50% { translate: 0 -12px; } }
 .screen {
   position: relative; display: block; width: 100%; height: 100%; overflow: hidden;

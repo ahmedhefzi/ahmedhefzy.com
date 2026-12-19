@@ -47,7 +47,7 @@
       "nav.work": "Work", "nav.services": "Services", "nav.process": "Process", "nav.about": "About", "nav.cta": "Let's talk",
       "hero.badge": "Available for new projects",
       "hero.title": "Motion that <em>stops the scroll.</em>",
-      "hero.sub": "Motion designer & video editor for short-form video.",
+      "hero.sub": "I'm Ahmed, a motion designer and video editor crafting short-form content for creators and brands. From raw footage to final cut, I handle the edit, captions, sound and motion graphics, built to hold attention to the last second.",
       "hero.cta1": "See my work", "hero.cta2": "Start a project", "hero.portfolio": "Full portfolio", "work.portfolio": "See the full portfolio",
       "hero.reel": "Showreel", "hero.latest": "Latest work", "hero.play": "Play",
       "chip.captions": "Captions", "chip.sound": "Sound",
@@ -75,8 +75,8 @@
       "lang.switch": "Switch to English",
       "nav.work": "الأعمال", "nav.services": "الخدمات", "nav.process": "إزاي بشتغل", "nav.about": "عني", "nav.cta": "كلمني",
       "hero.badge": "متاح لمشاريع جديدة",
-      "hero.title": "فيديوهات <em>تخطف العين</em> من أول ثانية.",
-      "hero.sub": "موشن ديزاينر ومونتير للفيديوهات القصيرة.",
+      "hero.title": "فيديوهات <em>تخطف العين</em><br>من أول ثانية.",
+      "hero.sub": "أنا أحمد، موشن ديزاينر ومونتير متخصص في الفيديوهات القصيرة لصناع المحتوى والبراندات. بستلم الفوتيج الخام وبسلّمه نسخة نهائية جاهزة للنشر: مونتاج وكابشن وصوت وموشن جرافيك، معمولة عشان تمسك المشاهد لآخر ثانية.",
       "hero.cta1": "شوف أعمالي", "hero.cta2": "يلا نبدأ مشروعك", "hero.portfolio": "البورتفوليو كامل", "work.portfolio": "شوف البورتفوليو كامل",
       "hero.reel": "الشوريل", "hero.latest": "أحدث الأعمال", "hero.play": "شغّل",
       "chip.captions": "كابشن", "chip.sound": "صوت",
@@ -587,6 +587,41 @@
     $("#tools").innerHTML = (S.toolkit || []).map((x) => `<span>${esc(x)}</span>`).join("");
   }
 
+  /* ---------------- Ahmed's photo: in the hero (instead of the phone) or in About ----------------
+     content.js photo.where picks the spot; ?photo=hero|about|none in the address overrides it (for comparing). */
+  const PHOTO_SPOT = (() => {
+    const q = new URLSearchParams(location.search).get("photo");
+    const w = q != null ? q : (S.photo && S.photo.where) || "";
+    return S.photo && S.photo.src && (w === "hero" || w === "about") ? w : "";
+  })();
+  function renderPhoto() {
+    const alt = tr(S.name);
+    const stage = $("#stage");
+    if (stage) {
+      stage.classList.toggle("has-photo", PHOTO_SPOT === "hero");
+      let fig = $(".portrait", stage);
+      if (PHOTO_SPOT === "hero" && !fig) {
+        fig = document.createElement("figure");
+        fig.className = "portrait";
+        fig.innerHTML = `<img src="${esc(S.photo.src)}" alt="" width="960" height="1200" decoding="async" fetchpriority="high">`;
+        $("#reelBtn").before(fig);
+      }
+      if (fig) $("img", fig).alt = alt;
+    }
+    const mono = $(".about-card .monogram");
+    if (mono) {
+      mono.classList.toggle("has-photo", PHOTO_SPOT === "about");
+      let img = $("img", mono);
+      if (PHOTO_SPOT === "about" && !img) {
+        img = document.createElement("img");
+        img.src = S.photo.src; img.width = 960; img.height = 1200; img.loading = "lazy"; img.decoding = "async";
+        mono.append(img);
+        mono.removeAttribute("aria-hidden");
+      }
+      if (img) img.alt = alt;
+    }
+  }
+
   function renderContact() {
     const email = S.email ? `${S.email.user}@${S.email.domain}` : "";
     const big = $("#emailBig");
@@ -665,11 +700,35 @@
           frag.append(s);
         });
         n.replaceWith(frag);
-      } else if (n.nodeType === 1) {
+      } else if (n.nodeType === 1 && n.tagName !== "BR") {   // a <br> stays a plain line break
         n.classList.add("w"); n.style.setProperty("--i", i++);
       }
     });
-    requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add("go")));
+    // while the logo intro is on screen, the words wait; the intro adds "go" when it leaves
+    if (!html.classList.contains("intro")) requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add("go")));
+  }
+
+  /* ---------------- Numbers under the bio ---------------- */
+  const fmtNum = (n) => String(n);   // Western digits in both languages, like the dates
+  function renderStats() {
+    const box = $("#heroStats");
+    if (!box) return;
+    const list = S.stats || [];
+    box.hidden = !list.length;
+    box.innerHTML = list.map((s) => `<div class="stat"><dt><bdi dir="${lang === "ar" ? "rtl" : "ltr"}"><b data-n="${+s.n || 0}">${fmtNum(+s.n || 0)}</b>${s.plus ? "<i>+</i>" : ""}</bdi></dt><dd>${esc(tr(s.label))}</dd></div>`).join("");
+  }
+  // the numbers count up from 0 (once, when the hero first shows)
+  function countStats() {
+    const nums = $$("#heroStats b[data-n]");
+    if (reduceMotion || !nums.length) return;
+    const t0 = performance.now(), D = 1400;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
+      nums.forEach((b) => { b.textContent = fmtNum(Math.round(+b.dataset.n * e)); });
+      if (p < 1) requestAnimationFrame(step);
+    };
+    nums.forEach((b) => { b.textContent = fmtNum(0); });
+    requestAnimationFrame(step);
   }
 
   /* ---------------- Language ---------------- */
@@ -689,7 +748,7 @@
     $(".icon-btn[data-close]").setAttribute("aria-label", t("modal.close"));
     $("#modalOpen").setAttribute("aria-label", t("modal.open"));
 
-    renderMarquee(); renderWorks(); renderServices(); renderProcess(); renderAbout(); renderContact(); renderPhone();
+    renderMarquee(); renderWorks(); renderServices(); renderProcess(); renderAbout(); renderContact(); renderPhone(); renderStats(); renderPhoto();
     fillIcons();
     splitHero();
     observeReveals(true);
@@ -812,9 +871,42 @@
   const playMark = (svg) => $$("animate, animateTransform", svg).forEach((an) => an.beginElement());
   const rewindMark = (svg) => { $("clipPath rect", svg).setAttribute("width", "0"); $(".ph", svg).setAttribute("transform", "translate(0 0)"); };
   const navMark = $(".brand .scrub"), aboutMark = $(".monogram .scrub");
+  /* ---------------- Logo intro (every page load) ----------------
+     The big AH fills as the playhead runs and a timecode counts, then the screen blurs away
+     and the hero comes in. The <head> script adds html.intro on every load, but never with reduced motion; a CSS fallback hides the screen after 5 s if this code fails. */
+  const introEl = $("#intro");
+  const INTRO_START = 380, INTRO_RUN = 1300, INTRO_HOLD = 260;
+  const introOn = html.classList.contains("intro") && !!introEl;
+  const heroIn = () => { $("#heroTitle").classList.add("go"); countStats(); };
+  if (introOn) {
+    const mark = $(".intro-mark", introEl), tc = $("#introTc");
+    const pad = (n) => String(n).padStart(2, "0");
+    const FPS = 25, FRAMES = Math.round(INTRO_RUN / 1000 * FPS);
+    let t0 = 0;
+    const tick = (now) => {
+      const p = Math.min(1, (now - t0) / INTRO_RUN), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      const f = Math.round(FRAMES * e);
+      tc.textContent = `00:${pad(Math.floor(f / FPS))}:${pad(f % FPS)}`;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    setTimeout(() => {
+      if (mark.pauseAnimations) playMark(mark);
+      t0 = performance.now(); requestAnimationFrame(tick);
+    }, INTRO_START);
+    setTimeout(() => {
+      introEl.classList.add("out");
+      html.classList.remove("intro");      // the hero's reveal animations start under the fading screen
+      heroIn();
+      setTimeout(() => introEl.remove(), 700);
+    }, INTRO_START + INTRO_RUN + INTRO_HOLD);
+  } else {
+    if (introEl) introEl.remove();
+    setTimeout(countStats, 0);   // after applyLang (below) has drawn the numbers
+  }
+
   if (!reduceMotion && navMark && navMark.pauseAnimations) {
     rewindMark(navMark);
-    setTimeout(() => playMark(navMark), 350);
+    setTimeout(() => playMark(navMark), introOn ? INTRO_START + INTRO_RUN + INTRO_HOLD + 250 : 350);
     let last = 0;
     $(".brand").addEventListener("mouseenter", () => { const n = Date.now(); if (n - last > 1700) { last = n; playMark(navMark); } });
     let aboutSeen = false;

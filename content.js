@@ -25,6 +25,16 @@ window.SITE = {
   // لو مسحت video، الموبايل بيعرض أحدث فيديو في أول قسم.
   showreel: { video: "/showreel.mp4?v=mix2", poster: "/showreel.jpg?v=mix2", ratio: "9:16" },
 
+  // الأرقام اللي تحت النبذة في أول الصفحة (n = الرقم، plus = يظهر جنبه +)
+  stats: [
+    { n: 2, plus: true,  label: { en: "Years of experience", ar: "سنين خبرة" } },
+    { n: 5, plus: true,  label: { en: "Clients & brands", ar: "عملاء وبراندات" } },
+    { n: 2, plus: false, label: { en: "Markets (Egypt & the Gulf)", ar: "سوقين (مصر والخليج)" } },
+  ],
+
+  // صورتك: where = "hero" (فوق مكان الشوريل) أو "about" (في قسم عني) أو "" (من غير صورة)
+  photo: { src: "/me.jpg?v=5", where: "about" },
+
   // البورتفوليو الكامل (فولدر الدرايف) — بيظهر كزرار في أول الصفحة وتحت الأعمال
   portfolio: "https://drive.google.com/drive/folders/1ovgKXb-XnmdZnHtkKX02iS0undRFnGx3",
 
