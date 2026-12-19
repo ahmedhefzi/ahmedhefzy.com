@@ -33,7 +33,7 @@ window.SITE = {
   ],
 
   // صورتك: where = "hero" (فوق مكان الشوريل) أو "about" (في قسم عني) أو "" (من غير صورة)
-  photo: { src: "/me.jpg?v=5", where: "about" },
+  photo: { src: "/me.jpg?v=6", where: "about" },
 
   // البورتفوليو الكامل (فولدر الدرايف) — بيظهر كزرار في أول الصفحة وتحت الأعمال
   portfolio: "https://drive.google.com/drive/folders/1ovgKXb-XnmdZnHtkKX02iS0undRFnGx3",

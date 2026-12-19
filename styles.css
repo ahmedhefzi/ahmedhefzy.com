@@ -360,7 +360,7 @@ html[lang="ar"] .hero-title { font-size: clamp(30px, 3.6vw, 52px); line-height: 
 .monogram.has-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
 .monogram.has-photo::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(120% 70% at 15% 0%, rgba(124, 58, 237, .25), transparent 60%), linear-gradient(to top, rgba(12, 7, 22, .55), transparent 35%);
+  background: radial-gradient(120% 70% at 15% 0%, rgba(124, 58, 237, .07), transparent 60%), linear-gradient(to top, rgba(12, 7, 22, .5), transparent 30%);
 }
 @keyframes float { 50% { translate: 0 -12px; } }
 .screen {
