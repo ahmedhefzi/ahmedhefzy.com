@@ -347,11 +347,11 @@ html[lang="ar"] .hero-title { font-size: clamp(30px, 3.6vw, 52px); line-height: 
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
 }
 
-/* About on desktop: photo card on the LEFT, text on the RIGHT, in both languages
-   (Arabic already flows that way; English is swapped here) */
+/* About on desktop: the photo card comes first, so it is on the LEFT in English
+   and on the RIGHT in Arabic (his ask), with the text beside it */
 @media (min-width: 901px) {
-  html[dir="ltr"] .about-grid { grid-template-columns: .8fr 1.2fr; }
-  html[dir="ltr"] .about-card { order: -1; }
+  html .about-grid { grid-template-columns: .8fr 1.2fr; }   /* "html" so it beats the base .about-grid rule further down */
+  html .about-card { order: -1; }
 }
 
 /* Ahmed's photo in About (instead of the logo box) */
