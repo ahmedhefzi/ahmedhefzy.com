@@ -67,6 +67,7 @@
       "footer.rights": "All rights reserved.", "footer.top": "Back to top",
       "footer.tag": "Motion designer & video editor. Short-form videos that hold the viewer to the last second.",
       "footer.browse": "Browse", "footer.connect": "Connect", "footer.made": "Made frame by frame", "footer.email": "Email",
+      "social.whatsapp": "WhatsApp", "social.linkedin": "LinkedIn", "social.facebook": "Facebook", "social.instagram": "Instagram", "social.behance": "Behance", "social.youtube": "YouTube", "social.tiktok": "TikTok", "social.x": "X",
       "modal.close": "Close", "modal.open": "Open original",
       marquee: ["Motion Graphics", "Video Editing", "Short-form Video", "Color Grading", "Captions", "Sound Design", "Reels · TikTok · Shorts"]
     },
@@ -98,6 +99,7 @@
       "footer.rights": "كل الحقوق محفوظة.", "footer.top": "لفوق",
       "footer.tag": "موشن ديزاينر ومونتير. فيديوهات قصيرة بتمسك المشاهد لحد آخر ثانية.",
       "footer.browse": "تصفّح", "footer.connect": "تواصل", "footer.made": "معمول فريم بفريم", "footer.email": "إيميل",
+      "social.whatsapp": "واتساب", "social.linkedin": "لينكدإن", "social.facebook": "فيسبوك", "social.instagram": "انستجرام", "social.behance": "بيهانس", "social.youtube": "يوتيوب", "social.tiktok": "تيك توك", "social.x": "إكس",
       "modal.close": "اقفل", "modal.open": "افتح الأصلي",
       marquee: ["موشن جرافيك", "مونتاج فيديو", "فيديوهات قصيرة", "تلوين", "كابشن", "ساوند ديزاين", "ريلز · تيك توك · شورتس", "مونتاج"]
     }
@@ -639,10 +641,10 @@
     const wa = (S.socials || {}).whatsapp;
     const waBtn = $("#waBtn");
     if (wa) { waBtn.href = wa; waBtn.style.display = ""; } else waBtn.style.display = "none";
-    const names = { whatsapp: "WhatsApp", facebook: "Facebook", linkedin: "LinkedIn", instagram: "Instagram", behance: "Behance", youtube: "YouTube", tiktok: "TikTok", x: "X" };
+    const sname = (k) => esc(t("social." + k) || k);   // in the page's language (واتساب، لينكدإن… in Arabic)
     $("#socials").innerHTML = Object.entries(S.socials || {})
       .filter(([k, url]) => url && k !== "whatsapp")
-      .map(([k, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener me" aria-label="${names[k] || k}" title="${names[k] || k}">${icon(ICONS[k] ? k : "external")}</a>`)
+      .map(([k, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener me" aria-label="${sname(k)}" title="${sname(k)}">${icon(ICONS[k] ? k : "external")}</a>`)
       .join("");
     // footer "Connect" column: email first, then every social that has a link (WhatsApp included)
     const foot = $("#footLinks");
@@ -650,7 +652,7 @@
       const links = [];
       if (email) links.push(`<li><a href="mailto:${esc(email)}">${esc(t("footer.email"))}</a></li>`);
       Object.entries(S.socials || {}).filter(([, url]) => url)
-        .forEach(([k, url]) => links.push(`<li><a href="${esc(url)}" target="_blank" rel="noopener me">${names[k] || esc(k)}</a></li>`));
+        .forEach(([k, url]) => links.push(`<li><a href="${esc(url)}" target="_blank" rel="noopener me">${sname(k)}</a></li>`));
       foot.innerHTML = links.join("");
     }
   }

@@ -41,9 +41,9 @@ window.SITE = {
   // واتساب بيظهر كزرار جنب "ابعتلي إيميل"، والباقي أيقونات تحت
   socials: {
     whatsapp:  "https://wa.me/ahmed_hefzii",
-    facebook:  "https://www.facebook.com/ahmed.hefziiii",
     linkedin:  "https://www.linkedin.com/in/ahmedhefzy/",
-    instagram: "",
+    facebook:  "https://www.facebook.com/ahmed.hefziiii",
+    instagram: "https://www.instagram.com/ahmed_hefzii/",
     behance:   "",
     youtube:   "",
     tiktok:    "",
