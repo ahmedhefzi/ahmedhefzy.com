@@ -792,7 +792,7 @@ html[lang="ar"] .f-made { font-size: 13px; }
   .f-brand { grid-column: 1 / -1; }
 }
 /* phones: the words centred, one under the other, never split mid-sentence:
-   "© 2026 Ahmed Hefzy" / "All rights reserved." / "Made frame by frame".
+   "Made frame by frame" / "© 2026 Ahmed Hefzy" / "All rights reserved.".
    The back-to-top arrow stays where it was: on the right, centred beside them. */
 @media (max-width: 560px) {
   .footer { padding-top: 44px; }
@@ -801,7 +801,7 @@ html[lang="ar"] .f-made { font-size: 13px; }
   .f-bot { position: relative; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding-inline: 52px; }
   .f-bot p { text-align: center; line-height: 1.5; }
   .f-end { display: contents; }
-  .f-made { line-height: 1.2; white-space: nowrap; letter-spacing: .14em; }
+  .f-made { order: -1; line-height: 1.2; white-space: nowrap; letter-spacing: .14em; }   /* "Made frame by frame" first, then the © lines */
   .to-top { position: absolute; right: 0; top: calc(50% - 11px); }   /* 50% of the box minus half its 22px top padding: level with the words' middle */
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
