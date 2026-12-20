@@ -65,6 +65,8 @@
       "contact.sub": "Tell me about your project and I'll get back to you with ideas.",
       "contact.email": "Email me", "contact.wa": "Chat on WhatsApp", "contact.copy": "Copy email", "contact.copied": "Email copied", "contact.subject": "New project inquiry",
       "footer.rights": "All rights reserved.", "footer.top": "Back to top",
+      "footer.tag": "Motion designer & video editor. Short-form videos that hold the viewer to the last second.",
+      "footer.browse": "Browse", "footer.connect": "Connect", "footer.made": "Made frame by frame", "footer.email": "Email",
       "modal.close": "Close", "modal.open": "Open original",
       marquee: ["Motion Graphics", "Video Editing", "Short-form Video", "Color Grading", "Captions", "Sound Design", "Reels · TikTok · Shorts"]
     },
@@ -94,6 +96,8 @@
       "contact.sub": "احكيلي عن مشروعك، وهرد عليك بأفكار.",
       "contact.email": "ابعتلي إيميل", "contact.wa": "كلمني واتساب", "contact.copy": "انسخ الإيميل", "contact.copied": "الإيميل اتنسخ", "contact.subject": "مشروع جديد",
       "footer.rights": "كل الحقوق محفوظة.", "footer.top": "لفوق",
+      "footer.tag": "موشن ديزاينر ومونتير. فيديوهات قصيرة بتمسك المشاهد لحد آخر ثانية.",
+      "footer.browse": "تصفّح", "footer.connect": "تواصل", "footer.made": "معمول فريم بفريم", "footer.email": "إيميل",
       "modal.close": "اقفل", "modal.open": "افتح الأصلي",
       marquee: ["موشن جرافيك", "مونتاج فيديو", "فيديوهات قصيرة", "تلوين", "كابشن", "ساوند ديزاين", "ريلز · تيك توك · شورتس", "مونتاج"]
     }
@@ -640,6 +644,15 @@
       .filter(([k, url]) => url && k !== "whatsapp")
       .map(([k, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener me" aria-label="${names[k] || k}" title="${names[k] || k}">${icon(ICONS[k] ? k : "external")}</a>`)
       .join("");
+    // footer "Connect" column: email first, then every social that has a link (WhatsApp included)
+    const foot = $("#footLinks");
+    if (foot) {
+      const links = [];
+      if (email) links.push(`<li><a href="mailto:${esc(email)}">${esc(t("footer.email"))}</a></li>`);
+      Object.entries(S.socials || {}).filter(([, url]) => url)
+        .forEach(([k, url]) => links.push(`<li><a href="${esc(url)}" target="_blank" rel="noopener me">${names[k] || esc(k)}</a></li>`));
+      foot.innerHTML = links.join("");
+    }
   }
 
   function renderPhone() {
@@ -783,6 +796,25 @@
   const nav = $("#nav");
   const onScroll = () => nav.classList.toggle("scrolled", scrollY > 10);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // scroll line at the top: fill + playhead follow the scroll position (transform only, once per frame)
+  const scrub = $("#scrubLine");
+  if (scrub) {
+    const fill = scrub.firstElementChild, head = scrub.lastElementChild;
+    let queued = 0;
+    const draw = () => {
+      queued = 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      fill.style.transform = `scaleX(${p.toFixed(4)})`;
+      head.style.transform = `translateX(${(p * scrub.clientWidth).toFixed(1)}px)`;
+    };
+    const schedule = () => { if (!queued) queued = requestAnimationFrame(draw); };
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(document.body);   // "show more" etc. change the page height
+    draw();
+  }
   $("#burger").addEventListener("click", () => {
     const open = nav.classList.toggle("open");
     $("#burger").setAttribute("aria-expanded", open);

@@ -40,7 +40,7 @@
   <!-- fonts load without blocking the first paint (the logo intro covers the swap) -->
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="/styles.css?v=hero5">
+  <link rel="stylesheet" href="/styles.css?v=foot3">
 
   <script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro')}catch(e){}})(document.documentElement)</script>
   <script type="application/ld+json">
@@ -113,6 +113,9 @@
   </div>
 
   <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <!-- Scroll line: a timeline across the top, the playhead follows how far down the page you are -->
+  <div class="scrub-line" id="scrubLine" aria-hidden="true"><i></i><b></b></div>
 
   <!-- Nav -->
   <header class="nav" id="nav">
@@ -252,9 +255,33 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <p>© <span id="year">2026</span> <span data-i18n="brand.name">Ahmed Hefzy</span>. <span data-i18n="footer.rights">All rights reserved.</span></p>
-      <a href="#top" class="to-top"><span class="sr" data-i18n="footer.top">Back to top</span><i class="ico" data-icon="up"></i></a>
+    <div class="container">
+      <div class="f-grid">
+        <div class="f-brand">
+          <a class="f-logo" href="#top"><img src="/favicon.svg?v=gold1" alt="" width="42" height="42"><span data-i18n="brand.name">Ahmed Hefzy</span></a>
+          <p data-i18n="footer.tag">Motion designer &amp; video editor. Short-form videos that hold the viewer to the last second.</p>
+        </div>
+        <div class="f-col">
+          <h4 data-i18n="footer.browse">Browse</h4>
+          <ul>
+            <li><a href="#work" data-i18n="nav.work">Work</a></li>
+            <li><a href="#services" data-i18n="nav.services">Services</a></li>
+            <li><a href="#about" data-i18n="nav.about">About</a></li>
+            <li><a href="#contact" data-i18n="contact.kicker">Contact</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h4 data-i18n="footer.connect">Connect</h4>
+          <ul id="footLinks"></ul>
+        </div>
+      </div>
+      <div class="f-bot">
+        <p>© <span id="year">2026</span> <span data-i18n="brand.name">Ahmed Hefzy</span><span class="f-dot"> · </span><span data-i18n="footer.rights">All rights reserved.</span></p>
+        <div class="f-end">
+          <span class="f-made" data-i18n="footer.made">Made frame by frame</span>
+          <a href="#top" class="to-top"><span class="sr" data-i18n="footer.top">Back to top</span><i class="ico" data-icon="up"></i></a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -276,6 +303,6 @@
   <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
   <script src="/content.js?v=hero2"></script>
-  <script src="/app.js?v=hero3"></script>
+  <script src="/app.js?v=foot2"></script>
 </body>
 </html>
