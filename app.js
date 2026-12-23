@@ -151,9 +151,14 @@
   const modalDialog = $(".modal-dialog", modal);
   let lastFocus = null;
 
-  function openPlayer({ title, url, ratio }) {
+  // Visitor counter (Umami, loaded in index.html): notes which video or button was used.
+  // If the counter is missing or blocked, nothing happens.
+  const hit = (what) => { try { window.umami.track(String(what).slice(0, 50)); } catch {} };
+
+  function openPlayer({ title, url, ratio, name }) {
     const v = parseVideo(url);
     if (!v) return;
+    hit("Video: " + (name || title));   // English name in both languages, so one video is one line in the report
     if (v.type === "link") { window.open(v.src, "_blank", "noopener"); return; }
     lastFocus = document.activeElement;
     $("#modalTitle").textContent = title || "";
@@ -279,7 +284,7 @@
 
     $$(".card[data-i]", box).forEach((c) => c.addEventListener("click", () => {
       const w = WORKS[+c.dataset.i];
-      openPlayer({ title: tr(w.title), url: w.url, ratio: w.ratio || c.dataset.shape || "9:16" });
+      openPlayer({ title: tr(w.title), url: w.url, ratio: w.ratio || c.dataset.shape || "9:16", name: (w.title && w.title.en) || w.title });
     }));
     $$(".card[data-i] img", box).forEach((img) => {
       if (img.complete && img.naturalWidth) fitThumb(img);
@@ -698,7 +703,7 @@
     $("#reelTag").textContent = feat.tag;
     $("#reelLabel").innerHTML = feat.reel ? "" : `${feat.sub ? `<small>${esc(feat.sub)}</small>` : ""}${esc(feat.title)}`;
     btn.setAttribute("aria-label", `${t("hero.play")}: ${feat.title}`);
-    btn.onclick = () => openPlayer({ title: feat.title, url: feat.url, ratio: feat.ratio });
+    btn.onclick = () => openPlayer({ title: feat.title, url: feat.url, ratio: feat.ratio, name: feat.reel ? "Showreel" : feat.title });
   }
   function splitHero() {
     const h = $("#heroTitle");
@@ -847,9 +852,9 @@
   /* ---------------- Copy email ---------------- */
   const toast = $("#toast");
   let toastTimer;
-  function showToast(msg) {
+  function showToast(msg, ms = 2200) {
     toast.textContent = msg; toast.classList.add("show");
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), ms);
   }
   $("#copyBtn").addEventListener("click", async () => {
     const email = `${S.email.user}@${S.email.domain}`;
@@ -860,6 +865,28 @@
     }
     showToast(t("contact.copied"));
   });
+
+  /* ---------------- Visitor counter ---------------- */
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest && e.target.closest("a[href], #copyBtn");
+    if (!el) return;
+    const url = el.getAttribute("href") || "", links = S.socials || {};
+    const social = Object.keys(links).find((k) => links[k] && links[k] === url);
+    if (social) hit(T.en["social." + social] || social);
+    else if (el.id === "copyBtn" || url.startsWith("mailto:")) hit("Email");
+    else if (S.portfolio && url === S.portfolio) hit("Full portfolio");
+  }, true);
+  // Ahmed's own devices: opening ahmedhefzy.com/?me=1 once stops counting his visits there (?me=0 counts them again).
+  try {
+    const me = new URLSearchParams(location.search).get("me");
+    if (me === "1" || me === "0") {
+      if (me === "1") localStorage.setItem("umami.disabled", "1"); else localStorage.removeItem("umami.disabled");
+      history.replaceState(null, "", location.pathname + location.hash);   // so this address is never copied to a client
+      const tell = () => showToast(me === "1" ? "تمام، زياراتك من الجهاز ده مش هتتحسب" : "زياراتك من الجهاز ده هتتحسب تاني", 5000);
+      if (html.classList.contains("intro") && !window.__introDone) document.addEventListener("introdone", () => setTimeout(tell, 900), { once: true });
+      else tell();
+    }
+  } catch {}
 
   /* ---------------- Pointer effects ---------------- */
   if (canHover && !reduceMotion) {
