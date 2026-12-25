@@ -182,7 +182,7 @@
   modal.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closePlayer(); });
 
   /* ---------------- Rendering ---------------- */
-  const PALETTES = [["#F5D06F", "#6D28D9"], ["#A78BFA", "#FFE7A3"], ["#6D28D9", "#F5D06F"], ["#FFE7A3", "#7C3AED"]];
+  const PALETTES = [["rgb(var(--A1))", "rgb(var(--P1))"], ["rgb(var(--S1))", "rgb(var(--A2))"], ["rgb(var(--P1))", "rgb(var(--A1))"], ["rgb(var(--A2))", "rgb(var(--P2))"]];
   let activeTrack = "all";
 
   function renderMarquee() {
@@ -362,25 +362,25 @@
     en: { views: "views", cap: [["Ideas", "you", "can", "see"], ["without", "extra", "text"]] },
     ar: { views: "مشاهدة", cap: [["الفكرة", "بتوصل"], ["من", "غير"], ["كلام", "كتير"]] }
   };
-  const GOLD = "#F5D06F";
+  const ACCENT = "rgb(var(--A1))";
   const SVC_ICONS = {
     // After Effects graph editor: an eased speed curve with its two handles
     motion: `<svg class="si i-motion" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M5 26C14 26 18 6 27 6"/><path d="M5 26h7M27 6h-7" stroke-opacity=".55"/>
       <circle cx="5" cy="26" r="2" fill="#fff"/><circle cx="27" cy="6" r="2" fill="#fff"/>
-      <circle class="acc" cx="12.5" cy="26" r="2.2" fill="${GOLD}" stroke="none"/><circle class="acc" cx="19.5" cy="6" r="2.2" fill="${GOLD}" stroke="none"/></svg>`,
+      <circle class="acc" cx="12.5" cy="26" r="2.2" fill="${ACCENT}" stroke="none"/><circle class="acc" cx="19.5" cy="6" r="2.2" fill="${ACCENT}" stroke="none"/></svg>`,
     // a vertical video with its progress bar
     edit: `<svg class="si i-edit" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="9" y="3.5" width="14" height="21" rx="3.5"/><path d="M14 10.8v6.4l5-3.2z" fill="#fff"/>
-      <path d="M5 28.5h22" stroke-opacity=".35"/><path class="prog acc" d="M5 28.5h13" stroke="${GOLD}" stroke-width="2.2"/></svg>`,
+      <path d="M5 28.5h22" stroke-opacity=".35"/><path class="prog acc" d="M5 28.5h13" stroke="${ACCENT}" stroke-width="2.2"/></svg>`,
     // a caption line under a speaker, one word in gold
     captions: `<svg class="si i-cap" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="16" cy="9" r="4"/><path d="M8.5 20c1.3-3.3 4.2-5 7.5-5s6.2 1.7 7.5 5" stroke-opacity=".55"/>
-      <rect x="3.5" y="23" width="10" height="5" rx="2" fill="#fff" stroke="none"/><rect class="w2 acc" x="15.5" y="23" width="13" height="5" rx="2" fill="${GOLD}" stroke="none"/></svg>`,
+      <rect x="3.5" y="23" width="10" height="5" rx="2" fill="#fff" stroke="none"/><rect class="w2 acc" x="15.5" y="23" width="13" height="5" rx="2" fill="${ACCENT}" stroke="none"/></svg>`,
     // a clean waveform, the loud middle in gold
     sound: `<svg class="si i-sound" viewBox="0 0 32 32" fill="none" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
       ${[[4, 4], [8.5, 10], [13, 17], [17.5, 22], [22, 13], [26.5, 7]].map(([x, h], i) =>
-        `<path${i === 2 || i === 3 ? ' class="acc"' : ""} d="M${x} ${16 - h / 2}V${16 + h / 2}" stroke="${i === 2 || i === 3 ? GOLD : "#fff"}" style="--i:${i}"/>`).join("")}</svg>`
+        `<path${i === 2 || i === 3 ? ' class="acc"' : ""} d="M${x} ${16 - h / 2}V${16 + h / 2}" stroke="${i === 2 || i === 3 ? ACCENT : "#fff"}" style="--i:${i}"/>`).join("")}</svg>`
   };
 
   const rawH = (i) => .1 + ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1;
@@ -466,7 +466,7 @@
     }
     if (k === "edit") {
       const clips = $$(".sv-track i", s), ph = $(".sv-ph", s), shot = $(".sv-shot", s), zoom = $(".sv-zoom", s), track = $(".sv-track", s);
-      const SH = ["rgba(124,58,237,.55)", "rgba(167,139,250,.45)", "rgba(245,208,111,.45)", "rgba(109,40,217,.6)", "rgba(196,181,253,.4)"];
+      const SH = ["rgb(var(--P2) / .55)", "rgb(var(--S1) / .45)", "rgb(var(--A1) / .45)", "rgb(var(--P1) / .6)", "rgb(var(--S2) / .4)"];
       const dir = document.documentElement.dir === "rtl" ? -1 : 1;
       const sweep = 2000, total = clips.reduce((a, x) => a + parseFloat(x.style.getPropertyValue("--w")), 0);
       ph.animate([{ transform: "translateX(0)" }, { transform: `translateX(${dir * (track.clientWidth - 2)}px)` }], { duration: sweep, easing: "linear", fill: "forwards" });
