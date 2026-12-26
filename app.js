@@ -169,6 +169,7 @@
       ? `<video src="${esc(v.src)}" controls autoplay playsinline></video>`
       : `<iframe src="${esc(v.src)}" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
     modal.hidden = false;
+    html.classList.add("playing"); playReel();   // the page behind the window rests, so the video gets all the power
     document.body.style.overflow = "hidden";
     $("[data-close].icon-btn", modal).focus();
   }
@@ -176,6 +177,7 @@
     if (modal.hidden) return;
     modal.hidden = true;
     modalMedia.innerHTML = "";
+    html.classList.remove("playing"); playReel();
     document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
   }
@@ -415,13 +417,20 @@
   }
 
   /* blur in: the blur holds for the first 30 %, opacity rises over the whole In; no scale, no slide */
-  const BLUR = 14;
+  // A blur under BLUR_MIN can't be seen, but for it the graphics chip had to stop and prepare two extra programs
+  // (the whole page froze for about a second in total the first time the cards played). So it jumps over that part.
+  const BLUR = 14, BLUR_MIN = .7, BLUR_CUT = BLUR_MIN / BLUR;
   const blurIn = (el, delay = 0, dur = 420) => el.animate([
     { filter: `blur(${BLUR}px)`, opacity: 0 },
     { filter: `blur(${BLUR}px)`, opacity: .3, offset: .3 },
+    { filter: `blur(${BLUR_MIN}px)`, opacity: 1 - .7 * BLUR_CUT, offset: 1 - .7 * BLUR_CUT },
+    { filter: "blur(0px)", opacity: 1 - .7 * BLUR_CUT, offset: 1 - .7 * BLUR_CUT },
     { filter: "blur(0px)", opacity: 1 }], { duration: reduceMotion ? 1 : dur, delay: reduceMotion ? 0 : delay, easing: "cubic-bezier(.33,0,.2,1)", fill: "both" });
   const blurOut = (el, delay = 0, dur = 160) => el.animate([
-    { filter: "blur(0px)", opacity: 1 }, { filter: `blur(${BLUR}px)`, opacity: 0 }], { duration: reduceMotion ? 1 : dur, delay: reduceMotion ? 0 : delay, easing: "ease-in", fill: "both" });
+    { filter: "blur(0px)", opacity: 1 },
+    { filter: "blur(0px)", opacity: 1 - BLUR_CUT, offset: BLUR_CUT },
+    { filter: `blur(${BLUR_MIN}px)`, opacity: 1 - BLUR_CUT, offset: BLUR_CUT },
+    { filter: `blur(${BLUR}px)`, opacity: 0 }], { duration: reduceMotion ? 1 : dur, delay: reduceMotion ? 0 : delay, easing: "ease-in", fill: "both" });
   const later = (card, fn, ms) => { const t = setTimeout(fn, ms); (card._t = card._t || []).push(t); };
   // stops the demo's own animations only: the icon's CSS loop must keep running (cancelling it would freeze the icon for good)
   const isCssLoop = (a) => typeof CSSAnimation !== "undefined" && a instanceof CSSAnimation;
@@ -662,6 +671,7 @@
     }
   }
 
+  let playReel = () => {};
   function renderPhone() {
     const btn = $("#reelBtn");
     const firstTrack = (S.tracks || [])[0];
@@ -677,13 +687,21 @@
         // progress bar follows the video
         const bar = $(".scr-bar i");
         btn.classList.add("live");
-        const tick = () => {
-          if (vid.duration && !vid.paused) bar.style.transform = `scaleX(${(vid.currentTime / vid.duration).toFixed(4)})`;
-          requestAnimationFrame(tick);
+        // (one animation the GPU runs by itself; it is only set again when the video starts, stops, loops or jumps)
+        let run = null;
+        const sync = (e) => {
+          if (!bar.animate || !(vid.duration > 0) || !isFinite(vid.duration)) return;
+          if (!run) run = bar.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: vid.duration * 1000, iterations: Infinity });
+          run.currentTime = vid.currentTime * 1000;
+          if (vid.paused || e.type === "waiting") run.pause(); else run.play();
         };
-        requestAnimationFrame(tick);
+        ["loadedmetadata", "playing", "pause", "waiting", "seeked"].forEach((n) => vid.addEventListener(n, sync));
         vid.src = S.showreel.video;
-        if (!reduceMotion) vid.play().catch(() => {});
+        // it plays only while the phone is on screen and no video window is open
+        let seen = true;
+        playReel = () => { if (!reduceMotion && seen && modal.hidden) vid.play().catch(() => {}); else vid.pause(); };
+        if ("IntersectionObserver" in window) new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; playReel(); }).observe(btn);
+        else playReel();
       }
       feat = { reel: true, tag: t("hero.reel"), title: tr(S.name), url: src, ratio: S.showreel.ratio || "9:16", thumb: S.showreel.poster };
     } else if (S.showreel && S.showreel.url) {
@@ -799,14 +817,28 @@
     });
   }
 
+  // the parts that move all the time rest while they are off screen
+  if (canObserve) {
+    const rest = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("rest", !e.isIntersecting)));
+    $$(".hero, .marquee").forEach((el) => rest.observe(el));
+  }
+
   /* ---------------- Nav ---------------- */
   const nav = $("#nav");
-  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 10);
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if ("IntersectionObserver" in window) {   // a mark at the top of the page says when it has been scrolled, so nothing runs on every scroll step
+    const top = document.createElement("i");
+    top.style.cssText = "position:absolute;top:0;left:0;width:1px;height:10px;pointer-events:none";
+    document.body.prepend(top);
+    new IntersectionObserver((es) => nav.classList.toggle("scrolled", !es[es.length - 1].isIntersecting)).observe(top);
+  } else {
+    const onScroll = () => nav.classList.toggle("scrolled", scrollY > 10);
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
 
-  // scroll line at the top: fill + playhead follow the scroll position (transform only, once per frame)
+  // scroll line at the top: fill + playhead follow the scroll position. New browsers do it by themselves (styles.css, scrub-fill);
+  // this is for the others (transform only, once per frame)
   const scrub = $("#scrubLine");
-  if (scrub) {
+  if (scrub && !(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"))) {
     const fill = scrub.firstElementChild, head = scrub.lastElementChild;
     let queued = 0;
     const draw = () => {
@@ -932,6 +964,29 @@
   const playMark = (svg) => $$("animate, animateTransform", svg).forEach((an) => an.beginElement());
   const rewindMark = (svg) => { $("clipPath rect", svg).setAttribute("width", "0"); $(".ph", svg).setAttribute("transform", "translate(0 0)"); };
   const navMark = $(".brand .scrub"), aboutMark = $(".monogram .scrub");
+  // The logo in the bar plays every 7 seconds. As one drawing it had to be drawn again 60 times a second meanwhile, and the
+  // whole page stuttered. So while it plays, stacked layers lie over it and the GPU only slides them:
+  // glow, outline, the filled letters inside a window that opens from the left, playhead.
+  const splitMark = (svg) => {
+    const copy = (...drop) => { const c = svg.cloneNode(true); c.removeAttribute("class"); ["defs", "animateTransform", ...drop].forEach((d) => $$(d, c).forEach((x) => x.remove())); return c; };
+    const layer = (cls, ...kids) => { const s = document.createElement("span"); s.className = cls; s.append(...kids); return s; };
+    const LINES = "g > g:first-child", LETTERS = "[clip-path]", HEAD = ".ph";
+    const letters = copy(LINES, HEAD); $(LETTERS, letters).removeAttribute("clip-path");
+    const head = copy(LINES, LETTERS), glow = layer("mp-glow", copy()), win = layer("mp-win", letters);
+    const box = layer("mark-play", glow, copy(LETTERS, HEAD), win, head);
+    svg.before(box);
+    const W = 46 / 56 * 100, slide = (el, from) => [el, { transform: `translateX(${from}%)` }, { transform: "translateX(0%)" }];
+    let runs = [];
+    const start = (hold) => {
+      runs.forEach((a) => a.cancel());
+      box.classList.add("on");
+      runs = [[glow, { opacity: .5 }, { opacity: 1 }], slide(win, -100), slide(letters, W), slide(head, -W)]
+        .map(([el, a, b]) => el.animate([a, b], { duration: 1600, easing: "cubic-bezier(.65,0,.25,1)", fill: "both" }));
+      if (hold) runs.forEach((a) => a.pause());
+      else runs[0].onfinish = () => { box.classList.remove("on"); runs.forEach((a) => a.cancel()); runs = []; };
+    };
+    return { rewind: () => start(true), play: () => start(false) };
+  };
   /* ---------------- Logo intro (every page load) ----------------
      The big AH fills as the playhead runs and a timecode counts, then the screen blurs away
      and the hero comes in. The <head> script adds html.intro on every load, but never with reduced motion; a CSS fallback hides the screen after 5 s if this code fails. */
@@ -947,12 +1002,13 @@
     setTimeout(countStats, 0);   // after applyLang (below) has drawn the numbers
   }
 
-  if (!reduceMotion && navMark && navMark.pauseAnimations) {
-    rewindMark(navMark);
-    if (introOn) document.addEventListener("introdone", () => setTimeout(() => playMark(navMark), 250), { once: true });
-    else setTimeout(() => playMark(navMark), 350);
+  if (!reduceMotion && navMark && navMark.pauseAnimations && navMark.animate) {
+    const mark = splitMark(navMark);
+    mark.rewind();
+    if (introOn) document.addEventListener("introdone", () => setTimeout(mark.play, 250), { once: true });
+    else setTimeout(mark.play, 350);
     let last = 0;
-    $(".brand").addEventListener("mouseenter", () => { const n = Date.now(); if (n - last > 1700) { last = n; playMark(navMark); } });
+    $(".brand").addEventListener("mouseenter", () => { const n = Date.now(); if (n - last > 1700) { last = n; mark.play(); } });
     let aboutSeen = false;
     if (aboutMark) {
       rewindMark(aboutMark);
@@ -962,7 +1018,7 @@
     // replay every 7 seconds (only while the tab is open in front; the About logo only while it is on screen)
     setInterval(() => {
       if (document.hidden) return;
-      last = Date.now(); playMark(navMark);
+      last = Date.now(); mark.play();
       if (aboutMark && aboutSeen) playMark(aboutMark);
     }, 7000);
   }
