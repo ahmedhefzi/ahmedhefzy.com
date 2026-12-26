@@ -755,14 +755,15 @@
     box.hidden = !list.length;
     box.innerHTML = list.map((s) => `<div class="stat"><dt><bdi dir="${lang === "ar" ? "rtl" : "ltr"}"><b data-n="${+s.n || 0}">${fmtNum(+s.n || 0)}</b>${s.plus ? "<i>+</i>" : ""}</bdi></dt><dd>${esc(tr(s.label))}</dd></div>`).join("");
   }
-  // the numbers count up from 0 (once, when the hero first shows)
+  // The numbers count up from 0 (once, when the hero first shows). They are small, so every step has to stay long enough
+  // to be read: the count waits until the opening screen has left (WAIT), goes slowly (RUN), and all of them land together.
   function countStats() {
     const nums = $$("#heroStats b[data-n]");
     if (reduceMotion || !nums.length) return;
-    const t0 = performance.now(), D = 1400;
+    const t0 = performance.now(), WAIT = 500, RUN = 2200;
     const step = (now) => {
-      const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
-      nums.forEach((b) => { b.textContent = fmtNum(Math.round(+b.dataset.n * e)); });
+      const p = Math.min(1, Math.max(0, (now - t0 - WAIT) / RUN)), e = Math.pow(p, .74);
+      nums.forEach((b) => { const v = fmtNum(Math.floor(+b.dataset.n * e + .001)); if (b.textContent !== v) b.textContent = v; });
       if (p < 1) requestAnimationFrame(step);
     };
     nums.forEach((b) => { b.textContent = fmtNum(0); });
