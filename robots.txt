@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+# Google's picture results: the video covers show other people, so they must not stand for Ahmed's name
+User-agent: Googlebot-Image
+Disallow: /showreel.jpg
+Disallow: /thumbs/
+
 Sitemap: https://ahmedhefzy.com/sitemap.xml
