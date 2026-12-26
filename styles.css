@@ -82,7 +82,8 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-html[lang="ar"] body { line-height: 1.85; }
+/* Both languages keep the same line heights, and the Arabic titles below take the room the English ones take. So every part of the
+   page is as tall in Arabic as in English, and switching the language leaves everything (and the line at the top) where it was. */
 html[lang="ar"] * { letter-spacing: 0 !important; }
 img, video, iframe { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -166,6 +167,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   letter-spacing: -.035em;
 }
 html[lang="ar"] .h2 { line-height: 1.3; font-weight: 700; }
+/* Arabic lines need more air between them; the extra is taken off again under the last line (above it the accents need the room) */
+html[lang="ar"] :is(.h2, .contact-title)::before, html[lang="ar"] :is(.h2, .contact-title)::after { content: ""; display: table; }
+html[lang="ar"] :is(.h2, .contact-title)::before { margin-bottom: calc(var(--trim, 0em) * -1); }
+html[lang="ar"] :is(.h2, .contact-title)::after { margin-top: calc(var(--trim, .22em) * -1); }
 .kicker {
   display: inline-flex; align-items: center; gap: 10px;
   font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
@@ -173,7 +178,7 @@ html[lang="ar"] .h2 { line-height: 1.3; font-weight: 700; }
 }
 .kicker::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: var(--grad); }
 .kicker .num { font-family: "Unbounded", sans-serif; font-size: 12px; letter-spacing: 0; color: var(--text); order: -1; }
-html[lang="ar"] .kicker { font-size: 15px; text-transform: none; }
+html[lang="ar"] .kicker { font-size: 15px; line-height: 1.43; text-transform: none; }
 .lead { color: var(--muted); font-size: clamp(16px, 1.4vw, 18px); max-width: 56ch; }
 em {
   font-style: normal;
@@ -514,6 +519,7 @@ html[dir="rtl"] .scr-bar i { transform-origin: right; }
 .js [data-reveal]:not(.in) { opacity: 0; }
 .js [data-reveal].in { animation: rise .38s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 30ms); }
 .js [data-reveal].in.from-top { animation-name: drop; }
+.js [data-reveal].in.still { animation: none; }   /* redrawn in the other language while on screen: it is simply there */
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-18px); } }
 
@@ -759,6 +765,7 @@ html[dir="rtl"] .process-line i { transform-origin: right; }
 .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(30px, 5vw, 70px); align-items: center; }
 .about-copy .h2 { margin-bottom: 26px; }
 .about-copy .lead + .lead { margin-top: 18px; }
+@media (min-width: 901px) { html[lang="ar"] .about-copy .kicker { margin-bottom: 24px; } }   /* clear of the accent in "أهلًا" */
 .about-card { padding: 30px; border-radius: var(--r-xl); overflow: hidden; }
 .monogram {
   position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 260px; border-radius: 22px; margin-bottom: 24px; overflow: hidden;
@@ -775,7 +782,7 @@ html[dir="rtl"] .process-line i { transform-origin: right; }
 .facts li { display: flex; align-items: center; gap: 12px; color: rgba(255, 255, 255, .86); font-size: 15px; }
 .facts .ico { color: var(--c1); }
 .mini-label { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
-html[lang="ar"] .mini-label { font-size: 14px; text-transform: none; }
+html[lang="ar"] .mini-label { font-size: 14px; line-height: 1.414; text-transform: none; }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; }
 .tools span { padding: 6px 12px; border-radius: 10px; font-size: 13px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); direction: ltr; }
 
@@ -791,7 +798,8 @@ html[lang="ar"] .mini-label { font-size: 14px; text-transform: none; }
   font-family: var(--f-display); font-weight: 600; letter-spacing: -.045em; line-height: 1.02;
   font-size: clamp(36px, 6.4vw, 82px); margin-bottom: 20px;
 }
-html[lang="ar"] .contact-title { line-height: 1.3; font-weight: 700; }
+/* two lines that take exactly the room of the two English ones (2 × 1.02 of the English size) */
+html[lang="ar"] .contact-title { --trim: .054em; font-size: calc(clamp(36px, 6.4vw, 82px) * .86); line-height: 1.24; font-weight: 700; max-width: 11em; margin-inline: auto; }
 .email-big {
   display: inline-block; margin-block: 34px 30px; direction: ltr;
   font-family: "Unbounded", sans-serif; font-weight: 500; font-size: clamp(14px, 4.2vw, 34px); letter-spacing: -.02em;
@@ -818,6 +826,12 @@ html[lang="ar"] .contact-title { line-height: 1.3; font-weight: 700; }
   .email-big { margin-block: 20px 20px; }
   .contact-ctas { gap: 10px; }
   .socials { margin-top: 20px; }
+  /* title and sentence together are 5 English lines here (3 + 2, or 2 + 2 on wide phones) */
+  html[lang="ar"] .contact-title { --trim: 0em; font-size: 38px; line-height: 49.9px; }
+}
+@media (max-width: 413px) {
+  html[lang="ar"] .contact-title { font-size: min(41px, 10.6vw); line-height: 55.1px; }
+  html[lang="ar"] .contact .lead { max-width: 14em; text-wrap: balance; }
 }
 /* short phones (small screen or the browser bars showing): tighter still, so the card still fits */
 @media (max-width: 560px) and (max-height: 700px) {
@@ -855,7 +869,8 @@ html[lang="ar"] .contact-title { line-height: 1.3; font-weight: 700; }
 .f-logo img { width: 42px; height: 42px; border-radius: 12px; box-shadow: 0 6px 18px rgb(var(--A1) / .18), inset 0 0 0 1px rgba(255, 255, 255, .08); }
 .f-brand p { margin-top: 16px; max-width: 34ch; color: var(--muted); line-height: 1.7; }
 .f-col h4 { margin-bottom: 16px; font: 600 11px/1 var(--f-display); letter-spacing: .2em; text-transform: uppercase; color: rgb(var(--AT)); }
-html[lang="ar"] .f-col h4 { font-size: 13px; }
+html[lang="ar"] .f-col h4 { font-size: 13px; line-height: 11px; }
+html[lang="ar"] .f-brand p { max-width: 12em; }   /* three lines, like the English */
 .f-col ul { list-style: none; display: grid; gap: 12px; }
 .f-col a { color: var(--muted); font-size: 15px; transition: color .25s; }
 .f-col a:hover { color: var(--text); }
@@ -889,7 +904,7 @@ html[lang="ar"] .f-made { font-size: 13px; }
   .f-bot { position: relative; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding-inline: 52px; }
   .f-bot p { text-align: center; line-height: 1.5; }
   .f-end { display: contents; }
-  .f-made { order: -1; line-height: 1.2; white-space: nowrap; letter-spacing: .14em; }   /* "Made frame by frame" first, then the © lines */
+  .f-made, html[lang="ar"] .f-made { order: -1; line-height: 13.2px; white-space: nowrap; letter-spacing: .14em; }   /* "Made frame by frame" first, then the © lines */
   .to-top { position: absolute; right: 0; top: calc(50% - 11px); }   /* 50% of the box minus half its 22px top padding: level with the words' middle */
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -1015,6 +1030,7 @@ html[lang="ar"] .f-made { font-size: 13px; }
    and the language button and "Let's talk" keep one width, so nothing moves when the language changes. */
 .nav-inner { direction: ltr; }
 .nav-links a { text-align: center; }
+@media (min-width: 901px) { .nav-links a { min-width: 80px; } .nav-links a:nth-child(2) { min-width: 90px; } }   /* room for the longer word of the two languages */
 .lang { width: 60px; min-width: 0; padding-inline: 0; }
 .nav-actions .btn-primary { min-width: 108px; justify-content: center; }
 

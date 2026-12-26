@@ -793,7 +793,66 @@
     observeReveals(true);
     try { sessionStorage.setItem("lang", lang); } catch {}
   }
-  $("#langBtn").addEventListener("click", () => applyLang(lang === "en" ? "ar" : "en"));
+
+  // Switching the language leaves you exactly where you were: the part you are looking at stays at the same height on the screen,
+  // and at the very bottom you stay at the very bottom.
+  const LANDMARKS = ".hero, .marquee, main > .section, .section-head, .filters, .group-head, .works .card, .service, .about-copy > *, .about-card, .contact, .footer";
+  function keepPlace(change) {
+    const marks = $$(LANDMARKS), from = nav.getBoundingClientRect().bottom, to = innerHeight * .55;
+    const atEnd = html.scrollHeight - innerHeight - scrollY < 8;
+    let k = -1, at = 0, line = to;
+    marks.forEach((m, i) => {   // the first part that starts on the screen, under the bar, keeps its top where it is
+      const b = m.getBoundingClientRect();
+      if (b.height && b.top >= from && b.top < line) { k = i; line = b.top; }
+    });
+    if (k < 0) {
+      line = innerHeight * .4;
+      marks.forEach((m, i) => {   // nothing starts here: you are inside a part, so stay equally far down it (the last hit is the smallest part)
+        const b = m.getBoundingClientRect();
+        if (b.height && b.top <= line && b.bottom > line) { k = i; at = (line - b.top) / b.height; }
+      });
+    }
+    const pictures = new Map($$(".works .card[data-i]").map((c) => [c.dataset.i, c]));
+    html.style.overflowAnchor = "none";      // the browser's own correction would come on top of this one
+    html.style.scrollBehavior = "auto";
+    change();
+    // the thumbnails that are already loaded move over to the new cards, so none of them blinks
+    $$(".works .card[data-i]").forEach((c) => {
+      const was = pictures.get(c.dataset.i), now = $("img", c), old = was ? $$("img", was) : [];
+      if (!now || !old.length || !old.every((x) => x.complete && x.naturalWidth)) return;
+      now.replaceWith(...old);
+      if (was.dataset.shape) c.dataset.shape = was.dataset.shape;
+      c.classList.toggle("fit", was.classList.contains("fit"));
+    });
+    const after = $$(LANDMARKS), el = after.length === marks.length ? after[k] : null;
+    const put = () => {
+      const b = el && el.getBoundingClientRect();
+      if (atEnd) scrollTo(0, html.scrollHeight);
+      else if (b && b.height && scrollY > 0) scrollTo(0, scrollY + b.top + b.height * at - line);
+      return scrollY;
+    };
+    const y = put();
+    $$("[data-reveal]:not(.in)").forEach((m) => {   // what is on screen is simply there in the other language, it doesn't come in again
+      const b = m.getBoundingClientRect();
+      if (b.bottom > 0 && b.top < innerHeight) m.classList.add("in", "still");
+    });
+    const done = () => { html.style.overflowAnchor = html.style.scrollBehavior = ""; };
+    // a font that arrives late can still change a height: once more then, unless you have scrolled in the meantime
+    if (document.fonts && document.fonts.status === "loading") document.fonts.ready.then(() => { if (Math.abs(scrollY - y) < 2) put(); done(); });
+    else requestAnimationFrame(done);
+  }
+  // the other language's fonts are fetched first (when the button is touched), so its text doesn't change shape after it shows
+  const FONTS = { ar: ["400", "500", "600", "700"].map((w) => `${w} 1em Alexandria`), en: ["400 1em Inter", "500 1em Inter", "600 1em Inter", "500 1em Unbounded", "600 1em Unbounded"] };
+  const other = () => (lang === "en" ? "ar" : "en");
+  const fonts = (l) => (document.fonts && document.fonts.load ? Promise.all(FONTS[l].map((x) => document.fonts.load(x, l === "ar" ? "ع1" : "a1"))).catch(() => {}) : Promise.resolve());
+  let switching = false;
+  ["pointerenter", "pointerdown", "focus"].forEach((e) => $("#langBtn").addEventListener(e, () => fonts(other()), { passive: true }));
+  $("#langBtn").addEventListener("click", () => {
+    if (switching) return;
+    switching = true;
+    const l = other();
+    Promise.race([fonts(l), new Promise((d) => setTimeout(d, 350))]).then(() => { switching = false; keepPlace(() => applyLang(l)); });
+  });
 
   /* ---------------- Reveal on scroll (down and up) ---------------- */
   // Plays when an element comes into view: from below when scrolling down, from above when scrolling up.
@@ -807,7 +866,7 @@
   // once it is well off screen, reset it so it plays again next time
   // (the 100px margin stops it from resetting while its own slide-in nudges it past the edge)
   const out = canObserve ? new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) e.target.classList.remove("in");
+    if (!e.isIntersecting) e.target.classList.remove("in", "still");
   }), { threshold: 0, rootMargin: "100px 0px 100px 0px" }) : null;
   function observeReveals() {
     $$("[data-reveal]").forEach((el) => {
@@ -872,12 +931,16 @@
   // than the space, put its top just under the header.
   $$('a[href="#contact"]').forEach((a) => a.addEventListener("click", (e) => {
     const card = $("#contact .contact");
-    if (!card) return;
+    // the card's own email and WhatsApp buttons also start as "#contact" in the page and get their real link later: those must open it
+    if (!card || a.getAttribute("href") !== "#contact") return;
     e.preventDefault();
     // runs right away (the menu-closing listener above already ran), never waiting on a frame
     const head = Math.max(0, nav.getBoundingClientRect().bottom), free = innerHeight - head, h = card.offsetHeight;
     const top = card.getBoundingClientRect().top + scrollY - (h + 24 <= free ? head + (free - h) / 2 : head + 12);
+    const here = Math.abs(top - scrollY) < 40;
     scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+    // already at the card: its buttons answer with a small lift, one after the other
+    if (here && !reduceMotion) $$(".contact-ctas .btn").forEach((b, i) => { if (b.animate) b.animate([{ scale: "1" }, { scale: "1.06" }, { scale: "1" }], { duration: 520, delay: i * 90, easing: "ease-in-out" }); });
     if (location.hash !== "#contact") history.replaceState(null, "", "#contact");
   }));
   addEventListener("keydown", (e) => { if (e.key === "Escape") { closePlayer(); nav.classList.remove("open"); } });
@@ -889,7 +952,7 @@
     toast.textContent = msg; toast.classList.add("show");
     clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), ms);
   }
-  $("#copyBtn").addEventListener("click", async () => {
+  async function copyEmail() {
     const email = `${S.email.user}@${S.email.domain}`;
     try { await navigator.clipboard.writeText(email); }
     catch {
@@ -897,6 +960,19 @@
       try { document.execCommand("copy"); } catch {} ta.remove();
     }
     showToast(t("contact.copied"));
+  }
+  $("#copyBtn").addEventListener("click", copyEmail);
+  // An email link opens the visitor's mail program. Where there is none, nothing would happen at all: then the address is copied instead.
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || !S.email || !(e.target.closest && e.target.closest('a[href^="mailto:"]'))) return;
+    let left = false;
+    const gone = () => { left = true; };
+    addEventListener("blur", gone, { once: true });
+    document.addEventListener("visibilitychange", gone, { once: true });
+    setTimeout(() => {
+      removeEventListener("blur", gone); document.removeEventListener("visibilitychange", gone);
+      if (!left && document.hasFocus()) copyEmail();
+    }, 1200);
   });
 
   /* ---------------- Visitor counter ---------------- */
