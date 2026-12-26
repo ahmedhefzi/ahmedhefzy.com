@@ -339,18 +339,14 @@ html[lang="ar"] .hero-title { font-size: clamp(30px, 3.6vw, 52px); line-height: 
 .intro-screen { display: none; }
 .intro .intro-screen, .intro-screen.out {
   display: grid; place-items: center; position: fixed; inset: 0; z-index: 200;
-  /* very soft light: a small warm gold glow behind the logo inside a wide purple glow,
-     both fading over many steps so there is no visible circle edge */
+  /* very soft light: a small glow behind the logo inside a wide one, both fading over many steps so there is no visible circle edge */
   background:
     radial-gradient(circle 30vmax at 50% 48%, rgb(var(--A1) / 0.0900) 0%, rgb(var(--A1) / 0.0868) 9.9%, rgb(var(--A1) / 0.0754) 20.8%, rgb(var(--A1) / 0.0293) 50.9%, rgb(var(--A1) / 0.0208) 58.1%, rgb(var(--A1) / 0.0096) 70.2%, rgb(var(--A1) / 0.0030) 83%, rgb(var(--A1) / 0.0000) 100%),
     radial-gradient(circle 95vmax at 50% 48%, rgb(var(--P1) / 0.3600) 0%, rgb(var(--P1) / 0.3473) 9.9%, rgb(var(--P1) / 0.3015) 20.8%, rgb(var(--P1) / 0.1174) 50.9%, rgb(var(--P1) / 0.0833) 58.1%, rgb(var(--P1) / 0.0385) 70.2%, rgb(var(--P1) / 0.0121) 83%, rgb(var(--P1) / 0.0000) 100%),
     var(--bg);
 }
-/* a faint film grain on top hides colour banding in the dark gradient */
-.intro-screen::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .1;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+/* the same light without rings, drawn by the small script after #intro in index.html (it covers the gradient above, which stays as a spare) */
+.intro-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 /* Warm-up: nine tiny samples in the corner, too small and too dark to see, of the slow kinds of drawing that the page needs next:
    a glow, pictures (rounded, sharp, blurred), the glass of the bar, words coming into focus, something fading.
    The first time, the graphics chip needs 100-400 ms to prepare each kind, and the page froze for that long, one after the other, while

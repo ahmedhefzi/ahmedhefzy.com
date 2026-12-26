@@ -36,7 +36,7 @@
   <!-- fonts load without blocking the first paint (the logo intro covers the swap) -->
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="/styles.css?v=lang1">
+  <link rel="stylesheet" href="/styles.css?v=smooth1">
 
   <script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro')}catch(e){}})(document.documentElement)</script>
   <script type="application/ld+json">
@@ -58,12 +58,44 @@
 <body>
   <!-- Logo intro (every page load): the playhead fills the AH, then the screen blurs away -->
   <div class="intro-screen" id="intro" aria-hidden="true">
+    <canvas class="intro-bg" id="introBg"></canvas>
     <div class="warm"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="intro-box">
       <svg class="intro-mark scrub" viewBox="0 0 56 56" overflow="visible" focusable="false"><defs><clipPath id="sc-intro"><rect x="0" y="0" width="0" height="56"/></clipPath></defs><g transform="translate(0 6)"><g fill="none" stroke="rgb(var(--LG))" stroke-width="1.2" stroke-linejoin="round"><polygon points="2,42 14.5,6 22.5,6 35,42 27,42 18.5,17 10,42"/><path d="M10.5 29.5 H25.5 M9 34.9 H27 M27 6 H35 V21.3 H44 V6 H52 V42 H44 V26.7 H35 V42 H27 Z"/></g><g clip-path="url(#sc-intro)" fill="rgb(var(--LG))"><polygon points="2,42 14.5,6 22.5,6 35,42 27,42 18.5,17 10,42"/><rect x="9" y="29.5" width="18" height="5.4"/><rect x="27" y="6" width="8" height="36"/><rect x="44" y="6" width="8" height="36"/><rect x="34" y="21.3" width="11" height="5.4"/></g></g><g class="ph" transform="translate(0 0)" fill="rgb(var(--PH))"><rect x="-0.6" y="5" width="1.2" height="49" rx="0.6"/><path d="M-3.4 1 H3.4 V4.4 L0 7.8 L-3.4 4.4 Z"/></g></svg>
       <span class="intro-tc" id="introTc">00:00:00</span>
     </div>
   </div>
+  <script>
+  /* The light behind the logo. A dark CSS gradient falls in steps of one colour value, and Chrome shows them as rings round the logo.
+     Here every real screen dot is set to one of the two nearest colour values, mixed so finely that the steps melt and no grain shows.
+     Same colours and sizes as the CSS gradient under it (.intro-screen). Drawn once: the lower half, and each row is copied to the upper half. */
+  (function () {
+    var d = document.documentElement, c = document.getElementById('introBg');
+    if (!c || !d.classList.contains('intro')) return;
+    function paint(out, W, H, mid, f, N, R, G, B, T) {
+      for (var i = 0, rows = Math.max(H - mid, mid); i < rows; i++) {
+        var y = mid + i < H ? mid + i : mid - 1 - i, p = y * W, t = (y & 63) << 6, dy = (i + .5) * (i + .5);
+        for (var x = 0; x < W; x++) {
+          var dx = x + .5 - W * .5, q = (dx * dx + dy) * f | 0; if (q > N) q = N;
+          out[p + x] = 0xFF000000 | (B[q] + T[t | (x + 41 & 63)] >> 8) << 16 | (G[q] + T[t | (x + 19 & 63)] >> 8) << 8 | R[q] + T[t | (x & 63)] >> 8;
+        }
+        if (mid + i < H && mid - 1 - i >= 0) out.copyWithin((mid - 1 - i) * W, p, p + W);
+      }
+    }
+    try {
+      var k = Math.min(devicePixelRatio || 1, 1.5), W = c.width = Math.round(innerWidth * k), H = c.height = Math.round(innerHeight * k), V = Math.max(W, H);
+      var css = getComputedStyle(d), rgb = function (n) { return css.getPropertyValue(n).trim().split(/\s+/).map(Number); };
+      var fade = function (x) { return x < 1 ? Math.exp(-4.3 * x * x) * (1 - Math.pow(x, 6)) : 0; };
+      var K0 = rgb('--K0'), P1 = rgb('--P1'), A1 = rgb('--A1'), N = 8192, L = [], T = new Int32Array(4096), i, j;
+      for (j = 0; j < 3; j++) for (L[j] = new Int32Array(N + 1), i = 0; i <= N; i++) {
+        var r = Math.sqrt(i / N), v = K0[j] + (P1[j] - K0[j]) * .36 * fade(r / .95); L[j][i] = ((v + (A1[j] - v) * .09 * fade(r / .3)) * .945 + 9.5) * 256;
+      }
+      for (i = 0; i < 4096; i++) T[i] = 52.9829189 * (.06711056 * (i & 63) + .00583715 * (i >> 6) % 1) % 1 * 256;   /* the fine mix: neighbours always differ */
+      var g = c.getContext('2d', { alpha: false, willReadFrequently: true }), im = g.createImageData(W, H);
+      paint(new Uint32Array(im.data.buffer), W, H, Math.round(H * .48), N / V / V, N, L[0], L[1], L[2], T); g.putImageData(im, 0, 0);
+    } catch (e) { c.remove(); }   /* the CSS gradient stays */
+  })();
+  </script>
   <script>
   /* Logo intro: runs right here, while the page is still loading, so it never waits for fonts or app.js.
      The fill is drawn frame by frame (no SMIL). When it ends: html.intro goes, and "introdone" fires for app.js. */
